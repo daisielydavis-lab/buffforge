@@ -3185,3 +3185,34 @@ main p, main li { font-size: 15.5px; line-height: 1.65; color: var(--body); }
   .hub-guides-grid { grid-template-columns: 1fr; }
   .hub-quick-filter input, .hub-searchbox input, .hub-field input { font-size: 16px; }
 }
+
+/* ===== FIX: REMOVE ROGUE BULLETS ON INTERACTIVE TRACKER / CARD LISTS ===== */
+main .tracker ul.list,
+main .tracker ul.events,
+main ul.list,
+main ul.events,
+main ul.wlh-steps {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+main .tracker ul.list > li,
+main .tracker ul.events > li,
+main ul.list > li,
+main ul.events > li,
+main ul.wlh-steps > li {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  list-style: none !important;
+}
+main .tracker ul.list > li::before,
+main .tracker ul.events > li::before,
+main ul.list > li::before,
+main ul.events > li::before,
+main ul.wlh-steps > li::before {
+  content: none !important;
+  display: none !important;
+}
+main .tracker ul.events > li.event {
+  padding: 15px 17px !important;
+}
