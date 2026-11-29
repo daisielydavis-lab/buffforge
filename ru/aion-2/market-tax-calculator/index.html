@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор налога 20% Мирового рынка AION 2 — BuffForge</title>
+<meta name="description" content="Расчёт налога 20% в World Market и World Exchange в AION 2 (патч от 25 ноября 2026): чистая выручка, цена безубыточности и прибыль с перепродажи или крафта.">
+<link rel="canonical" href="https://buffforge.com/ru/aion-2/market-tax-calculator/">
+<meta property="og:title" content="Калькулятор налога 20% Мирового рынка AION 2 — BuffForge">
+<meta property="og:description" content="Расчёт налога 20% в World Market и World Exchange в AION 2 (патч от 25 ноября 2026): чистая выручка, цена безубыточности и прибыль с перепродажи или крафта.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buffforge.com/ru/aion-2/market-tax-calculator/">
+<meta property="og:image" content="https://buffforge.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=58986bd">
+<link rel="alternate" hreflang="en" href="https://buffforge.com/aion-2/market-tax-calculator/">
+<link rel="alternate" hreflang="ru" href="https://buffforge.com/ru/aion-2/market-tax-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://buffforge.com/aion-2/market-tax-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://buffforge.com/ru/"}, {"@type": "ListItem", "position": 2, "name": "AION 2", "item": "https://buffforge.com/ru/aion-2/"}, {"@type": "ListItem", "position": 3, "name": "Калькулятор налога 20% рынка AION 2", "item": "https://buffforge.com/ru/aion-2/market-tax-calculator/"}]}</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  (function () {
+    if (window.location.hostname !== 'buffforge.com') return;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PQNKG4CV";
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header"><div class="wrap nav"><a class="logo" href="/ru/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bfg)"/><path d="M16 6.2 21.6 11.4h-3.4v2.4H24v2.6h-4.4l-.8 7.4h-5.6l-.8-7.4H8v-2.6h5.8v-2.4h-3.4L16 6.2z" fill="#FFFFFF"/></svg><span class="word">BuffForge</span></a><nav class="site-nav" aria-label="Primary"><details class="navdrop"><summary>Игры<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><div class="drop"><a href="/ru/desktop-pension-squad/"><span class="dot dot-dps"></span>Desktop Pension Squad</a><a href="/ru/aion-2/"><span class="dot dot-aion"></span>AION 2</a><a href="/ru/gta-6/"><span class="dot dot-gta"></span>GTA 6</a><a href="/ru/rob-run/"><span class="dot dot-rob"></span>ROB RUN</a><a href="/ru/path-of-exile-2/"><span class="dot dot-poe"></span>Path of Exile 2</a></div></details><a href="/ru/about/">О проекте</a><span class="lang"><a href="/aion-2/market-tax-calculator/" >English</a><a href="/ru/aion-2/market-tax-calculator/" class="current" aria-current="true">Русский</a></span></nav></div></header>
+<style>
+.am-wrap{max-width:1040px;margin:0 auto;padding:24px 20px 64px}
+.am-hero{background:#fff;border:1px solid #E2E8F0;border-top:3px solid #E11D48;border-radius:16px;padding:26px 28px;margin-bottom:20px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.am-hero h1{margin:0 0 10px;font-size:clamp(1.75rem,3vw,2.3rem);line-height:1.15;color:#0F172A}
+.am-hero p{margin:0;font-size:15.5px;line-height:1.62;color:#334155}
+.am-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.am-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.am-seg{display:grid;grid-template-columns:1fr 1fr;background:#F3F6FA;border:1px solid #E2E8F0;border-radius:10px;padding:3px;gap:3px;margin-bottom:18px}
+.am-seg button{appearance:none;border:0;background:transparent;color:#475569;font-family:inherit;font-size:14px;font-weight:700;padding:9px 10px;border-radius:8px;cursor:pointer}
+.am-seg button.active{background:#E11D48;color:#fff}
+.am-field{margin-bottom:14px}
+.am-field label{display:block;font-size:14px;font-weight:600;color:#1E293B;margin-bottom:6px}
+.am-field input{width:100%;border:1.5px solid #CBD5E1;border-radius:10px;padding:10px 13px;font-size:16px;font-family:var(--mono);color:#0F172A;outline:none}
+.am-field input:focus{border-color:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.12)}
+.am-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.am-presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.am-preset{appearance:none;border:1px solid #CBD5E1;background:#F8FAFC;color:#334155;font-family:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer}
+.am-preset.active{background:#FFF1F2;border-color:#E11D48;color:#BE123C}
+.am-kpi-main{background:#FFF1F2;border:1px solid rgba(225,29,72,.2);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.am-kpi-main span{display:block;font-size:13px;font-weight:700;color:#BE123C;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.am-kpi-main strong{font-family:var(--mono);font-size:28px;color:#0F172A;font-variant-numeric:tabular-nums}
+.am-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.am-kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px}
+.am-kpi small{display:block;font-size:12.5px;color:#64748B;margin-bottom:3px}
+.am-kpi strong{font-family:var(--mono);font-size:18px;color:#0F172A;font-variant-numeric:tabular-nums}
+.am-kpi.pos strong{color:#0F766E}.am-kpi.neg strong{color:#BE123C}
+.am-bar{height:12px;background:#E2E8F0;border-radius:999px;overflow:hidden;display:flex;margin:10px 0 6px}
+.am-bar-net{background:#0D9488;transition:width .25s ease}.am-bar-tax{background:#E11D48;transition:width .25s ease}
+.am-tbl-wrap{margin-top:22px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px 22px;overflow-x:auto}
+.am-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.am-tbl th,.am-tbl td{padding:10px 12px;border-bottom:1px solid #EEF2F6;text-align:left}
+.am-tbl th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#64748B}
+.am-tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#0F172A}
+.am-note{margin-top:16px;background:#F0FDFA;border:1px solid rgba(13,148,136,.25);border-radius:12px;padding:13px 16px;font-size:14.5px;color:#115E59}
+.am-note a{color:#0F766E;font-weight:700}
+.am-src{margin-top:18px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;font-size:14.5px;line-height:1.6;color:#334155}
+@media(max-width:780px){.am-grid{grid-template-columns:1fr}}
+</style><main id="main" class="am-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/ru/">Главная</a><span class="sep">›</span><a href="/ru/aion-2/">AION 2</a><span class="sep">›</span><span aria-current="page">Калькулятор налога 20% рынка AION 2</span></nav><section class="am-hero"><h1>Калькулятор налога 20% рынка AION 2</h1><p>В глобальном патче от 25 ноября 2026 открылись World Market и World Exchange с комиссией 20%. Введите цену продажи или желаемую чистую сумму — калькулятор мгновенно покажет налог, безубыточность и прибыль.</p></section><section class="am-grid"><div class="am-card"><div class="am-seg" id="am-mode"><button class="active" type="button" data-m="sell">Расчёт чистой выручки</button><button type="button" data-m="rev">Обратный: нужная сумма на руки</button></div><div class="am-field"><label id="am-price-lbl" for="am-price">Цена выставления за 1 шт.</label><input id="am-price" type="number" min="0" step="100" value="100000"></div><div class="am-field"><label for="am-cost">Себестоимость / цена покупки (необяз.)</label><input id="am-cost" type="number" min="0" step="100" value="65000"></div><div class="am-row2"><div class="am-field"><label for="am-qty">Количество</label><input id="am-qty" type="number" min="1" value="1"></div><div class="am-field"><label for="am-tax">Ставка налога (%)</label><input id="am-tax" type="number" min="0" max="99" step="0.5" value="20"></div></div><div class="am-presets"><button class="am-preset active" type="button" data-t="20">World Market (20%)</button><button class="am-preset" type="button" data-t="10">Своя 10%</button><button class="am-preset" type="button" data-t="5">Своя 5%</button></div></div><div class="am-card"><div class="am-kpi-main"><span id="am-main-lbl">Чистая выручка на руки</span><strong id="am-main-val">80,000</strong></div><div class="am-kpis"><div class="am-kpi"><small>Общая сумма продажи</small><strong id="am-gross">100,000</strong></div><div class="am-kpi neg"><small>Удержанный налог</small><strong id="am-tax-out">-20,000</strong></div><div class="am-kpi pos" id="am-profit-box"><small>Чистая прибыль и ROI</small><strong id="am-profit">+15,000</strong></div><div class="am-kpi"><small>Цена безубыточности (0% прибыли)</small><strong id="am-be">81,250</strong></div></div><div class="am-bar"><div class="am-bar-net" id="am-bar-net" style="width:80%"></div><div class="am-bar-tax" id="am-bar-tax" style="width:20%"></div></div><div class="am-note">Также проверьте таймеры сброса → <a href="/ru/aion-2/daily-tracker/">Трекер ежедневных и еженедельных заданий AION 2</a>.</div></div></section><section class="am-tbl-wrap"><h2 style="margin:0 0 12px;font-size:18px">Таблица цен для быстрой наценки (от себестоимости)</h2><table class="am-tbl"><thead><tr><th>Целевая прибыль</th><th>Цена выставления</th><th>Налог за шт.</th><th>Прибыль за шт.</th></tr></thead><tbody id="am-tbl-body"></tbody></table></section><section class="am-src"><h2 style="margin:0 0 8px;font-size:17px">Источники и дата проверки</h2><p style="margin:0">Проверено 29 ноября 2026 по патчу от 25 ноября 2026 (<a href="https://metammo.com/aion-2-guide/updates" target="_blank" rel="noopener noreferrer">Metammo</a>, <a href="https://www.ign.com/wikis/aion-2/Aion_2_November_25_2026_Patch_Notes" target="_blank" rel="noopener noreferrer">IGN</a>, <a href="https://store.steampowered.com/news/app/3393110/view/675138605143818271" target="_blank" rel="noopener noreferrer">Steam</a>). По умолчанию установлена комиссия 20% для World Market / World Exchange; ставку можно изменить вручную.</p></section></main>
+<footer class="site-footer"><div class="wrap"><div class="foot-grid"><div class="foot-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bfg)"/><path d="M16 6.2 21.6 11.4h-3.4v2.4H24v2.6h-4.4l-.8 7.4h-5.6l-.8-7.4H8v-2.6h5.8v-2.4h-3.4L16 6.2z" fill="#FFFFFF"/></svg><div class="word">Buff<em class="bf-accent">Forge</em></div><p>Игровые инструменты, трекеры и калькуляторы. У каждой цифры — открытый источник.</p></div><div><h2>Сайт</h2><div class="links"><a href="/ru/">Главная</a><a href="/ru/about/">О проекте</a><a href="mailto:feedback@buffforge.com">Сообщить об ошибке</a></div></div><div><h2>Игры</h2><div class="links"><a href="/ru/desktop-pension-squad/">Desktop Pension Squad</a><a href="/ru/aion-2/">AION 2</a><a href="/ru/gta-6/">GTA 6</a><a href="/ru/rob-run/">ROB RUN</a><a href="/ru/path-of-exile-2/">Path of Exile 2</a></div></div><div><h2>Язык</h2><div class="links"><a href="/">English version</a><a href="/ru/" class="current" aria-current="true">Русский</a></div></div></div></div></footer>
+<script>document.querySelectorAll(".navdrop summary").forEach(function(s){s.addEventListener("click",function(){document.querySelectorAll(".navdrop").forEach(function(d){if(d!==s.parentElement){d.removeAttribute("open");}});});});</script>
+<script>
+(function(){
+  var mode='sell';
+  var fPrice=document.getElementById('am-price'),fCost=document.getElementById('am-cost'),fQty=document.getElementById('am-qty'),fTax=document.getElementById('am-tax');
+  function fmt(n){return Math.round(n).toLocaleString();}
+  function calc(){
+    var p=Math.max(0,parseFloat(fPrice.value)||0);
+    var cost=Math.max(0,parseFloat(fCost.value)||0);
+    var qty=Math.max(1,parseInt(fQty.value,10)||1);
+    var taxPct=Math.min(99,Math.max(0,parseFloat(fTax.value)||0));
+    var rate=taxPct/100;
+    var listPer=(mode==='sell')?p:(rate<1?p/(1-rate):0);
+    var gross=listPer*qty;
+    var taxAmt=gross*rate;
+    var net=gross-taxAmt;
+    var totalCost=cost*qty;
+    var profit=net-totalCost;
+    var roi=totalCost>0?((profit/totalCost)*100):0;
+    var be=rate<1?(cost/(1-rate)):0;
+
+    document.getElementById('am-main-lbl').textContent=(mode==='sell')?'Чистая выручка на руки':'Минимальная цена выставления';
+    document.getElementById('am-main-val').textContent=(mode==='sell')?fmt(net):fmt(listPer);
+    document.getElementById('am-gross').textContent=fmt(gross);
+    document.getElementById('am-tax-out').textContent='-'+fmt(taxAmt);
+    document.getElementById('am-be').textContent=fmt(be);
+    var prEl=document.getElementById('am-profit-box');
+    var prVal=document.getElementById('am-profit');
+    prVal.textContent=(profit>=0?'+':'')+fmt(profit)+(totalCost>0?' ('+roi.toFixed(1)+'%)':'');
+    prEl.className='am-kpi '+(profit>=0?'pos':'neg');
+    document.getElementById('am-bar-net').style.width=(100-taxPct)+'%';
+    document.getElementById('am-bar-tax').style.width=taxPct+'%';
+
+    var rows=[5,10,20,35,50].map(function(m){
+      var wantNet=cost*(1+m/100);
+      var lp=rate<1?(wantNet/(1-rate)):0;
+      var tx=lp*rate;
+      var pf=wantNet-cost;
+      return '<tr><td>+'+m+'%</td><td>'+fmt(lp)+'</td><td>-'+fmt(tx)+'</td><td>+'+fmt(pf)+'</td></tr>';
+    }).join('');
+    document.getElementById('am-tbl-body').innerHTML=rows;
+  }
+  document.querySelectorAll('#am-mode button').forEach(function(b){
+    b.addEventListener('click',function(){
+      mode=b.getAttribute('data-m');
+      document.querySelectorAll('#am-mode button').forEach(function(x){x.classList.toggle('active',x===b);});
+      document.getElementById('am-price-lbl').textContent=(mode==='sell')?'Цена выставления за 1 шт.':'Желаемая сумма на руки за 1 шт.';
+      calc();
+    });
+  });
+  document.querySelectorAll('.am-preset').forEach(function(b){
+    b.addEventListener('click',function(){
+      fTax.value=b.getAttribute('data-t');
+      document.querySelectorAll('.am-preset').forEach(function(x){x.classList.toggle('active',x===b);});
+      calc();
+    });
+  });
+  [fPrice,fCost,fQty,fTax].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script></body>
+</html>
