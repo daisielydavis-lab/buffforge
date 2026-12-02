@@ -33,8 +33,12 @@ python3 scripts/build_rob.py        # ROB RUN Federal Raid countdown, loot profi
   returning visitors do not keep a stale 4-hour cached copy.
 - `scripts/shell.py` — shared header / footer / head tags / JSON-LD.
   `head()` emits canonicals, reciprocal hreflang plus `x-default` on the
-  English URL when a pair exists, Open Graph (including `og:locale:alternate`
-  and a 1200×630 brand `og:image`), and Twitter `summary_large_image` cards.
+  English URL when a pair exists (a single-language page points `x-default`
+  at that same URL and does not invent the missing language), Open Graph
+  (including `og:locale:alternate`, a 1200×630 brand `og:image`, and
+  `og:image:alt`), and Twitter `summary_large_image` cards with
+  `twitter:image:alt`. `/favicon.ico` and `/apple-touch-icon.png` are the
+  unofficial mark rasterized from `assets/favicon.svg`.
   `og:type` is `article` when the page JSON-LD is Article, BlogPosting,
   NewsArticle, or HowTo, and `website` otherwise. The footer states that
   BuffForge is unofficial and unaffiliated with the game publishers.

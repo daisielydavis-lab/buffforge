@@ -468,8 +468,8 @@ PROFIT = {
         ],
         "gear": "Снаряжение (деньги)",
         "other": "Прочие расходы (деньги)",
-        "split": "Разделить на",
-        "split_opts": ["1 игрока", "2 игроков", "3 игроков", "4 игроков"],
+        "split": "Игроки в дележе",
+        "split_opts": ["1 игрок", "2 игрока", "3 игрока", "4 игрока"],
         "cargo_note": "У грузов бонус дурной славы меньше (максимум +25%). Точные цены продажи берутся из диапазона цен источника, когда уровень поддерживается.",
         "base": "Базовая выручка",
         "sale": "Примерная выручка",
@@ -1950,7 +1950,7 @@ FEL_FAQ_HTML_6 = ('Посмотрите последние официальны�
 
 
 def failed_location_page():
-    """RU-only guide. No English page and no hreflang alternate."""
+    """RU-only guide. No English article, so hreflang is ru + x-default on this URL."""
     canon = "/ru/rob-run/failed-to-enter-location/"
     title = "ROB RUN Failed to Enter Location: почему не получается зайти в дом и как исправить ошибку — BuffForge"
     desc = ("«Failed to enter location»: игра не смогла завершить переход в дом или поселение. "
@@ -2143,7 +2143,7 @@ def failed_location_page():
               "acceptedAnswer": {"@type": "Answer", "text": a}}
              for q, a in FEL_FAQ]},
     ]
-    return page("ru", title, desc, canon, None, body, jsonld=jl,
+    return page("ru", title, desc, canon, {"ru": canon}, body, jsonld=jl,
                 switch_path="/rob-run/", games=("rob-run",))
 
 

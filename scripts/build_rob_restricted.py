@@ -7,7 +7,8 @@ First pilot guide under BuffForge's E-E-A-T & Evergreen Content Standard:
 - Answer-first hero + interactive Eligibility Checker directly below hero
 - Strict separation of Official (Kefir Dec 1 update / Build 27059819 / Microsoft docs),
   Community reports (Steam & Reddit), and Unverified items
-- Schema: BlogPosting + BreadcrumbList + WebApplication (zero fake ratings)
+- Schema: Article + BreadcrumbList + FAQPage. The eligibility checker stays
+  on the page; the guide is not marked up as a WebApplication or Offer.
 """
 import os
 import sys
@@ -16,6 +17,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shell import (BASE, breadcrumb_jsonld, crumbs_html, page)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _faq_jsonld(pairs):
+    return {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in pairs
+        ],
+    }
 
 STEAM_DEC1 = "https://store.steampowered.com/news/app/4262460/view/712293302073822080"
 STEAMDB_BUILD = "https://steamdb.info/patchnotes/27059819/"
@@ -182,7 +194,7 @@ def checker_js(lang):
 def build_en():
     canon = "/rob-run/restricted-servers/"
     alt = {"en": "/rob-run/restricted-servers/", "ru": "/ru/rob-run/restricted-servers/"}
-    title = "ROB RUN Restricted Servers: Requirements & How to Join"
+    title = "ROB RUN Restricted Servers: Requirements & How to Join — BuffForge"
     desc = "Learn how to join ROB RUN restricted servers, check the 500-year jail time and $17.99 purchase requirements, and verify TPM 2.0 and Secure Boot."
 
     checker_html = (
@@ -324,7 +336,7 @@ def build_en():
     jl = [
         breadcrumb_jsonld("en", [("Home", "/"), ("ROB RUN", "/rob-run/"), ("Restricted Servers", canon)]),
         {
-            "@context": "https://schema.org", "@type": "BlogPosting",
+            "@context": "https://schema.org", "@type": "Article",
             "headline": "How to Join Restricted Servers in ROB RUN: Jail Time, TPM and Secure Boot",
             "description": desc,
             "datePublished": "2026-12-02", "dateModified": "2026-12-02",
@@ -332,14 +344,20 @@ def build_en():
             "publisher": {"@type": "Organization", "name": "BuffForge", "url": BASE + "/"},
             "mainEntityOfPage": BASE + canon,
         },
-        {
-            "@context": "https://schema.org", "@type": "WebApplication",
-            "name": "ROB RUN Restricted Server Eligibility Checker",
-            "applicationCategory": "GameApplication",
-            "operatingSystem": "Web",
-            "url": BASE + canon + "#checker",
-            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        },
+        _faq_jsonld([
+            ("Are ROB RUN restricted servers free?",
+             "Some restricted servers use a jail-time requirement rather than a spending requirement. Standard free-to-play servers also remain available."),
+            ("Can standard and restricted server players meet in Looty Bay?",
+             "No. Kefir has confirmed that the two matchmaking pools remain separate, including in Looty Bay."),
+            ("Is $17.99 a monthly subscription?",
+             "The official announcement describes cumulative in-game purchases, not a monthly subscription."),
+            ("Can I join without TPM 2.0 or Secure Boot?",
+             "The published restricted-server requirements specify that both must be enabled."),
+            ("Can a VPN unlock restricted servers?",
+             "A VPN does not satisfy account progression, purchase or hardware security requirements. Restricted servers are not a conventional geographical region lock."),
+            ("Can the entry requirements change?",
+             "Yes. Kefir has stated that the requirements may be adjusted based on how the system performs."),
+        ]),
     ]
     html_out = page("en", title, desc, canon, alt, body, jsonld=jl, games=("rob-run",), tail=checker_js("en"))
     out = os.path.join(ROOT, "rob-run/restricted-servers/index.html")
@@ -352,7 +370,7 @@ def build_en():
 def build_ru():
     canon = "/ru/rob-run/restricted-servers/"
     alt = {"en": "/rob-run/restricted-servers/", "ru": "/ru/rob-run/restricted-servers/"}
-    title = "Ограниченные серверы ROB RUN: требования и как зайти (500 лет, $17.99, TPM 2.0)"
+    title = "Ограниченные серверы ROB RUN: требования и как зайти (500 лет, $17.99, TPM 2.0) — BuffForge"
     desc = "Как зайти на ограниченные серверы (Restricted Servers) в ROB RUN: проверьте требования по сроку 500 лет или покупкам от $17.99, а также статус TPM 2.0 и Secure Boot."
 
     checker_html = (
@@ -446,7 +464,7 @@ def build_ru():
     jl = [
         breadcrumb_jsonld("ru", [("Главная", "/ru/"), ("ROB RUN", "/ru/rob-run/"), ("Ограниченные серверы", canon)]),
         {
-            "@context": "https://schema.org", "@type": "BlogPosting",
+            "@context": "https://schema.org", "@type": "Article",
             "headline": "Как зайти на ограниченные серверы ROB RUN: срок 500 лет, TPM 2.0 и Secure Boot",
             "description": desc,
             "datePublished": "2026-12-02", "dateModified": "2026-12-02",
@@ -454,14 +472,16 @@ def build_ru():
             "publisher": {"@type": "Organization", "name": "BuffForge", "url": BASE + "/ru/"},
             "mainEntityOfPage": BASE + canon,
         },
-        {
-            "@context": "https://schema.org", "@type": "WebApplication",
-            "name": "Проверка доступа к ограниченным серверам ROB RUN",
-            "applicationCategory": "GameApplication",
-            "operatingSystem": "Web",
-            "url": BASE + canon + "#checker",
-            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        },
+        _faq_jsonld([
+            ("Ограниченные серверы платные?",
+             "Часть серверов требует 500 лет игрового срока без доната, а обычные бесплатные серверы также остаются доступными."),
+            ("$17.99 — это ежемесячная подписка?",
+             "Нет, в официальном объявлении указаны суммарные внутриигровые покупки, а не ежемесячная подписка."),
+            ("Поможет ли VPN попасть на ограниченный сервер?",
+             "Нет. Это не географическая блокировка, а проверка прогресса/покупок и TPM 2.0 + Secure Boot."),
+            ("Встречаются ли игроки обычных и ограниченных серверов в Looty Bay?",
+             "Нет, Kefir подтвердила раздельный матчмейкинг, включая Looty Bay."),
+        ]),
     ]
     html_out = page("ru", title, desc, canon, alt, body, jsonld=jl, games=("rob-run",), tail=checker_js("ru"))
     out = os.path.join(ROOT, "ru/rob-run/restricted-servers/index.html")
