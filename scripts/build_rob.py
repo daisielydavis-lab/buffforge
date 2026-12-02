@@ -104,7 +104,8 @@ COUNT = {
             'The <a href="https://t.me/robrungame/67">11 Nov 2026 Telegram post</a> also names vehicles, real estate, land, unlocked skill-tree items, recorded clan spending and bribes as confiscated, and a B-coin balance as kept. '
             'First raid and the 7-day server life: that post. '
             'EU 17:00 UTC and East US 8:00 PM ET, plus extra servers: <a href="https://store.steampowered.com/news/app/4262460/view/712291399099220569">Steam news, 4 Nov 2026</a>. '
-            'FAQ re-read 22 Nov 2026: the seven-day rule is unchanged. The 20 Nov 2026 Steam patch notes do not mention the raid timer.'
+            'FAQ re-read 22 Nov 2026: the seven-day rule is unchanged. The 20 Nov 2026 Steam patch notes do not mention the raid timer. '
+            'The <a href="https://store.steampowered.com/news/app/4262460/view/712293302073822080">1 Dec 2026 Steam update</a> (22:10 Beijing time) also does not mention it. That post does match city players from servers closer in wipe age; that is matchmaking, not a new wipe length.'
         ),
         "planner_link": (
             'Planning what to keep through the raid? <a href="/rob-run/wipe-planner/">Use the ROB RUN wipe planner</a> '
@@ -151,7 +152,8 @@ COUNT = {
             'В <a href="https://t.me/robrungame/67">посте Telegram от 11 ноября 2026</a> к конфискации также отнесены транспорт, недвижимость, земля, открытые предметы древа, учтённые траты на клан и взятки, а баланс B-coin сохраняется. '
             'Первая облава и срок жизни сервера в семь дней — тот же пост. '
             'EU в 17:00 UTC, восток США в 20:00 ET и дополнительные серверы: <a href="https://store.steampowered.com/news/app/4262460/view/712291399099220569">новость Steam от 4 ноября 2026</a>. '
-            'FAQ перечитан 22 ноября 2026: правило семи дней не изменилось. В патчноутах Steam от 20 ноября 2026 таймер облавы не упоминается.'
+            'FAQ перечитан 22 ноября 2026: правило семи дней не изменилось. В патчноутах Steam от 20 ноября 2026 таймер облавы не упоминается. '
+            'В <a href="https://store.steampowered.com/news/app/4262460/view/712293302073822080">обновлении Steam от 1 декабря 2026</a> (22:10 по Пекину) его тоже нет. Там городской подбор сближает серверы по возрасту вайпа — это матчмейкинг, а не новая длина вайпа.'
         ),
         "planner_link": (
             'Планируете, что сохранить? <a href="/ru/rob-run/wipe-planner/">Планировщик вайпа ROB RUN</a>: '
@@ -416,7 +418,7 @@ PROFIT = {
         "export": "Export haul CSV",
         "note": "Kefir’s help pages call the in-game money cash. No currency symbol is shown here because none is published on those pages.",
         "data_h": "Data & sources",
-        "data_p": "Source: <a href=\"https://robrunwiki.com/en/data/\">ROB RUN Wiki open data</a>, original <a href=\"https://robrunwiki.com/data/items.csv\">items.csv</a>, game version 0.7.0. English and Russian names, categories and the minimum/maximum sale prices come from that catalogue. Intermediate Notoriety tiers use the documented multipliers — the CSV only publishes the two end prices. The 20 Nov 2026 official notes did not list price changes. These are still 0.7.0 estimates, not a new price table. This tool is not affiliated with Kefir.",
+        "data_p": "Source: <a href=\"https://robrunwiki.com/en/data/\">ROB RUN Wiki open data</a>, original <a href=\"https://robrunwiki.com/data/items.csv\">items.csv</a>, game version 0.7.0. English and Russian names, categories and the minimum/maximum sale prices come from that catalogue. Intermediate Notoriety tiers use the documented multipliers — the CSV only publishes the two end prices. The 20 Nov 2026 and 1 Dec 2026 official notes did not list price changes. The 1 Dec notes add a red fuse with enhanced protection, loot only and a low drop chance, and publish no sale price or other stats, so it is not in this catalogue. These are still 0.7.0 estimates, not a new price table. This tool is not affiliated with Kefir.",
         "import_label": "Import updated items.csv",
         "reset": "Reset to site data",
         "import_note": "An imported CSV works for this session only and is not saved. To update the site database, it has to be rebuilt from the public catalogue.",
@@ -431,7 +433,7 @@ PROFIT = {
             ("Why isn’t backpack slot optimization included?",
              "The public catalogue does not provide verified occupied-slot data for every loot item. We do not invent slot counts or rank items on unverified storage assumptions."),
         ],
-        "sources": "Item prices: public catalogue at robrunwiki.com, game version 0.7.0. 569 entries, 373 with a published sale price. Not live prices — confirm in game. The 20 Nov 2026 official Steam notes did not list price changes, so these figures stay labelled 0.7.0. BuffForge is an independent fan project, not affiliated with Kefir.",
+        "sources": "Item prices: public catalogue at robrunwiki.com, game version 0.7.0. 569 entries, 373 with a published sale price. Not live prices — confirm in game. The 20 Nov 2026 and 1 Dec 2026 official Steam notes did not list price changes, so these figures stay labelled 0.7.0. The 1 Dec notes describe a red fuse with no published price. BuffForge is an independent fan project, not affiliated with Kefir.",
     },
     "ru": {
         "title": "Калькулятор добычи ROB RUN — BuffForge",
@@ -483,7 +485,7 @@ PROFIT = {
         "export": "Экспорт в CSV",
         "note": "В справке Kefir игровая валюта названа просто деньгами. Символа на странице нет: в этих справках его не публикуют.",
         "data_h": "Данные и источники",
-        "data_p": "Источник: <a href=\"https://robrunwiki.com/en/data/\">открытые данные ROB RUN Wiki</a>, исходный <a href=\"https://robrunwiki.com/data/items.csv\">items.csv</a>, версия игры 0.7.0. Английские и русские названия, категории и минимальная/максимальная цены — из этого каталога. Промежуточные уровни дурной славы рассчитаны по документированным множителям: в CSV опубликованы только две крайние цены. Сайт не связан с Kefir.",
+        "data_p": "Источник: <a href=\"https://robrunwiki.com/en/data/\">открытые данные ROB RUN Wiki</a>, исходный <a href=\"https://robrunwiki.com/data/items.csv\">items.csv</a>, версия игры 0.7.0. Английские и русские названия, категории и минимальная/максимальная цены — из этого каталога. Промежуточные уровни дурной славы рассчитаны по документированным множителям: в CSV опубликованы только две крайние цены. В официальных заметках от 20 ноября и 1 декабря 2026 цен нет. 1 декабря описан красный предохранитель с усиленной защитой: только добыча, низкий шанс, без цены и других цифр — в этом каталоге его нет. Это по-прежнему оценки 0.7.0, не новая таблица. Сайт не связан с Kefir.",
         "import_label": "Импортировать обновлённый items.csv",
         "reset": "Сбросить к данным сайта",
         "import_note": "Импортированный CSV работает только в этой сессии и не сохраняется. Чтобы обновить базу сайта, её нужно пересобрать из открытого каталога.",
@@ -498,7 +500,7 @@ PROFIT = {
             ("Почему нет оптимизации по клеткам рюкзака?",
              "В открытом каталоге нет проверенных данных о том, сколько клеток занимает каждый предмет. Мы не выдумываем эти числа и не строим на них рейтинг."),
         ],
-        "sources": "Цены предметов: открытый каталог robrunwiki.com, версия игры 0.7.0. Всего 569 записей, 373 — с опубликованной ценой продажи. Цены не живые — проверяйте в игре. В официальных заметках Steam от 20 ноября 2026 цен нет, поэтому подпись остаётся 0.7.0. BuffForge — независимый фанатский проект, не связан с Kefir.",
+        "sources": "Цены предметов: открытый каталог robrunwiki.com, версия игры 0.7.0. Всего 569 записей, 373 — с опубликованной ценой продажи. Цены не живые — проверяйте в игре. В официальных заметках Steam от 20 ноября и 1 декабря 2026 цен нет, поэтому подпись остаётся 0.7.0. В заметках от 1 декабря у красного предохранителя нет цены. BuffForge — независимый фанатский проект, не связан с Kefir.",
     },
 }
 
@@ -1178,7 +1180,7 @@ SPLIT = {
         "total": "Shares add up to",
         "cash": "cash",
         "note": "Weights are yours — the game does not publish a split. Amounts are the cash you typed.",
-        "sources": "No in-game split ratio is used. Cash wording follows Kefir’s FAQ. Reviewed 22 Nov 2026: the 20 Nov patch notes do not change this page. You still type the cash.",
+        "sources": "No in-game split ratio is used. Cash wording follows Kefir’s FAQ. Reviewed 22 Nov 2026: the 20 Nov patch notes do not change this page. The 1 Dec 2026 Steam notes do not add a split ratio either. You still type the cash.",
     },
     "ru": {
         "title": "Делёж добычи в отряде ROB RUN — BuffForge",
@@ -1199,7 +1201,7 @@ SPLIT = {
         "total": "Доли в сумме",
         "cash": "деньги",
         "note": "Веса задаёте вы: в игре готовой схемы дележа нет. Сумма — те деньги, которые вы ввели.",
-        "sources": "Игрового коэффициента дележа здесь нет. Слово «деньги» — из справки Kefir. Проверено 22 ноября 2026: патч от 20 ноября эту страницу не меняет. Сумму по-прежнему вводите вы.",
+        "sources": "Игрового коэффициента дележа здесь нет. Слово «деньги» — из справки Kefir. Проверено 22 ноября 2026: патч от 20 ноября эту страницу не меняет. Заметки Steam от 1 декабря 2026 тоже не задают коэффициент дележа. Сумму по-прежнему вводите вы.",
     },
 }
 
@@ -2281,7 +2283,7 @@ WIPE = {
         "rule_h": "Every 7 days",
         "rule_p": "The Federal Raid resets server-held property. Your accumulated jail time and a small set of character progress carry over. Each server has its own clock.",
         "rule_link": "Read the official FAQ",
-        "chips": ["Keep/lose list re-read 22 Nov 2026", "Official / community sources labeled", "Saved in your browser", "No account required"],
+        "chips": ["Keep/lose list re-read 22 Nov 2026", "1 Dec 2026 notes: 7-day rule unchanged", "Official / community sources labeled", "Saved in your browser", "No account required"],
         "ws_h": "Your wipe workspace",
         "server_label": "Server",
         "server_default": "My server",
@@ -2340,7 +2342,7 @@ WIPE = {
         "import_bad": "That file is not a valid wipe-planner backup.",
         "sources_h": "Rules & sources",
         "sources_lede": "Primary source first. Unknowns stay unknown.",
-        "review_note": "Keep and lose lists re-read against the Kefir FAQ on 22 Nov 2026. The 20 Nov Steam patch notes do not mention wipe rules. The 17 Nov notes introduced daily and overall jail-time limits and did not publish the numbers, so this page does not add a cap. Early-access rules can still change. If sources conflict, trust newer official information and the in-game interface.",
+        "review_note": "Keep and lose lists re-read against the Kefir FAQ on 22 Nov 2026. The 20 Nov Steam patch notes do not mention wipe rules. The 1 Dec 2026 Steam update (22:10 Beijing time) also does not: it opens restricted servers, matches city players from servers closer in wipe age, and adds a red fuse with no published stats. The 17 Nov notes introduced daily and overall jail-time limits and did not publish the numbers, so this page does not add a cap. Early-access rules can still change. If sources conflict, trust newer official information and the in-game interface.",
         "check_h": "Your pre-wipe checklist",
         "check_lede": "Suggested preparation steps, plus any tasks you add. Nothing is sent to a server.",
         "check_progress": "Preparation progress",
@@ -2356,7 +2358,7 @@ WIPE = {
             ("/rob-run/jail-time-authority-calculator/", "Jail Time & Authority Calculator",
              "Work out your wipe sentence: $500,000 = +1 year, capped at 40 years per server."),
         ],
-        "sources": "Wipe rules: Kefir FAQ “What is the Federal Raid (Wipe)?” (re-read 22 Nov 2026; the 20 Nov patch notes do not mention them); extra items: official Telegram post, 11 Nov 2026; community FAQ: ROB RUN Info. BuffForge is an independent fan project, not affiliated with Kefir.",
+        "sources": "Wipe rules: Kefir FAQ “What is the Federal Raid (Wipe)?” (re-read 22 Nov 2026; the 20 Nov and 1 Dec 2026 Steam notes do not mention them); extra items: official Telegram post, 11 Nov 2026; community FAQ: ROB RUN Info. BuffForge is an independent fan project, not affiliated with Kefir.",
         "track": "+ Track",
         "tracked": "✓ Tracked",
         "remove": "Remove",
@@ -2403,7 +2405,7 @@ WIPE = {
         "rule_h": "Каждые 7 дней",
         "rule_p": "Федеральная облава сбрасывает имущество сервера. Накопленный тюремный срок и небольшой набор прогресса персонажа сохраняются. У каждого сервера свой таймер.",
         "rule_link": "Читать справку Kefir",
-        "chips": ["Списки перечитаны 22 ноября 2026", "Источники помечены: официальные и сообщества", "Сохраняется в вашем браузере", "Без регистрации"],
+        "chips": ["Списки перечитаны 22 ноября 2026", "Заметки 1 декабря: правило 7 дней без изменений", "Источники помечены: официальные и сообщества", "Сохраняется в вашем браузере", "Без регистрации"],
         "ws_h": "Ваше рабочее место для вайпа",
         "server_label": "Сервер",
         "server_default": "Мой сервер",
@@ -2462,7 +2464,7 @@ WIPE = {
         "import_bad": "Этот файл — не резервная копия планировщика вайпа.",
         "sources_h": "Правила и источники",
         "sources_lede": "Сначала основной источник. Неизвестное остаётся неизвестным.",
-        "review_note": "Списки «сохраняется» и «сбрасывается» перечитаны по справке Kefir 22 ноября 2026. В патчноутах Steam от 20 ноября правил вайпа нет. Заметки от 17 ноября ввели дневной и общий пределы тюремного срока и не назвали числа, поэтому предела здесь нет. Правила раннего доступа всё ещё могут измениться. При конфликте источников доверяйте более свежей официальной информации и игре.",
+        "review_note": "Списки «сохраняется» и «сбрасывается» перечитаны по справке Kefir 22 ноября 2026. В патчноутах Steam от 20 ноября правил вайпа нет. В обновлении Steam от 1 декабря 2026 (22:10 по Пекину) их тоже нет: там ограниченные серверы, более близкий по возрасту вайпа подбор в городе и красный предохранитель без опубликованных характеристик. Заметки от 17 ноября ввели дневной и общий пределы тюремного срока и не назвали числа, поэтому предела здесь нет. Правила раннего доступа всё ещё могут измениться. При конфликте источников доверяйте более свежей официальной информации и игре.",
         "check_h": "Ваш чек-лист перед вайпом",
         "check_lede": "Предлагаемые шаги подготовки и ваши задачи. На сервер ничего не отправляется.",
         "check_progress": "Прогресс подготовки",
@@ -2478,7 +2480,7 @@ WIPE = {
             ("/ru/rob-run/jail-time-authority-calculator/", "Калькулятор тюремного срока и авторитета",
              "Посчитайте срок за вайп: $500 000 = +1 год, максимум 40 лет с сервера."),
         ],
-        "sources": "Правила вайпа: справка Kefir «Что такое облава федералов — вайп?» (перечитано 22 ноября 2026; в патче от 20 ноября их нет); дополнительные предметы: официальный пост в Telegram от 11 ноября 2026; FAQ сообщества: ROB RUN Info. BuffForge — независимый фанатский проект, не связан с Kefir.",
+        "sources": "Правила вайпа: справка Kefir «Что такое облава федералов — вайп?» (перечитано 22 ноября 2026; в патчах Steam от 20 ноября и 1 декабря 2026 их нет); дополнительные предметы: официальный пост в Telegram от 11 ноября 2026; FAQ сообщества: ROB RUN Info. BuffForge — независимый фанатский проект, не связан с Kefir.",
         "track": "+ Отслеживать",
         "tracked": "✓ Отслеживается",
         "remove": "Убрать",

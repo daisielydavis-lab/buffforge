@@ -32,12 +32,20 @@ python3 scripts/build_rob.py        # ROB RUN Federal Raid countdown, loot profi
   replacement with the new hash (`git hash-object assets/site.css`) so
   returning visitors do not keep a stale 4-hour cached copy.
 - `scripts/shell.py` — shared header / footer / head tags / JSON-LD.
+  `head()` emits canonicals, reciprocal hreflang plus `x-default` on the
+  English URL when a pair exists, Open Graph (including `og:locale:alternate`
+  and a 1200×630 brand `og:image`), and Twitter `summary_large_image` cards.
+  `og:type` is `article` when the page JSON-LD is Article, BlogPosting,
+  NewsArticle, or HowTo, and `website` otherwise. The footer states that
+  BuffForge is unofficial and unaffiliated with the game publishers.
   Also the single place for the site-wide GTM snippet (GTM-PQNKG4CV,
   added 2026-11-13). It loads only when `location.hostname` is
   `buffforge.com`, and it must push `{event:'gtm.js'}` before loading
   `gtm.js`. The GA4 tag `G-MV0P0LF5YM` lives in that container, not as
   a second inline `gtag('config')`. Every page built from `head()`
   carries it; verify with `grep -r GTM-PQNKG4CV --include='*.html' .`.
+  The Path of Exile 2 1.0 guide HTML is hand-authored (not emitted by
+  `head()`); keep its share tags in line with this list when they change.
 
 ## Rules that must survive any rebuild
 

@@ -149,7 +149,9 @@ EN = {
     "dataLine": ("Extracted 15 Nov 2026 \u00b7 dataset v1.0.3 (build 26637932). "
                  "Checked 22 Nov 2026 against dpsquad.wiki v1.0.6 (build 26804378): "
                  "workshop, stages, gear and boxes reported unchanged; encrypted rules "
-                 "still from v1.0.3. Not a new extract. Fan wiki, not official."),
+                 "still from v1.0.3. Not a new extract. Official v1.0.7 notes "
+                 "(26 Nov 2026) add Geumeum and change Minos stats; those rows are "
+                 "not in this extract. Fan wiki, not official."),
     "sourcesLabel": "Sources:",
     "sources": [
         ("Steam", STEAM_SEARCH),
@@ -311,6 +313,8 @@ RU = {
                  "\u0421\u0432\u0435\u0440\u043a\u0430 22 \u043d\u043e\u044f\u0431\u0440\u044f 2026 \u0441 dpsquad.wiki v1.0.6 (\u0441\u0431\u043e\u0440\u043a\u0430 26804378): "
                  "workshop, \u044d\u0442\u0430\u043f\u044b, \u0441\u043d\u0430\u0440\u044f\u0436\u0435\u043d\u0438\u0435 \u0438 \u0441\u0443\u043d\u0434\u0443\u043a\u0438 \u0431\u0435\u0437 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439; "
                  "\u0437\u0430\u0448\u0438\u0444\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u0430 \u0432\u0441\u0451 \u0435\u0449\u0451 \u0438\u0437 v1.0.3. \u042d\u0442\u043e \u043d\u0435 \u043d\u043e\u0432\u0430\u044f \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430. "
+                 "\u0412 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0445 \u0437\u0430\u043c\u0435\u0442\u043a\u0430\u0445 v1.0.7 (26 \u043d\u043e\u044f\u0431\u0440\u044f 2026) \u0435\u0441\u0442\u044c Geumeum "
+                 "\u0438 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u0441\u0442\u0430\u0442\u043e\u0432 Minos; \u044d\u0442\u0438\u0445 \u0441\u0442\u0440\u043e\u043a \u0432 \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0435 \u043d\u0435\u0442. "
                  "\u0424\u0430\u043d\u0430\u0442\u0441\u043a\u0430\u044f \u0432\u0438\u043a\u0438, \u043d\u0435 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u0430\u044f."),
     "sourcesLabel": "\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438:",
     "sources": [
