@@ -1,15 +1,10 @@
 {
   "version": 1,
-  "include": [
-    "/api/rob-run/announcements",
-    "/api/rob-run/announcements/",
-    "/404",
-    "/404/",
-    "/ru/404",
-    "/ru/404/"
-  ],
+  "include": ["/*"],
   "exclude": [
     "/assets/*",
+    "/favicon.ico",
+    "/apple-touch-icon.png",
     "/404.html",
     "/ru/404.html"
   ]
