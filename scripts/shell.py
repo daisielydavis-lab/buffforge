@@ -74,7 +74,7 @@ COPY = {
         "tagline": "Game tools, trackers and calculators. Every number cites a public source.",
         "review_line": "Every number cites a public source. We recheck official sources before publishing. Last data review: 13 November 2026.",
         "affil": ("BuffForge is an independent fan project, not affiliated with, endorsed by, or sponsored "
-                  "by detailgames, storytaco, NCSOFT, Rockstar Games, Take-Two Interactive, Kefir, or Valve Corporation."),
+                  "by detailgames, storytaco, NCSOFT, Rockstar Games, Take-Two Interactive, Kefir, or Grinding Gear Games."),
     },
     "ru": {
         "home": "Главная", "games": "Игры", "about": "О проекте",
@@ -85,7 +85,7 @@ COPY = {
         "tagline": "Игровые инструменты, трекеры и калькуляторы. У каждой цифры — открытый источник.",
         "review_line": "У каждой цифры — открытый источник. Мы перепроверяем официальные источники перед публикацией. Последняя проверка данных: 13 ноября 2026.",
         "affil": ("BuffForge — независимый фанатский проект, не связанный с detailgames, storytaco, NCSOFT, "
-                  "Rockstar Games, Take-Two Interactive, Kefir или Valve Corporation и не одобренный ими."),
+                  "Rockstar Games, Take-Two Interactive, Kefir или Grinding Gear Games и не одобренный ими."),
     },
 }
 
@@ -93,6 +93,33 @@ COPY = {
 def _esc(s):
     return (s.replace("&", "&amp;").replace("<", "&lt;")
              .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+_ARTICLE_TYPES = {"Article", "BlogPosting", "NewsArticle", "HowTo"}
+OG_IMAGE = BASE + "/assets/og.png"
+
+
+def _schema_types(node):
+    found = set()
+    if isinstance(node, dict):
+        kind = node.get("@type")
+        if isinstance(kind, str):
+            found.add(kind)
+        elif isinstance(kind, list):
+            found.update(x for x in kind if isinstance(x, str))
+        for value in node.values():
+            found |= _schema_types(value)
+    elif isinstance(node, list):
+        for item in node:
+            found |= _schema_types(item)
+    return found
+
+
+def _og_type(jsonld):
+    """Article-like pages share as articles. Tools stay website."""
+    if jsonld and (_schema_types(jsonld) & _ARTICLE_TYPES):
+        return "article"
+    return "website"
 
 
 def head(lang, title, desc, canon_path=None, alternates=None, jsonld=None, noindex=False):
@@ -111,18 +138,35 @@ def head(lang, title, desc, canon_path=None, alternates=None, jsonld=None, noind
     ]
     if canon_path is not None:
         lines.append('<link rel="canonical" href="%s%s">' % (BASE, canon_path))
+    locale = "en_US" if lang == "en" else "ru_RU"
+    alt_locale = None
+    if alternates:
+        if lang == "en" and "ru" in alternates:
+            alt_locale = "ru_RU"
+        elif lang == "ru" and "en" in alternates:
+            alt_locale = "en_US"
     lines += [
         '<meta property="og:title" content="%s">' % _esc(title),
         '<meta property="og:description" content="%s">' % _esc(desc),
-        '<meta property="og:type" content="website">',
+        '<meta property="og:type" content="%s">' % _og_type(jsonld),
+        '<meta property="og:site_name" content="BuffForge">',
     ]
     if canon_path is not None:
         lines.append('<meta property="og:url" content="%s%s">' % (BASE, canon_path))
     lines += [
-        '<meta property="og:image" content="%s/assets/og.png">' % BASE,
+        '<meta property="og:image" content="%s">' % OG_IMAGE,
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:locale" content="%s">' % ("en_US" if lang == "en" else "ru_RU"),
+        '<meta property="og:image:alt" content="BuffForge">',
+        '<meta property="og:locale" content="%s">' % locale,
+    ]
+    if alt_locale:
+        lines.append('<meta property="og:locale:alternate" content="%s">' % alt_locale)
+    lines += [
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % _esc(title),
+        '<meta name="twitter:description" content="%s">' % _esc(desc),
+        '<meta name="twitter:image" content="%s">' % OG_IMAGE,
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
         '<link rel="stylesheet" href="/assets/fonts.css">',
         '<link rel="stylesheet" href="/assets/site.css?v=0916ce0">',
@@ -130,7 +174,9 @@ def head(lang, title, desc, canon_path=None, alternates=None, jsonld=None, noind
     if alternates:
         for hl, p in sorted(alternates.items()):
             lines.append('<link rel="alternate" hreflang="%s" href="%s%s">' % (hl, BASE, p))
-        lines.append('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, alternates["en"]))
+        # x-default follows the English URL when the pair exists.
+        if "en" in alternates:
+            lines.append('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, alternates["en"]))
     if jsonld:
         lines.append('<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False))
     # Google Tag Manager (container GTM-PQNKG4CV). Loads ONLY on
@@ -226,10 +272,9 @@ def crumbs_html(lang, items):
 
 def footer_html(lang, games):
     """Four-column footer: brand, Site, Games, Language.
-    No legal/trademark block: the per-game trademark lines and the
-    site-wide review line were removed 2026-11-13 (user decision).
-    The GAMES tm / COPY affil / review_line data stays defined in case
-    it is needed again, but nothing renders it."""
+    The per-game trademark lines and the site-wide review line stay
+    unrendered (removed 2026-11-13). The unaffiliated line is rendered:
+    the site is an unofficial fan project."""
     c = COPY[lang]
     game_links = "".join(
         '<a href="%s">%s</a>' % (GAMES[g]["hub"][lang], GAMES[g]["name"])
@@ -248,11 +293,13 @@ def footer_html(lang, games):
         '<div><h2>%s</h2><div class="links">%s</div></div>'
         '<div><h2>%s</h2><div class="links">%s</div></div>'
         '</div>'
+        '<p class="legal">%s</p>'
         '</div></footer>'
         % (ANVIL_SVG, c["tagline"], "Site" if lang == "en" else "Сайт",
            c["home_url"], c["home"],
            c["about_url"], c["about"], EMAIL, c["report"],
-           c["games"], game_links, "Language" if lang == "en" else "Язык", lang_items)
+           c["games"], game_links, "Language" if lang == "en" else "Язык", lang_items,
+           c["affil"])
     )
 
 
