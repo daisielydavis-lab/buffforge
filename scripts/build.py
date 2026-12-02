@@ -372,9 +372,9 @@ def home_page(lang):
         "en": {
             "crest": "BuffForge Gaming Portal",
             "crest_live": "● 1.0 LAUNCH WINDOW",
-            "h1": 'Game Tools, Stats &amp; <em>Sourced Guides</em>',
+            "h1": 'Game Tools, Trackers &amp; <em>Calculators</em>',
             "sub": "Live timers, calculators, and verified guides organized by game — zero ads, zero logins, every figure backed by a public source.",
-            "search_ph": "Search 18 tools & guides (PoE 2, resistance, wipe, fuse, GTA 6)...",
+            "search_ph": "Search tools and guides (PoE 2, resistance, wipe, fuse, GTA 6)...",
             "search_btn": "Search",
             "m_poe": "PoE 2 1.0 Launch",
             "m_tools": "Live Tools",
@@ -406,7 +406,7 @@ def home_page(lang):
         "ru": {
             "crest": "Игровой портал BuffForge",
             "crest_live": "● РЕЛИЗ 1.0",
-            "h1": 'Игровые инструменты и <em>проверенные гайды</em>',
+            "h1": 'Игровые инструменты, трекеры и <em>калькуляторы</em>',
             "sub": "Живые таймеры, калькуляторы и гайды по играм — без рекламы и регистрации, каждая цифра подтверждена открытым источником.",
             "search_ph": "Поиск по инструментам и гайдам (PoE 2, вайп, слияние, GTA 6)...",
             "search_btn": "Найти",
@@ -467,7 +467,7 @@ def home_page(lang):
         '<div class="v3-search-drop" id="v3-drop"></div></div>'
         '<div class="v3-metrics">'
         '<a class="v3-mpill" href="%s/path-of-exile-2/launch-countdown/"><span>%s</span><strong class="hot" data-live="poe-short">--d --h --m</strong></a>'
-        '<a class="v3-mpill" href="#games"><span>%s</span><strong>%d Live</strong></a>'
+        '<a class="v3-mpill" href="#games"><span>%s</span><strong>%d</strong></a>'
         '<a class="v3-mpill" href="#games"><span>%s</span><strong>%d</strong></a>'
         '<a class="v3-mpill" href="%s/aion-2/daily-tracker/"><span>%s</span><strong data-live="aion-daily">--:--:--</strong></a>'
         '</div></div></section>'
@@ -852,14 +852,14 @@ ABOUT_UI = {
              "body": ("Organized reference pages for characters, weapons, skills, locations, systems "
                       "and other game-specific details — built only from verified sources."),
              "items": "CHARACTERS · BUILDS · DATABASES",
-             "status": "In progress", "cls": "wip",
-             "note": "No wiki pages published yet — the first ones appear when their facts are verified."},
+             "status": "Live", "cls": "live",
+             "note": "DPS Wiki Search is live; additional game wikis are added only when data can be verified."},
             {"icon": "◇", "title": "Guides & explainers",
              "body": ("Clear, searchable articles for common questions, game mechanics, setup, "
                       "and troubleshooting."),
              "items": "HOW-TOS · WALKTHROUGHS · FAQS",
-             "status": "In progress", "cls": "wip",
-             "note": "No guides published yet. Guides appear only when we can source the numbers."},
+             "status": "Live", "cls": "live",
+             "note": None},
         ],
         "method_kicker": "How BuffForge works",
         "method_h": "One game. One connected hub.",
@@ -884,7 +884,7 @@ ABOUT_UI = {
              "Different games need different utilities. The hub structure stays familiar, while the content reflects real gameplay needs. We start with one tool per game and expand only when real players use it."),
         ],
         "affil": ("BuffForge is an independent fan project and is not affiliated with NCSOFT, "
-                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco, or Kefir."),
+                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco, Kefir, or Grinding Gear Games."),
         "cta_kicker": "Help us make it better",
         "cta_h": "Have a useful tool idea?",
         "cta_p": ("We're interested in problems that could be solved with a small calculator, "
@@ -923,14 +923,14 @@ ABOUT_UI = {
              "body": ("Упорядоченные справки по персонажам, оружию, навыкам, локациям, системам "
                       "и другим деталям игры — только по проверенным источникам."),
              "items": "ПЕРСОНАЖИ · СБОРКИ · БАЗЫ ДАННЫХ",
-             "status": "В работе", "cls": "wip",
-             "note": "Пока ни одной страницы вики не опубликовано — первые появятся, когда их факты будут проверены."},
+             "status": "Доступно", "cls": "live",
+             "note": "Поиск по вики DPS уже работает; новые разделы вики добавляются только после проверки данных."},
             {"icon": "◇", "title": "Гайды и объяснения",
              "body": ("Понятные статьи с ответами на частые вопросы, по механикам игры, настройке "
                       "и решению проблем."),
              "items": "КАК СДЕЛАТЬ · ПРОХОЖДЕНИЯ · ВОПРОСЫ",
-             "status": "В работе", "cls": "wip",
-             "note": "Пока гайдов нет. Гайды появляются, только когда мы можем проверить цифры."},
+             "status": "Доступно", "cls": "live",
+             "note": None},
         ],
         "method_kicker": "Как работает BuffForge",
         "method_h": "Одна игра. Один связанный хаб.",
@@ -955,7 +955,7 @@ ABOUT_UI = {
              "Разным играм нужны разные инструменты. Структура хаба привычна, а содержимое отражает реальные нужды игроков. Начинаем с одного инструмента на игру и расширяемся, только когда им реально пользуются."),
         ],
         "affil": ("BuffForge — независимый фанатский проект, не связанный с NCSOFT, "
-                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco и Kefir."),
+                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco, Kefir и Grinding Gear Games."),
         "cta_kicker": "Помогите сделать лучше",
         "cta_h": "Есть идея полезного инструмента?",
         "cta_p": ("Нам интересны задачи, которые можно решить небольшим калькулятором, "
@@ -1090,14 +1090,14 @@ HUB_COPY = {
             "title": "Desktop Pension Squad tools and guides — BuffForge",
             "desc": "Desktop Pension Squad tools: fuse or salvage calculator and a fan wiki search. Official client is v1.0.6. Fusion odds are the v1.0.2 table, checked unchanged on 22 Nov 2026.",
             "h1": "Desktop Pension Squad tools and guides",
-            "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. The official client is v1.0.6. The calculator still uses the Workshop table transcribed from client v1.0.2, Steam build 26611958. On 22 Nov 2026 that same table was still on DPSquad Wiki, which now cites build 26804378 and says the Workshop is unchanged. This is a cross-check, not a new extract. Blank Soul prices stay unknown.",
+            "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. Official notes reached v1.0.7 on 26 Nov 2026: they add a Workshop fusion animation and do not publish a new odds table. The calculator still uses the table transcribed from client v1.0.2, Steam build 26611958, last matched to the v1.0.6 wiki page on 22 Nov 2026. That match is not a new extract. Blank Soul prices stay unknown.",
             "tools_h": "Tools", "guides_h": "Guides",
         },
         "ru": {
             "title": "Desktop Pension Squad: инструменты и гайды — BuffForge",
             "desc": "Инструменты Desktop Pension Squad: калькулятор слияния и поиск по фанатской вики. Официальный клиент — v1.0.6. Шансы слияния — таблица v1.0.2, 22 ноября 2026 сверена как неизменная.",
             "h1": "Инструменты и гайды по Desktop Pension Squad",
-            "lede": "Desktop Pension Squad — бесплатная idle-RPG в раннем доступе Steam. Девять предметов уходят в одно слияние, и игра шансы не показывает. Официальный клиент — v1.0.6. Калькулятор по-прежнему использует таблицу Workshop, переписанную из клиента v1.0.2, сборка Steam 26611958. 22 ноября 2026 года та же таблица была на DPSquad Wiki: вики ссылается на сборку 26804378 и пишет, что Workshop не менялся. Это сверка, а не новая выгрузка. Пустая цена Soul остаётся неизвестной.",
+            "lede": "Desktop Pension Squad — бесплатная idle-RPG в раннем доступе Steam. Девять предметов уходят в одно слияние, и игра шансы не показывает. Официальные заметки дошли до v1.0.7 26 ноября 2026: в мастерской появилась анимация слияния, новой таблицы шансов нет. Калькулятор по-прежнему использует таблицу из клиента v1.0.2, сборка Steam 26611958, сверенную со страницей вики v1.0.6 22 ноября 2026. Это не новая выгрузка. Пустая цена Soul остаётся неизвестной.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
@@ -1138,14 +1138,14 @@ HUB_COPY = {
             "title": "ROB RUN tools and guides — BuffForge",
             "desc": "ROB RUN tools: Federal Raid countdown, loot and squad calculators, and official Steam server announcements. Not a live EU or East US probe. Free Early Access on Steam since 4 Nov 2026.",
             "h1": "ROB RUN tools and guides",
-            "lede": "ROB RUN is Kefir’s free Early Access game on Steam, out since 4 Nov 2026. Seven days after a server opens, the Federal Raid wipes plots, bases, weapons and cash. Time that raid, total a haul, or split it with your squad. The 20 Nov 2026 Steam patch shows online friends in the server list. The server page requests those announcements. It does not measure EU or East US.",
+            "lede": "ROB RUN is Kefir’s free Early Access game on Steam, out since 4 Nov 2026. Seven days after a server opens, the Federal Raid wipes plots, bases, weapons and cash. Time that raid, total a haul, or split it with your squad. On 1 Dec 2026 Kefir opened restricted servers — 500 years of jail time or $17.99 in purchases, plus TPM 2.0 and Secure Boot — and did not change that seven-day raid. The server page requests Steam announcements. It does not measure EU or East US.",
             "tools_h": "Tools", "guides_h": "Guides",
         },
         "ru": {
             "title": "ROB RUN: инструменты и гайды — BuffForge",
             "desc": "Инструменты ROB RUN: отсчёт до Федеральной облавы, добыча, дележ и официальные объявления Steam. Это не проверка серверов EU и East US. Ранний доступ Steam с 4 ноября 2026 года.",
             "h1": "Инструменты и гайды по ROB RUN",
-            "lede": "ROB RUN — бесплатная игра Kefir в раннем доступе Steam с 4 ноября 2026 года. Через семь дней после открытия сервера Федеральная облава обнуляет земли, базы, оружие и деньги. Здесь — отсчёт до облавы, расчёт добычи и дележ в отряде. Патч Steam от 20 ноября 2026 года показывает друзей онлайн в списке серверов. Страница про вход запрашивает эти объявления и не измеряет EU или East US.",
+            "lede": "ROB RUN — бесплатная игра Kefir в раннем доступе Steam с 4 ноября 2026 года. Через семь дней после открытия сервера Федеральная облава обнуляет земли, базы, оружие и деньги. Здесь — отсчёт до облавы, расчёт добычи и дележ в отряде. 1 декабря 2026 Kefir открыла ограниченные серверы — 500 лет срока или $17.99 покупок, плюс TPM 2.0 и Secure Boot — и не меняла этот семидневный срок. Страница про вход запрашивает объявления Steam и не измеряет EU или East US.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
@@ -1796,6 +1796,7 @@ HUB_GUIDE_COVERS = {
     "gta-6-ps5-frame-interpolation": "/assets/games/gta-6-wide.jpg",
     "rob-run-kak-ubrat-lagi": "/assets/rob-run/lag-hero.webp",
     "rob-run-failed-to-enter-location": "/assets/rob-run/fel-hero.webp",
+    "rob-run-restricted-servers": "/assets/games/rob-run-wide.jpg",
 }
 
 

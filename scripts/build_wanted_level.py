@@ -161,7 +161,12 @@ WLH = {
         ],
         "research": (
             "Reviewed 23 November 2026. Based on published game guides; details can "
-            "change with patches, missions and discoveries. Sources: "
+            "change with patches, missions and discoveries. "
+            "<a href=\"https://gta.wiki/w/Grand_Theft_Auto_VI_Title_Update_Notes\" target=\"_blank\" rel=\"noopener noreferrer\">Title Update 930.087.001</a> "
+            "(30 Nov 2026; PS5 01.003.000, Xbox 1.0.3.0) is a later bug-fix patch. "
+            "Published copies of its notes, including "
+            "<a href=\"https://www.polygon.com/gta-6-first-major-patch-game-breaking-bug-fixed/\" target=\"_blank\" rel=\"noopener noreferrer\">Polygon</a>, "
+            "include a police behavior and dialogue fix and do not list new wanted-star values, so the steps here are unchanged. Sources: "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">GTABase Wanted &amp; Heat Guide</a>, "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Polygon: How to lower your wanted and heat level in GTA 6</a>, "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">GameSpot: GTA 6 Safe Codes and Robberies Guide</a>. "
@@ -409,7 +414,12 @@ WLH = {
         ],
         "research": (
             "Проверено 23 ноября 2026 года. По опубликованным гайдам; детали могут "
-            "меняться с патчами, миссиями и открытиями. Источники: "
+            "меняться с патчами, миссиями и открытиями. "
+            "<a href=\"https://gta.wiki/w/Grand_Theft_Auto_VI_Title_Update_Notes\" target=\"_blank\" rel=\"noopener noreferrer\">Title Update 930.087.001</a> "
+            "(30 ноября 2026; PS5 01.003.000, Xbox 1.0.3.0) — более поздний патч с исправлениями. "
+            "В опубликованных копиях заметок, включая "
+            "<a href=\"https://www.polygon.com/gta-6-first-major-patch-game-breaking-bug-fixed/\" target=\"_blank\" rel=\"noopener noreferrer\">Polygon</a>, "
+            "есть правка поведения и реплик полиции и нет новых значений звёзд розыска, поэтому шаги здесь не менялись. Источники: "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">GTABase Wanted &amp; Heat Guide</a>, "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Polygon: How to lower your wanted and heat level in GTA 6</a>, "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">гайд GameSpot по ограблениям и камерам в GTA 6</a>. "

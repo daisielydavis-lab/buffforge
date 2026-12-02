@@ -73,7 +73,8 @@ jobs:
             scripts/build_poe2.py \
             scripts/build_gta_cheats.py \
             scripts/build_aion_market.py \
-            scripts/build_aion_s2_guide.py; do
+            scripts/build_aion_s2_guide.py \
+            scripts/build_rob_restricted.py; do
             if [ -f "$script" ]; then
               echo "==> Running $script"
               python3 "$script"
