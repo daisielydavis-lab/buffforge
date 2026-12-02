@@ -297,14 +297,15 @@ EN_REFRESH = [
 
 def main():
     inner, js = extract()
-    # Idempotent: a second run already has the refreshed sentences.
+    # Idempotent: dst is checked first. Several src strings are prefixes of
+    # dst, so a second run must not append the v1.0.7 sentence again.
     for src, dst in EN_REFRESH:
+        if dst in inner or dst in js:
+            continue
         if src in inner:
             inner = inner.replace(src, dst)
         elif src in js:
             js = js.replace(src, dst)
-        elif dst in inner or dst in js:
-            continue
         else:
             raise SystemExit("build_dps: EN refresh string not found: %r" % src)
     write("desktop-pension-squad/fuse-salvage-calculator/index.html",

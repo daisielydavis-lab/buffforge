@@ -167,16 +167,24 @@ def head(lang, title, desc, canon_path=None, alternates=None, jsonld=None, noind
         '<meta name="twitter:title" content="%s">' % _esc(title),
         '<meta name="twitter:description" content="%s">' % _esc(desc),
         '<meta name="twitter:image" content="%s">' % OG_IMAGE,
+        '<meta name="twitter:image:alt" content="BuffForge">',
+        '<link rel="icon" href="/favicon.ico" sizes="any">',
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<link rel="stylesheet" href="/assets/fonts.css">',
-        '<link rel="stylesheet" href="/assets/site.css?v=0916ce0">',
+        '<link rel="stylesheet" href="/assets/site.css?v=de61a6b">',
     ]
     if alternates:
         for hl, p in sorted(alternates.items()):
             lines.append('<link rel="alternate" hreflang="%s" href="%s%s">' % (hl, BASE, p))
         # x-default follows the English URL when the pair exists.
+        # A single-language page (RU-only guides) points x-default at that
+        # same URL and does not invent an English alternate.
         if "en" in alternates:
             lines.append('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, alternates["en"]))
+        elif len(alternates) == 1:
+            only = next(iter(alternates.values()))
+            lines.append('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, only))
     if jsonld:
         lines.append('<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False))
     # Google Tag Manager (container GTM-PQNKG4CV). Loads ONLY on
@@ -270,21 +278,30 @@ def crumbs_html(lang, items):
             + '<span class="sep">›</span>'.join(parts) + '</nav>')
 
 
-def footer_html(lang, games):
+def footer_html(lang, games, current_path=None, switch_path=None):
     """Four-column footer: brand, Site, Games, Language.
     The per-game trademark lines and the site-wide review line stay
     unrendered (removed 2026-11-13). The unaffiliated line is rendered:
-    the site is an unofficial fan project."""
+    the site is an unofficial fan project.
+    Language links follow the header: the current page, and its hreflang
+    counterpart (switch_path), not the two homepages on every URL."""
     c = COPY[lang]
+    if not current_path:
+        current_path = c["home_url"]
+    if not switch_path:
+        switch_path = "/ru/" if lang == "en" else "/"
+    en_href = current_path if lang == "en" else switch_path
+    ru_href = switch_path if lang == "en" else current_path
     game_links = "".join(
         '<a href="%s">%s</a>' % (GAMES[g]["hub"][lang], GAMES[g]["name"])
         for g in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2"))
     if lang == "en":
-        lang_items = ('<a href="/" class="current" aria-current="true">English</a>'
-                      '<a href="/ru/">Русская версия</a>')
+        lang_items = ('<a href="%s" class="current" aria-current="true">English</a>'
+                      '<a href="%s">Русская версия</a>' % (en_href, ru_href))
     else:
-        lang_items = ('<a href="/">English version</a>'
-                      '<a href="/ru/" class="current" aria-current="true">Русский</a>')
+        lang_items = ('<a href="%s">English version</a>'
+                      '<a href="%s" class="current" aria-current="true">Русский</a>'
+                      % (en_href, ru_href))
     return (
         '<footer class="site-footer"><div class="wrap">'
         '<div class="foot-grid">'
@@ -320,5 +337,5 @@ def page(lang, title, desc, canon_path, alternates, body_html, jsonld=None, swit
         '<a class="skip" href="#main">%s</a>\n%s\n%s\n%s\n%s\n%s</body>\n</html>\n'
         % (lang, head(lang, title, desc, canon_path, alternates, jsonld, noindex=noindex), skip,
            header_html(lang, canon_path, switch_path), body_html,
-           footer_html(lang, games), navdrop_js, tail)
+           footer_html(lang, games, canon_path, switch_path), navdrop_js, tail)
     )

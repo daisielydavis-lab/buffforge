@@ -200,6 +200,14 @@ FEATURE_ART = {"desktop-pension-squad": DPS_FEATURE, "aion-2": AION_FEATURE,
 COVER_ART = {"desktop-pension-squad": DPS_COVER, "aion-2": AION_COVER,
              "gta-6": GTA_COVER, "rob-run": ROB_COVER,
              "path-of-exile-2": POE2_COVER}
+# Publishers already named in the footer. Official art needs a visible credit.
+ART_OWNER = {
+    "desktop-pension-squad": "storytaco",
+    "aion-2": "NCSOFT",
+    "gta-6": "Rockstar Games",
+    "rob-run": "Kefir",
+    "path-of-exile-2": "Grinding Gear Games",
+}
 GSUB = {
     "desktop-pension-squad": {"en": "Steam — Free to play", "ru": "Steam — бесплатно"},
     "aion-2": {"en": "Global servers — 1&nbsp;live tool", "ru": "Глобальные серверы — 1&nbsp;инструмент"},
@@ -456,7 +464,7 @@ def home_page(lang):
     search_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
     hero_html = (
         '<section class="v3-hero">'
-        '<img class="v3-hero-art" src="/assets/games/path-of-exile-2-wide.jpg" alt="">'
+        '<img class="v3-hero-art" src="/assets/games/path-of-exile-2-wide.jpg" alt="%s">'
         '<div class="v3-hero-in">'
         '<div class="v3-crest"><img src="/assets/games/path-of-exile-2-cover.jpg" alt="">'
         '<span>%s</span><span class="live">%s</span></div>'
@@ -470,12 +478,17 @@ def home_page(lang):
         '<a class="v3-mpill" href="#games"><span>%s</span><strong>%d</strong></a>'
         '<a class="v3-mpill" href="#games"><span>%s</span><strong>%d</strong></a>'
         '<a class="v3-mpill" href="%s/aion-2/daily-tracker/"><span>%s</span><strong data-live="aion-daily">--:--:--</strong></a>'
-        '</div></div></section>'
-        % (ui["crest"], ui["crest_live"], ui["h1"], ui["sub"],
+        '</div>'
+        '<p class="art-credit">%s</p>'
+        '</div></section>'
+        % (("Официальный арт Path of Exile 2" if is_ru else "Path of Exile 2 official key art"),
+           ui["crest"], ui["crest_live"], ui["h1"], ui["sub"],
            search_svg, ui["search_ph"], ui["search_ph"], ui["search_btn"],
            prefix, ui["m_poe"], ui["m_tools"], len(live_tools),
-           ui["m_guides"], len(live_guides), prefix, ui["m_aion"])
-    )
+           ui["m_guides"], len(live_guides), prefix, ui["m_aion"],
+           ("Официальные изображения © Grinding Gear Games, Rockstar Games, Kefir, storytaco и NCSOFT."
+            if is_ru else
+            "Official art © Grinding Gear Games, Rockstar Games, Kefir, storytaco and NCSOFT.")))
 
     # ExitLag-style Continuous Game Cover Marquee
     mq_cards = []
@@ -494,6 +507,8 @@ def home_page(lang):
     spots = [
         {
             "img": "/assets/games/path-of-exile-2-wide.jpg",
+            "alt": "Официальный арт Path of Exile 2" if is_ru else "Path of Exile 2 official key art",
+            "credit": "© Grinding Gear Games",
             "tag": "PILLAR GUIDE" if not is_ru else "ПОЛНЫЙ ГАЙД",
             "t": "Path of Exile 2 1.0 Full Release Guide (Dec 11)" if not is_ru else "Гайд по релизу Path of Exile 2 1.0 (11 декабря)",
             "d": "All 10 classes & 26 ascendancies, Duelist & Shadow, Acts 5–6, Conquerors league, and EA wipe rules." if not is_ru else "Все 10 классов и 26 восхождений, Дуэлянт и Тень, акты 5–6, лига Conquerors и правила переноса.",
@@ -501,6 +516,8 @@ def home_page(lang):
         },
         {
             "img": "/assets/rob-run/lag-hero.webp",
+            "alt": "Ограбление в ROB RUN: игрок с сумкой у стойки, в углу мини-карта." if is_ru else "A heist in ROB RUN: a player with a bag at the counter, mini-map in the corner.",
+            "credit": "© Kefir",
             "tag": "FIELD GUIDE" if not is_ru else "ПРАКТИКА",
             "t": "ROB RUN Lag & High Ping Guide" if not is_ru else "ROB RUN: как убрать лаги и высокий пинг",
             "d": "EU region routing, free fixes to try first, and how game boosters differ in real matches." if not is_ru else "Регион EU, что сделать бесплатно и чем отличаются ускорители на практике.",
@@ -508,6 +525,8 @@ def home_page(lang):
         },
         {
             "img": "/assets/games/gta-6-wide.jpg",
+            "alt": "Официальный арт GTA 6" if is_ru else "GTA 6 official key art",
+            "credit": "© Rockstar Games",
             "tag": "TECH GUIDE" if not is_ru else "ГАЙД PS5",
             "t": "GTA 6 60 FPS on PS5 via Remote Play" if not is_ru else "60 FPS в GTA 6 на PS5 через Remote Play",
             "d": "No native 60 FPS mode on PS5 — how a free Windows frame-interpolation app smooths PC play." if not is_ru else "На PS5 нет режима 60 FPS — как бесплатная программа на Windows сглаживает картинку.",
@@ -543,7 +562,8 @@ def home_page(lang):
     bento_html = (
         '<section class="v3-bento" id="featured">'
         '<article class="v3-card"><div class="v3-card-hd"><h2>%s</h2><span class="sub" id="v3-sidx">01 / 03</span></div>'
-        '<div class="v3-spot-media"><img id="v3-simg" src="%s" alt=""><span class="v3-spot-tag" id="v3-stag">%s</span>'
+        '<div class="v3-spot-media"><img id="v3-simg" src="%s" alt="%s"><span class="v3-spot-tag" id="v3-stag">%s</span>'
+        '<span class="v3-img-credit" id="v3-scredit">%s</span>'
         '<div class="v3-spot-nav"><button type="button" id="v3-sprev" aria-label="Prev">‹</button><button type="button" id="v3-snext" aria-label="Next">›</button></div></div>'
         '<div class="v3-spot-body"><div><h3 id="v3-stitle">%s</h3><p id="v3-sdesc">%s</p></div>'
         '<div class="v3-spot-foot"><div class="v3-dots" id="v3-dots">'
@@ -556,7 +576,7 @@ def home_page(lang):
         '<article class="v3-card"><div class="v3-card-hd"><h2>%s</h2><span class="sub">RANKED</span></div>'
         '<div class="v3-lb">%s</div></article>'
         '</section>'
-        % (ui["spot_hd"], spots[0]["img"], spots[0]["tag"], spots[0]["t"], spots[0]["d"], spots[0]["u"], ui["read_short"],
+        % (ui["spot_hd"], spots[0]["img"], _html.escape(spots[0]["alt"], quote=True), spots[0]["tag"], spots[0]["credit"], spots[0]["t"], spots[0]["d"], spots[0]["u"], ui["read_short"],
            ui["chart_hd"], bars_html, ui["chart_note"], ui["lb_hd"], lb_html)
     )
 
@@ -567,6 +587,8 @@ def home_page(lang):
             "badge": "PoE 2",
             "desc": "Match your combat style across Early Access classes & 1.0 Duelist/Shadow." if not is_ru else "Подбор класса по стилю игры с учётом Дуэлянта и Тени из 1.0.",
             "img": "/assets/games/path-of-exile-2-wide.jpg",
+            "alt": "Официальный арт Path of Exile 2" if is_ru else "Path of Exile 2 official key art",
+            "credit": "© Grinding Gear Games",
             "ov_t": "PoE 2 Class Selector · 10 Classes" if not is_ru else "Подборщик классов PoE 2 · 10 классов",
             "ov_s": "Reviewed 2026-11-26 · No login" if not is_ru else "Проверено 26.11.2026 · Без входа",
             "chips": ["Melee / Ranged / Minion", "1.0 Duelist & Shadow"] if not is_ru else ["Ближний / Дальний / Призыв", "Дуэлянт и Тень 1.0"],
@@ -577,6 +599,8 @@ def home_page(lang):
             "badge": "PoE 2",
             "desc": "Compare uncapped gear swaps and campaign penalties without double-counting." if not is_ru else "Расчёт сопротивлений и замены вещей с учётом штрафов кампании.",
             "img": "/assets/games/path-of-exile-2-wide.jpg",
+            "alt": "Официальный арт Path of Exile 2" if is_ru else "Path of Exile 2 official key art",
+            "credit": "© Grinding Gear Games",
             "ov_t": "PoE 2 Resistance Calculator" if not is_ru else "Калькулятор сопротивлений PoE 2",
             "ov_s": "Fire / Cold / Lightning / Chaos caps" if not is_ru else "Капы огня, холода, молнии и хаоса",
             "chips": ["Campaign penalties", "Instant gear swap diff"] if not is_ru else ["Штрафы кампании", "Сравнение замены вещей"],
@@ -587,6 +611,8 @@ def home_page(lang):
             "badge": "ROB RUN",
             "desc": "7-day Federal Raid countdown, wipe checklist, jail calculator & EU ping guide." if not is_ru else "Таймер облавы, чек-лист вайпа, калькулятор срока и гайд по пингу.",
             "img": "/assets/rob-run/lag-hero.webp",
+            "alt": "Ограбление в ROB RUN: игрок с сумкой у стойки, в углу мини-карта." if is_ru else "A heist in ROB RUN: a player with a bag at the counter, mini-map in the corner.",
+            "credit": "© Kefir",
             "ov_t": "ROB RUN Wipe Planner & Lag Guide" if not is_ru else "Планировщик вайпа и гайд по лагам",
             "ov_s": "Kefir official FAQ & real EU tests" if not is_ru else "Официальный FAQ Kefir и тесты EU",
             "chips": ["7-day raid cycle", "EU low-ping fixes"] if not is_ru else ["Цикл 7 дней", "Оптимизация EU пинга"],
@@ -597,6 +623,8 @@ def home_page(lang):
             "badge": "GTA 6",
             "desc": "Check the official 212 GB PlayStation minimum and Remote Play 60 FPS setup." if not is_ru else "Проверка официального минимума 212 ГБ и настройка 60 FPS на ПК.",
             "img": "/assets/games/gta-6-wide.jpg",
+            "alt": "Официальный арт GTA 6" if is_ru else "GTA 6 official key art",
+            "credit": "© Rockstar Games",
             "ov_t": "GTA 6 Storage Check & 60 FPS Guide" if not is_ru else "Проверка места GTA 6 и 60 FPS",
             "ov_s": "Out since 19 Nov 2026 · PS5 / Xbox" if not is_ru else "Вышла 19 ноя 2026 · PS5 / Xbox",
             "chips": ["212 GB minimum check", "PS5 Remote Play 60 FPS"] if not is_ru else ["Минимум 212 ГБ", "Remote Play 60 FPS"],
@@ -612,13 +640,16 @@ def home_page(lang):
         '<div class="v3-sec-hd"><div><p class="sec-label">SHOWCASE</p><h2>%s</h2><p>%s</p></div></div>'
         '<section class="v3-showcase">'
         '<div class="v3-sc-tabs" id="v3-sc-tabs">%s</div>'
-        '<div class="v3-sc-stage"><div class="v3-sc-img"><img id="v3-sc-img" src="%s" alt="">'
+        '<div class="v3-sc-stage"><div class="v3-sc-img"><img id="v3-sc-img" src="%s" alt="%s">'
+        '<span class="v3-img-credit" id="v3-sc-credit">%s</span>'
         '<div class="v3-sc-ov"><div><strong id="v3-sc-ovt">%s</strong><span id="v3-sc-ovs">%s</span></div>'
         '<span class="badge live">LIVE</span></div></div>'
         '<div class="v3-sc-foot"><div class="v3-sc-chips" id="v3-sc-chips">%s</div>'
         '<a class="btn btn-primary" id="v3-sc-cta" href="%s">%s</a></div></div>'
         '</section>'
-        % (ui["sc_h"], ui["sc_sub"], sc_tabs_html, sc_items[0]["img"], sc_items[0]["ov_t"], sc_items[0]["ov_s"],
+        % (ui["sc_h"], ui["sc_sub"], sc_tabs_html, sc_items[0]["img"],
+           _html.escape(sc_items[0]["alt"], quote=True), sc_items[0]["credit"],
+           sc_items[0]["ov_t"], sc_items[0]["ov_s"],
            "".join('<span class="v3-sc-chip">%s</span>' % ch for ch in sc_items[0]["chips"]),
            sc_items[0]["u"], ui["sc_open"])
     )
@@ -721,7 +752,9 @@ def home_page(lang):
         'document.querySelectorAll("[data-live=aion-daily]").forEach(function(e){e.textContent=as;});}'
         'tick();setInterval(tick,1000);'
         'var si=0;function setS(i){si=(i+C.spots.length)%%C.spots.length;var s=C.spots[si];'
-        'document.getElementById("v3-simg").src=s.img;document.getElementById("v3-stag").textContent=s.tag;'
+        'var simg=document.getElementById("v3-simg");simg.src=s.img;simg.alt=s.alt;'
+        'document.getElementById("v3-scredit").textContent=s.credit;'
+        'document.getElementById("v3-stag").textContent=s.tag;'
         'document.getElementById("v3-stitle").textContent=s.t;document.getElementById("v3-sdesc").textContent=s.d;'
         'document.getElementById("v3-slink").href=s.u;document.getElementById("v3-sidx").textContent="0"+(si+1)+" / 0"+C.spots.length;'
         'document.querySelectorAll("#v3-dots .v3-dot").forEach(function(d,k){d.classList.toggle("active",k===si);});}'
@@ -731,7 +764,9 @@ def home_page(lang):
         'document.querySelectorAll("#v3-sc-tabs .v3-sc-tab").forEach(function(b){b.addEventListener("click",function(){'
         'var d=C.sc[parseInt(b.getAttribute("data-sc"),10)];'
         'document.querySelectorAll("#v3-sc-tabs .v3-sc-tab").forEach(function(x){x.classList.toggle("active",x===b);});'
-        'document.getElementById("v3-sc-img").src=d.img;document.getElementById("v3-sc-ovt").textContent=d.ov_t;'
+        'var scimg=document.getElementById("v3-sc-img");scimg.src=d.img;scimg.alt=d.alt;'
+        'document.getElementById("v3-sc-credit").textContent=d.credit;'
+        'document.getElementById("v3-sc-ovt").textContent=d.ov_t;'
         'document.getElementById("v3-sc-ovs").textContent=d.ov_s;document.getElementById("v3-sc-cta").href=d.u;'
         r'document.getElementById("v3-sc-chips").innerHTML=d.chips.map(function(c){return "<span class=\"v3-sc-chip\">"+c+"</span>";}).join("");});});'
         'document.querySelectorAll("#v3-qopts .v3-qbtn").forEach(function(b){b.addEventListener("click",function(){'
@@ -1087,15 +1122,15 @@ def about_page(lang):
 HUB_COPY = {
     "desktop-pension-squad": {
         "en": {
-            "title": "Desktop Pension Squad tools and guides — BuffForge",
-            "desc": "Desktop Pension Squad tools: fuse or salvage calculator and a fan wiki search. Official client is v1.0.6. Fusion odds are the v1.0.2 table, checked unchanged on 22 Nov 2026.",
+            "title": "Desktop Pension Squad tools and guides (client v1.0.7) — BuffForge",
+            "desc": "Desktop Pension Squad tools: fuse or salvage calculator and a fan wiki search. Official notes and client are v1.0.7. Fusion odds are the v1.0.2 table, last matched to the v1.0.6 wiki page; 1.0.7 published no new table.",
             "h1": "Desktop Pension Squad tools and guides",
             "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. Official notes reached v1.0.7 on 26 Nov 2026: they add a Workshop fusion animation and do not publish a new odds table. The calculator still uses the table transcribed from client v1.0.2, Steam build 26611958, last matched to the v1.0.6 wiki page on 22 Nov 2026. That match is not a new extract. Blank Soul prices stay unknown.",
             "tools_h": "Tools", "guides_h": "Guides",
         },
         "ru": {
-            "title": "Desktop Pension Squad: инструменты и гайды — BuffForge",
-            "desc": "Инструменты Desktop Pension Squad: калькулятор слияния и поиск по фанатской вики. Официальный клиент — v1.0.6. Шансы слияния — таблица v1.0.2, 22 ноября 2026 сверена как неизменная.",
+            "title": "Desktop Pension Squad: инструменты и гайды (клиент v1.0.7) — BuffForge",
+            "desc": "Инструменты Desktop Pension Squad: калькулятор слияния и поиск по фанатской вики. Официальные заметки и клиент — v1.0.7. Шансы слияния — таблица v1.0.2, сверенная со страницей вики v1.0.6; v1.0.7 новой таблицы не публикует.",
             "h1": "Инструменты и гайды по Desktop Pension Squad",
             "lede": "Desktop Pension Squad — бесплатная idle-RPG в раннем доступе Steam. Девять предметов уходят в одно слияние, и игра шансы не показывает. Официальные заметки дошли до v1.0.7 26 ноября 2026: в мастерской появилась анимация слияния, новой таблицы шансов нет. Калькулятор по-прежнему использует таблицу из клиента v1.0.2, сборка Steam 26611958, сверенную со страницей вики v1.0.6 22 ноября 2026. Это не новая выгрузка. Пустая цена Soul остаётся неизвестной.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
@@ -2287,6 +2322,7 @@ def tools_meta_label(lang, n):
 
 
 def hub_page(game_id, lang):
+    import html as _html
     c = HUB_COPY[game_id][lang]
     b = HUB_BODY[game_id][lang]
     ui = HUB_UI[lang]
@@ -2328,10 +2364,13 @@ def hub_page(game_id, lang):
         g_lbl = ("Guide" if len(guides) == 1 else "Guides") if lang == "en" else ("Гайд" if len(guides) == 1 else "Гайда")
         guides_pill = '<a class="v3-mpill" href="#guides"><span>%s</span><strong>%d</strong></a>' % (g_lbl, len(guides))
 
+    hero_alt = (("Официальный арт: %s" if lang == "ru" else "%s official key art")
+                % game["name"][lang])
+    art_credit = "© " + ART_OWNER[game_id]
     hero_html = (
         '<div class="v3-gstrip-wrap"><div class="v3-gstrip"><div class="v3-gtabs">%s</div></div></div>'
         '<section class="v3-hub-hero">'
-        '<img class="v3-hub-hero-bg" src="%s" alt="">'
+        '<img class="v3-hub-hero-bg" src="%s" alt="%s">'
         '<div class="v3-hub-hero-grid">'
         '<div class="v3-hub-hero-left">'
         '<div class="v3-crest"><img src="%s" alt=""><span>%s</span><span class="live">● %s</span></div>'
@@ -2345,14 +2384,17 @@ def hub_page(game_id, lang):
         '<div class="v3-hub-hero-artcard">'
         '<img src="%s" alt="%s">'
         '<div class="v3-hub-hero-artcap"><strong>%s</strong><span>LIVE</span></div>'
+        '<p class="art-credit">%s</p>'
         '</div>'
         '</div></section>'
         '<nav class="v3-hub-subnav" aria-label="%s"><div class="v3-hub-subnav-in">%s</div></nav>'
-        % (gtabs, cover_img, thumb_img, game["name"][lang], hero["pill"],
+        % (gtabs, cover_img, _html.escape(hero_alt, quote=True),
+           thumb_img, game["name"][lang], hero["pill"],
            c["h1"], c["lede"],
            tools_meta_label(lang, len(tools)), len(tools),
            guides_pill, ui["langs_meta"], guides_cta,
-           cover_img, game["name"][lang], hero["h2"],
+           cover_img, _html.escape(hero_alt, quote=True), game["name"][lang],
+           art_credit,
            ui["jump_label"], jump)
     )
 
@@ -2676,7 +2718,8 @@ def not_found_page(lang="en"):
     html = ('<!DOCTYPE html>\n<html lang="%s">\n<head>\n%s\n</head>\n<body>\n%s\n%s\n%s\n%s\n</body>\n</html>\n'
             % (lang, head(lang, c["title"], c["desc"], None, None, None, noindex=True),
                header_html(lang, "/%s404.html" % prefix, switch),
-               body, footer_html(lang, ("desktop-pension-squad", "aion-2", "gta-6")), script))
+               body, footer_html(lang, ("desktop-pension-squad", "aion-2", "gta-6"),
+                                  "/%s404.html" % prefix, switch), script))
     return html
 
 
@@ -2689,16 +2732,15 @@ def sitemap_xml():
                     '    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>'
                     % (BASE, path, lastmod, freq, prio))
 
-    add("/", "weekly", "1.0", "2026-11-22")
-    add("/ru/", "weekly", "1.0", "2026-11-22")
+    # Homepage H1 and the DPS / ROB RUN hub ledes changed on 2026-12-02;
+    # this pass also adds art credits and the AION Season 2 hour caveat.
+    add("/", "weekly", "1.0", "2026-12-02")
+    add("/ru/", "weekly", "1.0", "2026-12-02")
     add("/about/", "monthly", "0.6")
     add("/ru/about/", "monthly", "0.6")
     for g in SITE["games"]:
-        hub_mod = {"gta-6": "2026-11-22", "desktop-pension-squad": "2026-11-22",
-                   "rob-run": "2026-11-22",
-                   "path-of-exile-2": "2026-11-25"}.get(g["slug"], "2026-11-13")
-        add("/%s/" % g["slug"], "weekly", "0.8", hub_mod)
-        add("/ru/%s/" % g["slug"], "weekly", "0.8", hub_mod)
+        add("/%s/" % g["slug"], "weekly", "0.8", "2026-12-02")
+        add("/ru/%s/" % g["slug"], "weekly", "0.8", "2026-12-02")
     for t in TOOLS:
         if t["status"] != "live":
             continue  # pre-launch tools never enter the submitted sitemap
