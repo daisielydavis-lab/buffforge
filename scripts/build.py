@@ -852,14 +852,14 @@ ABOUT_UI = {
              "body": ("Organized reference pages for characters, weapons, skills, locations, systems "
                       "and other game-specific details — built only from verified sources."),
              "items": "CHARACTERS · BUILDS · DATABASES",
-             "status": "In progress", "cls": "wip",
-             "note": "No wiki pages published yet — the first ones appear when their facts are verified."},
+             "status": "Live", "cls": "live",
+             "note": "DPS Wiki Search is live; additional game wikis are added only when data can be verified."},
             {"icon": "◇", "title": "Guides & explainers",
              "body": ("Clear, searchable articles for common questions, game mechanics, setup, "
                       "and troubleshooting."),
              "items": "HOW-TOS · WALKTHROUGHS · FAQS",
-             "status": "In progress", "cls": "wip",
-             "note": "No guides published yet. Guides appear only when we can source the numbers."},
+             "status": "Live", "cls": "live",
+             "note": None},
         ],
         "method_kicker": "How BuffForge works",
         "method_h": "One game. One connected hub.",
@@ -884,7 +884,7 @@ ABOUT_UI = {
              "Different games need different utilities. The hub structure stays familiar, while the content reflects real gameplay needs. We start with one tool per game and expand only when real players use it."),
         ],
         "affil": ("BuffForge is an independent fan project and is not affiliated with NCSOFT, "
-                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco, or Kefir."),
+                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco, Kefir, or Grinding Gear Games."),
         "cta_kicker": "Help us make it better",
         "cta_h": "Have a useful tool idea?",
         "cta_p": ("We're interested in problems that could be solved with a small calculator, "
@@ -923,14 +923,14 @@ ABOUT_UI = {
              "body": ("Упорядоченные справки по персонажам, оружию, навыкам, локациям, системам "
                       "и другим деталям игры — только по проверенным источникам."),
              "items": "ПЕРСОНАЖИ · СБОРКИ · БАЗЫ ДАННЫХ",
-             "status": "В работе", "cls": "wip",
-             "note": "Пока ни одной страницы вики не опубликовано — первые появятся, когда их факты будут проверены."},
+             "status": "Доступно", "cls": "live",
+             "note": "Поиск по вики DPS уже работает; новые разделы вики добавляются только после проверки данных."},
             {"icon": "◇", "title": "Гайды и объяснения",
              "body": ("Понятные статьи с ответами на частые вопросы, по механикам игры, настройке "
                       "и решению проблем."),
              "items": "КАК СДЕЛАТЬ · ПРОХОЖДЕНИЯ · ВОПРОСЫ",
-             "status": "В работе", "cls": "wip",
-             "note": "Пока гайдов нет. Гайды появляются, только когда мы можем проверить цифры."},
+             "status": "Доступно", "cls": "live",
+             "note": None},
         ],
         "method_kicker": "Как работает BuffForge",
         "method_h": "Одна игра. Один связанный хаб.",
@@ -955,7 +955,7 @@ ABOUT_UI = {
              "Разным играм нужны разные инструменты. Структура хаба привычна, а содержимое отражает реальные нужды игроков. Начинаем с одного инструмента на игру и расширяемся, только когда им реально пользуются."),
         ],
         "affil": ("BuffForge — независимый фанатский проект, не связанный с NCSOFT, "
-                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco и Kefir."),
+                  "Rockstar Games, Take-Two Interactive, detailgames, storytaco, Kefir и Grinding Gear Games."),
         "cta_kicker": "Помогите сделать лучше",
         "cta_h": "Есть идея полезного инструмента?",
         "cta_p": ("Нам интересны задачи, которые можно решить небольшим калькулятором, "
@@ -1796,6 +1796,7 @@ HUB_GUIDE_COVERS = {
     "gta-6-ps5-frame-interpolation": "/assets/games/gta-6-wide.jpg",
     "rob-run-kak-ubrat-lagi": "/assets/rob-run/lag-hero.webp",
     "rob-run-failed-to-enter-location": "/assets/rob-run/fel-hero.webp",
+    "rob-run-restricted-servers": "/assets/games/rob-run-wide.jpg",
 }
 
 
