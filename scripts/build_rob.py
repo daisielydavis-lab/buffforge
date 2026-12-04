@@ -1520,7 +1520,7 @@ LAG = {
              "Seven days from the server opening — in your time, Moscow time and UTC."),
             ("/rob-run/loot-profit-calculator/", "Loot profit calculator",
              "Add up the loot and subtract the costs. You enter the amounts."),
-            ("/rob-run/squad-loot-splitter/", "Squad loot splitter",
+            ("/rob-run/loot-profit-calculator/", "Squad loot splitter",
              "Split equally, or set your own weight for each player."),
         ],
         "data_line": "BuffForge is an independent fan project. The site is not affiliated with Kefir or endorsed by the company. Official help: %s.",
@@ -1636,7 +1636,7 @@ LAG = {
              "Семь дней от открытия сервера — у вас, по Москве и в UTC."),
             ("/ru/rob-run/loot-profit-calculator/", "Калькулятор добычи",
              "Сложить добычу и вычесть расходы. Суммы вводите вы."),
-            ("/ru/rob-run/squad-loot-splitter/", "Делёж добычи в отряде",
+            ("/ru/rob-run/loot-profit-calculator/", "Делёж добычи в отряде",
              "Поровну или со своим весом на каждого."),
         ],
         "data_line": "BuffForge — независимый фанатский проект. Сайт не связан с Kefir и не одобрен компанией. Официальная справка: %s.",
@@ -1979,7 +1979,7 @@ def failed_location_page():
              "Семь дней от открытия сервера — у вас, по Москве и в UTC."),
             ("/ru/rob-run/loot-profit-calculator/", "Калькулятор добычи",
              "Сложить добычу и вычесть расходы. Суммы вводите вы."),
-            ("/ru/rob-run/squad-loot-splitter/", "Делёж добычи в отряде",
+            ("/ru/rob-run/loot-profit-calculator/", "Делёж добычи в отряде",
              "Поровну или со своим весом на каждого."),
         ])
     sources_html = "".join("<li>%s</li>" % _ext(href, label) for href, label in [
@@ -3023,7 +3023,7 @@ def main():
         write(prefix + "rob-run/federal-raid-countdown/index.html", countdown_page(lang))
         write(prefix + "rob-run/wipe-planner/index.html", wipe_page(lang))
         write(prefix + "rob-run/loot-profit-calculator/index.html", profit_page(lang))
-        write(prefix + "rob-run/squad-loot-splitter/index.html", split_page(lang))
+        # Retired into loot-profit-calculator (301 redirect in _redirects)
         write(status_rel(lang), status_render(lang))
     write("rob-run/lag-and-high-ping/index.html", lag_page("en"))
     write("ru/rob-run/kak-ubrat-lagi/index.html", lag_page("ru"))

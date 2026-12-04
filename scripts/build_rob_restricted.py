@@ -186,6 +186,22 @@ def checker_js(lang):
     }});
   }});
   [fJail,fSpend,fTpm,fSb].forEach(function(el){{el.addEventListener('input',evalChk);el.addEventListener('change',evalChk);}});
+
+  try{{
+    var qp=new URLSearchParams(window.location.search);
+    if(qp.get('m')==='spend'){{mode='spend';document.querySelectorAll('#rr-mode button').forEach(function(x){{x.classList.toggle('active',x.getAttribute('data-m')==='spend');}});}}
+    if(qp.has('j')) fJail.value=qp.get('j');
+    if(qp.has('s')) fSpend.value=qp.get('s');
+    if(qp.has('tpm')) fTpm.value=qp.get('tpm');
+    if(qp.has('sb')) fSb.value=qp.get('sb');
+  }}catch(e){{}}
+  var shBtn=document.getElementById('rr-share');
+  if(shBtn){{shBtn.addEventListener('click',function(){{
+    var q=new URLSearchParams({{m:mode,j:fJail.value,s:fSpend.value,tpm:fTpm.value,sb:fSb.value}});
+    var u=window.location.origin+window.location.pathname+'?'+q.toString();
+    try{{window.history.replaceState(null,'',u);}}catch(e){{}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(u).then(function(){{shBtn.textContent='✓ Link copied';setTimeout(function(){{shBtn.textContent='Copy shareable check link';}},1800);}});}}
+  }});}}
   evalChk();
 }})();
 </script>"""
@@ -222,7 +238,7 @@ def build_en():
         '<div class="rr-check-pill unk" id="rr-out-tpm"><small>TPM 2.0</small><strong id="rr-out-tpm-v">Not verified</strong></div>'
         '<div class="rr-check-pill unk" id="rr-out-sb"><small>Secure Boot</small><strong id="rr-out-sb-v">Not verified</strong></div>'
         '</div>'
-        '<p class="rr-disclaimer">This checker uses self-reported information. It cannot inspect your Steam account, PC firmware or live server availability, and does not guarantee access.</p>'
+        '<button type="button" class="btn btn-secondary" id="rr-share" style="width:100%;margin-bottom:10px;padding:8px 12px;font-size:13.5px">Copy shareable check link</button><p class="rr-disclaimer">This checker uses self-reported information. It cannot inspect your Steam account, PC firmware or live server availability, and does not guarantee access.</p>'
         '</div></div></section>'
     )
 
@@ -398,7 +414,7 @@ def build_ru():
         '<div class="rr-check-pill unk" id="rr-out-tpm"><small>TPM 2.0</small><strong id="rr-out-tpm-v">Не проверено</strong></div>'
         '<div class="rr-check-pill unk" id="rr-out-sb"><small>Secure Boot</small><strong id="rr-out-sb-v">Не проверено</strong></div>'
         '</div>'
-        '<p class="rr-disclaimer">Калькулятор работает по введённым вами данным. Он не подключается к Steam, не сканирует BIOS и не гарантирует доступ на сервер.</p>'
+        '<button type="button" class="btn btn-secondary" id="rr-share" style="width:100%;margin-bottom:10px;padding:8px 12px;font-size:13.5px">Скопировать ссылку на проверку</button><p class="rr-disclaimer">Калькулятор работает по введённым вами данным. Он не подключается к Steam, не сканирует BIOS и не гарантирует доступ на сервер.</p>'
         '</div></div></section>'
     )
 
