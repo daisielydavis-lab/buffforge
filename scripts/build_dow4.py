@@ -141,6 +141,7 @@ COPY = {
         "mins_lbl": "Minutes per run",
         "hrs_lbl": "Play hours per day",
         "copy": "Copy plan",
+        "share": "Share link",
         "reset": "Reset commander",
         "reset_confirm": "Click again to confirm reset",
         "res_h": "Your XP estimate",
@@ -231,6 +232,7 @@ COPY = {
         "mins_lbl": "Минут на один забег",
         "hrs_lbl": "Часов игры в день",
         "copy": "Скопировать план",
+        "share": "Ссылка на план",
         "reset": "Сбросить командира",
         "reset_confirm": "Нажмите ещё раз для сброса",
         "res_h": "Ваш расчёт опыта",
@@ -466,6 +468,32 @@ def build_lang(lang):
       setText('status',ok?S.copied:S.copy_err);
     }}
   }});
+
+  (function loadQuery(){{
+    try{{
+      var q=new URLSearchParams(window.location.search);
+      if(!q.has('c')&&!q.has('lv')) return;
+      var ci=parseInt(q.get('c'),10); if(ci>=0&&ci<5) active=ci;
+      var lv=parseInt(q.get('lv'),10), g=parseInt(q.get('g'),10), w=parseInt(q.get('w'),10);
+      if(lv>=1&&lv<=30) profiles[active].level=lv;
+      if(g>=1&&g<=30) profiles[active].goal=g;
+      if(w>=0) profiles[active].within=w;
+      if(q.get('m')==='wave') mode='wave';
+      if(q.has('wv')) $('wave').value=q.get('wv');
+      if(q.has('b')) $('bonus').value=q.get('b');
+      if(q.has('xp')) $('gain').value=q.get('xp');
+    }}catch(e){{}}
+  }})();
+  $('shareLink').addEventListener('click',function(){{
+    var p=profiles[active];
+    var q=new URLSearchParams({{c:active,lv:p.level,w:p.within,g:p.goal,m:mode,wv:$('wave').value,b:$('bonus').value,xp:$('gain').value}});
+    var u=window.location.origin+window.location.pathname+'?'+q.toString();
+    try{{window.history.replaceState(null,'',u);}}catch(e){{}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){{
+      navigator.clipboard.writeText(u).then(function(){{setText('status',S.copied);}},function(){{setText('status',S.copy_err);}});
+    }}else{{setText('status',u);}}
+  }});
+  if(mode==='wave'){{setMode('wave');}}
   load();
 }})();
 </script>"""
@@ -498,7 +526,7 @@ def build_lang(lang):
         + f'<div><label for="minutes">{c["mins_lbl"]}</label><input id="minutes" type="number" min="0.1" max="1440" step="0.1" value="25"></div>'
         + f'<div><label for="hours">{c["hrs_lbl"]}</label><input id="hours" type="number" min="0.1" max="24" step="0.1" value="2"></div>'
         + '</div><p class="dw-err" id="error" role="alert"></p>'
-        + f'<div class="dw-actions"><button class="dw-btn pri" id="copy" type="button">{c["copy"]}</button>'
+        + f'<div class="dw-actions"><button class="dw-btn pri" id="copy" type="button">{c["copy"]}</button><button class="dw-btn" id="shareLink" type="button">{c["share"]}</button>'
         + f'<button class="dw-btn" id="reset" type="button">{c["reset"]}</button></div>'
         + '<p class="dw-status" id="status" aria-live="polite"></p></section>'
 

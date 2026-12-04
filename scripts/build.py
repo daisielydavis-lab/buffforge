@@ -2914,7 +2914,24 @@ def main():
           "# Canonical host: www -> bare domain (verify in Cloudflare dashboard too).\n"
           "https://www.buffforge.com/* https://buffforge.com/:splat 301\n"
           "# Default Pages domain -> canonical domain.\n"
-          "https://buffforge.pages.dev/* https://buffforge.com/:splat 301\n")
+          "https://buffforge.pages.dev/* https://buffforge.com/:splat 301\n"
+          "# Consolidated thin utility pages (301 to unified hubs/tools).\n"
+          "/rob-run/squad-loot-splitter /rob-run/loot-profit-calculator/ 301\n"
+          "/rob-run/squad-loot-splitter/ /rob-run/loot-profit-calculator/ 301\n"
+          "/ru/rob-run/squad-loot-splitter /ru/rob-run/loot-profit-calculator/ 301\n"
+          "/ru/rob-run/squad-loot-splitter/ /ru/rob-run/loot-profit-calculator/ 301\n"
+          "/gta-6/launch-countdown /gta-6/storage-check/ 301\n"
+          "/gta-6/launch-countdown/ /gta-6/storage-check/ 301\n"
+          "/ru/gta-6/launch-countdown /ru/gta-6/storage-check/ 301\n"
+          "/ru/gta-6/launch-countdown/ /ru/gta-6/storage-check/ 301\n"
+          "/gta-6/editions /gta-6/storage-check/ 301\n"
+          "/gta-6/editions/ /gta-6/storage-check/ 301\n"
+          "/ru/gta-6/editions /ru/gta-6/storage-check/ 301\n"
+          "/ru/gta-6/editions/ /ru/gta-6/storage-check/ 301\n"
+          "/gta-6/compatibility /gta-6/storage-check/ 301\n"
+          "/gta-6/compatibility/ /gta-6/storage-check/ 301\n"
+          "/ru/gta-6/compatibility /ru/gta-6/storage-check/ 301\n"
+          "/ru/gta-6/compatibility/ /ru/gta-6/storage-check/ 301\n")
     print("build done")
 
 

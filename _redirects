@@ -2,3 +2,20 @@
 https://www.buffforge.com/* https://buffforge.com/:splat 301
 # Default Pages domain -> canonical domain.
 https://buffforge.pages.dev/* https://buffforge.com/:splat 301
+# Consolidated thin utility pages (301 to unified hubs/tools).
+/rob-run/squad-loot-splitter /rob-run/loot-profit-calculator/ 301
+/rob-run/squad-loot-splitter/ /rob-run/loot-profit-calculator/ 301
+/ru/rob-run/squad-loot-splitter /ru/rob-run/loot-profit-calculator/ 301
+/ru/rob-run/squad-loot-splitter/ /ru/rob-run/loot-profit-calculator/ 301
+/gta-6/launch-countdown /gta-6/storage-check/ 301
+/gta-6/launch-countdown/ /gta-6/storage-check/ 301
+/ru/gta-6/launch-countdown /ru/gta-6/storage-check/ 301
+/ru/gta-6/launch-countdown/ /ru/gta-6/storage-check/ 301
+/gta-6/editions /gta-6/storage-check/ 301
+/gta-6/editions/ /gta-6/storage-check/ 301
+/ru/gta-6/editions /ru/gta-6/storage-check/ 301
+/ru/gta-6/editions/ /ru/gta-6/storage-check/ 301
+/gta-6/compatibility /gta-6/storage-check/ 301
+/gta-6/compatibility/ /gta-6/storage-check/ 301
+/ru/gta-6/compatibility /ru/gta-6/storage-check/ 301
+/ru/gta-6/compatibility/ /ru/gta-6/storage-check/ 301
