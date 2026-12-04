@@ -1116,8 +1116,15 @@ def about_page(lang):
     )
     canon = "/about/" if lang == "en" else "/ru/about/"
     alt = {"en": "/about/", "ru": "/ru/about/"}
-    jl = breadcrumb_jsonld(lang, [(("Home" if lang == "en" else "Главная"),
-                                   "/" if lang == "en" else "/ru/"), (c["h1"], canon)])
+    jl = [
+        breadcrumb_jsonld(lang, [(("Home" if lang == "en" else "Главная"),
+                                  "/" if lang == "en" else "/ru/"), (c["h1"], canon)]),
+        {
+            "@context": "https://schema.org", "@type": "AboutPage",
+            "name": c["h1"], "description": c["desc"], "url": BASE + canon, "inLanguage": lang,
+            "mainEntity": {"@type": "Organization", "name": "BuffForge", "url": BASE, "email": EMAIL},
+        },
+    ]
     return page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl)
 
 
@@ -2624,7 +2631,23 @@ def hub_page(game_id, lang):
         % (hero_html, crumbs_html(lang, [(game["name"][lang], None)]),
            tools_html, preview_html, guides_html, explore_html, faq_html)
     )
-    jl = breadcrumb_jsonld(lang, [(home_label, home_path), (game["name"][lang], hub_path)])
+    hub_items = []
+    pos = 1
+    for t in tools:
+        hub_items.append({"@type": "ListItem", "position": pos, "name": t["title"][lang], "url": BASE + tool_url(lang, t)})
+        pos += 1
+    for gd in guides:
+        hub_items.append({"@type": "ListItem", "position": pos, "name": gd["title"][lang], "url": BASE + guide_url(lang, gd)})
+        pos += 1
+    jl = [
+        breadcrumb_jsonld(lang, [(home_label, home_path), (game["name"][lang], hub_path)]),
+        {
+            "@context": "https://schema.org", "@type": "CollectionPage",
+            "name": c["h1"], "description": c["desc"], "url": BASE + hub_path, "inLanguage": lang,
+            "isPartOf": {"@type": "WebSite", "name": "BuffForge", "url": BASE},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(hub_items), "itemListElement": hub_items},
+        },
+    ]
     return page(lang, c["title"], c["desc"], hub_path, alt, body,
                 jsonld=jl, games=(game_id,), tail=hub_js(game_id, lang))
 
@@ -2886,7 +2909,7 @@ def main():
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://buffforge.com/sitemap.xml\n")
     write("_headers",
           "https://buffforge.pages.dev/*\n  X-Robots-Tag: noindex\n\n"
-          "https://*.buffforge.pages.dev/*\n  X-Robots-Tag: noindex\n")
+          "https://*.buffforge.pages.dev/*\n  X-Robots-Tag: noindex\n\n/data/*\n  X-Robots-Tag: noindex\n\n/api/*\n  X-Robots-Tag: noindex\n")
     write("_redirects",
           "# Canonical host: www -> bare domain (verify in Cloudflare dashboard too).\n"
           "https://www.buffforge.com/* https://buffforge.com/:splat 301\n"

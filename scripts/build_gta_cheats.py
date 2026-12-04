@@ -401,7 +401,15 @@ def build_lang(lang):
         + f'<section class="gc-src"><h2 style="margin:0 0 8px;font-size:17px">{c["source_h"]}</h2><p style="margin:0">{c["source_p"]}</p></section>'
         + '</main>'
     )
-    jl = breadcrumb_jsonld(lang, [(home_lbl, home_href), ("GTA 6", hub_href), (c["h1"], canon)])
+    jl = [
+        breadcrumb_jsonld(lang, [(home_lbl, home_href), ("GTA 6", hub_href), (c["h1"], canon)]),
+        {
+            "@context": "https://schema.org", "@type": "WebApplication",
+            "name": c["h1"], "description": c["desc"], "url": BASE + canon,
+            "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": lang,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        },
+    ]
     html_out = page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl, games=("gta-6",), tail=script_block)
     out_path = os.path.join(ROOT, canon.lstrip("/"), "index.html")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)

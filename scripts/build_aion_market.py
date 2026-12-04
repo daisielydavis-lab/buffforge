@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from shell import (breadcrumb_jsonld, crumbs_html, page)
+from shell import (BASE, breadcrumb_jsonld, crumbs_html, page)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 METAMMO_URL = "https://metammo.com/aion-2-guide/updates"
@@ -220,7 +220,15 @@ def build_lang(lang):
         + f'<section class="am-src"><h2 style="margin:0 0 8px;font-size:17px">{c["src_h"]}</h2><p style="margin:0">{c["src_p"]}</p></section>'
         + '</main>'
     )
-    jl = breadcrumb_jsonld(lang, [(home_lbl, home_href), ("AION 2", hub_href), (c["h1"], canon)])
+    jl = [
+        breadcrumb_jsonld(lang, [(home_lbl, home_href), ("AION 2", hub_href), (c["h1"], canon)]),
+        {
+            "@context": "https://schema.org", "@type": "WebApplication",
+            "name": c["h1"], "description": c["desc"], "url": BASE + canon,
+            "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": lang,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        },
+    ]
     html_out = page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl, games=("aion-2",), tail=script_block)
     out_path = os.path.join(ROOT, canon.lstrip("/"), "index.html")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
