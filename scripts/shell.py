@@ -58,6 +58,15 @@ GAMES = {
             "ru": "Path of Exile 2 — товарный знак Grinding Gear Games.",
         },
     },
+    "dawn-of-war-4": {
+        "name": "Dawn of War IV",
+        "short": "DoW IV",
+        "hub": {"en": "/dawn-of-war-4/", "ru": "/ru/dawn-of-war-4/"},
+        "tm": {
+            "en": "Warhammer 40,000: Dawn of War IV is a trademark of Games Workshop / KING Art Games / Deep Silver.",
+            "ru": "Warhammer 40,000: Dawn of War IV — товарный знак Games Workshop / KING Art Games / Deep Silver.",
+        },
+    },
 }
 
 ANVIL_SVG = (
@@ -240,11 +249,12 @@ def header_html(lang, current_path, switch_path):
         "gta-6": "gta",
         "rob-run": "rob",
         "path-of-exile-2": "poe",
+        "dawn-of-war-4": "poe",
     }
     games_links = "".join(
         '<a href="%s"><span class="dot dot-%s"></span>%s</a>'
         % (GAMES[g]["hub"][lang], dots[g], GAMES[g]["name"])
-        for g in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2"))
+        for g in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"))
     en_href = current_path if lang == "en" else switch_path
     ru_href = switch_path if lang == "en" else current_path
     return (
@@ -294,7 +304,7 @@ def footer_html(lang, games, current_path=None, switch_path=None):
     ru_href = switch_path if lang == "en" else current_path
     game_links = "".join(
         '<a href="%s">%s</a>' % (GAMES[g]["hub"][lang], GAMES[g]["name"])
-        for g in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2"))
+        for g in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"))
     if lang == "en":
         lang_items = ('<a href="%s" class="current" aria-current="true">English</a>'
                       '<a href="%s">Русская версия</a>' % (en_href, ru_href))

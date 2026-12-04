@@ -193,13 +193,13 @@ ARROW_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
              'stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 
 GAME_CLS = {"desktop-pension-squad": "dps", "aion-2": "aion", "gta-6": "gta",
-            "rob-run": "rob", "path-of-exile-2": "poe"}
+            "rob-run": "rob", "path-of-exile-2": "poe", "dawn-of-war-4": "poe"}
 FEATURE_ART = {"desktop-pension-squad": DPS_FEATURE, "aion-2": AION_FEATURE,
                "gta-6": GTA_FEATURE, "rob-run": ROB_FEATURE,
-               "path-of-exile-2": POE2_FEATURE}
+               "path-of-exile-2": POE2_FEATURE, "dawn-of-war-4": POE2_FEATURE}
 COVER_ART = {"desktop-pension-squad": DPS_COVER, "aion-2": AION_COVER,
              "gta-6": GTA_COVER, "rob-run": ROB_COVER,
-             "path-of-exile-2": POE2_COVER}
+             "path-of-exile-2": POE2_COVER, "dawn-of-war-4": POE2_COVER}
 # Publishers already named in the footer. Official art needs a visible credit.
 ART_OWNER = {
     "desktop-pension-squad": "storytaco",
@@ -207,6 +207,7 @@ ART_OWNER = {
     "gta-6": "Rockstar Games",
     "rob-run": "Kefir",
     "path-of-exile-2": "Grinding Gear Games",
+    "dawn-of-war-4": "Games Workshop / Deep Silver",
 }
 GSUB = {
     "desktop-pension-squad": {"en": "Steam — Free to play", "ru": "Steam — бесплатно"},
@@ -214,6 +215,7 @@ GSUB = {
     "gta-6": {"en": "PS5 and Xbox Series&nbsp;— out since 19&nbsp;Nov&nbsp;2026", "ru": "PS5 и Xbox Series&nbsp;— вышла 19&nbsp;ноября&nbsp;2026"},
     "rob-run": {"en": "Steam Early Access — free", "ru": "Ранний доступ Steam — бесплатно"},
     "path-of-exile-2": {"en": "Steam — 1.0 launches 11&nbsp;Dec&nbsp;2026", "ru": "Steam — 1.0 выйдет 11&nbsp;декабря&nbsp;2026"},
+    "dawn-of-war-4": {"en": "Steam — out since 3&nbsp;Dec&nbsp;2026", "ru": "Steam — вышла 3&nbsp;декабря&nbsp;2026"},
 }
 PLANNED_HOME = {
     "desktop-pension-squad": {
@@ -245,6 +247,7 @@ ICONS = {
     "poe2-launch-countdown": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
     "poe2-class-selector": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 3.5-5 7-5s6 1.5 7 5"/></svg>',
     "poe2-resistance-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    "dow4-last-stand-xp-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>',
     "poe2-campaign-checklist": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11l2 2 4-4"/></svg>',
 }
 CHIP_ICONS = [
@@ -370,7 +373,7 @@ def home_page(lang):
         and lang in (g.get("title") or {})
     ]
 
-    preferred_order = ["path-of-exile-2", "gta-6", "rob-run", "desktop-pension-squad", "aion-2"]
+    preferred_order = ["dawn-of-war-4", "path-of-exile-2", "gta-6", "rob-run", "desktop-pension-squad", "aion-2"]
     games_sorted = sorted(
         game_order(lang),
         key=lambda g: preferred_order.index(g["id"]) if g["id"] in preferred_order else 99
@@ -1113,8 +1116,15 @@ def about_page(lang):
     )
     canon = "/about/" if lang == "en" else "/ru/about/"
     alt = {"en": "/about/", "ru": "/ru/about/"}
-    jl = breadcrumb_jsonld(lang, [(("Home" if lang == "en" else "Главная"),
-                                   "/" if lang == "en" else "/ru/"), (c["h1"], canon)])
+    jl = [
+        breadcrumb_jsonld(lang, [(("Home" if lang == "en" else "Главная"),
+                                  "/" if lang == "en" else "/ru/"), (c["h1"], canon)]),
+        {
+            "@context": "https://schema.org", "@type": "AboutPage",
+            "name": c["h1"], "description": c["desc"], "url": BASE + canon, "inLanguage": lang,
+            "mainEntity": {"@type": "Organization", "name": "BuffForge", "url": BASE, "email": EMAIL},
+        },
+    ]
     return page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl)
 
 
@@ -1197,6 +1207,22 @@ HUB_COPY = {
             "desc": "Инструменты и гайды по Path of Exile 2: отсчёт до 1.0, выбор класса, калькулятор сопротивлений и чек-лист наград кампании. Данные раннего доступа 0.5.5, сверка 25 ноября 2026. Без регистрации и рекламы.",
             "h1": "Инструменты и гайды по Path of Exile 2",
             "lede": "Path of Exile 2 выходит из раннего доступа 11 декабря 2026 года (тихоокеанское время) и становится бесплатной: шесть актов кампании, два новых класса — Тень и Дуэлянт — и новая лига испытаний. До этого момента здесь данные раннего доступа 0.5.5, сверенные 25 ноября 2026 года: отсчёт до выхода, подбор класса под ваш стиль игры, проверка сопротивлений с учётом штрафа кампании и чек-лист всех постоянных наград кампании.",
+            "tools_h": "Инструменты", "guides_h": "Гайды",
+        },
+    },
+    "dawn-of-war-4": {
+        "en": {
+            "title": "Dawn of War IV tools and guides — BuffForge",
+            "desc": "Warhammer 40,000: Dawn of War IV tools: Last Stand XP & Level 1–30 Planner (251,010 XP max, 20 waves, 5 commanders). Verified patch 1.0.3 data. No login, no ads.",
+            "h1": "Dawn of War IV tools and guides",
+            "lede": "Warhammer 40,000: Dawn of War IV launched on Steam on 3 Dec 2026 with the 3-player co-op Last Stand mode. Plan your commander grind from level 1 to 30 across all five launch commanders and 20 survival waves using verified patch 1.0.3 XP tables.",
+            "tools_h": "Tools", "guides_h": "Guides",
+        },
+        "ru": {
+            "title": "Dawn of War IV: инструменты и гайды — BuffForge",
+            "desc": "Инструменты по Warhammer 40,000: Dawn of War IV: калькулятор опыта Last Stand (1–30 ур., 251 010 XP, 20 волн, 5 командиров). Проверено на патче 1.0.3.",
+            "h1": "Инструменты и гайды по Dawn of War IV",
+            "lede": "Warhammer 40,000: Dawn of War IV вышла в Steam 3 декабря 2026 года с кооперативным режимом Last Stand на 3 игроков. Планируйте прокачку всех пяти стартовых командиров с 1 по 30 уровень по проверенным таблицам патча 1.0.3.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
@@ -1414,6 +1440,32 @@ HUB_BODY = {
                       ("инструменты и гайды по ROB RUN", "/ru/rob-run/")],
         },
     },
+    "dawn-of-war-4": {
+        "en": {
+            "guides_h": "Guides",
+            "guides_note": "No guides published yet.",
+            "faq_h": "Frequently asked questions",
+            "faq": [
+                ("How much XP is needed for max level 30 in Last Stand?", "251,010 total XP per commander, verified across patch 1.0.3 community databases."),
+                ("Which commanders are playable at launch?", "Five commanders: Cyrus (Captain), Ezrael (Chaplain), Gorgutz (Warboss), Thothmek (Chronomancer), and Potentia-Delta-9 (Technoarcheologist)."),
+                ("How many waves are in Last Stand?", "20 survival waves. Clearing Wave 20 awards 5,100 base XP before match and gear bonuses."),
+            ],
+            "other_h": "Other games on BuffForge",
+            "other": [("Path of Exile 2 tools and guides", "/path-of-exile-2/"), ("GTA 6 tools and guides", "/gta-6/"), ("ROB RUN tools and guides", "/rob-run/")],
+        },
+        "ru": {
+            "guides_h": "Гайды",
+            "guides_note": "Гайдов пока нет.",
+            "faq_h": "Частые вопросы",
+            "faq": [
+                ("Сколько XP нужно для 30 уровня в Last Stand?", "251 010 XP на каждого командира (проверено по базам патча 1.0.3)."),
+                ("Какие командиры доступны на старте?", "Пять командиров: Cyrus, Ezrael, Gorgutz, Thothmek и Potentia-Delta-9."),
+                ("Сколько волн в режиме Last Stand?", "20 волн выживания; полная зачистка 20-й волны даёт 5 100 базового XP до бонусов."),
+            ],
+            "other_h": "Другие игры на BuffForge",
+            "other": [("инструменты и гайды по Path of Exile 2", "/ru/path-of-exile-2/"), ("инструменты и гайды по GTA 6", "/ru/gta-6/"), ("инструменты и гайды по ROB RUN", "/ru/rob-run/")],
+        },
+    },
 }
 
 
@@ -1574,6 +1626,20 @@ HUB_HERO = {
             "pill": "ИГРОВОЙ ХАБ · РАННИЙ ДОСТУП",
             "h2": "Ваш хаб запуска Path of Exile 2 — всё в одном месте.",
             "para": "Отсчёт до выхода 1.0, подборщик классов из восьми классов раннего доступа, калькулятор сопротивлений с таблицей штрафов кампании и чек-лист постоянных наград кампании. Все данные — ранний доступ 0.5.5, сверка 25 ноября 2026 года.",
+            "wm": "wm-poe",
+        },
+    },
+    "dawn-of-war-4": {
+        "en": {
+            "pill": "GAME HUB · LAUNCHED DEC 3",
+            "h2": "Your Dawn of War IV Last Stand progression planner.",
+            "para": "Full Level 1–30 XP table (251,010 max), Wave 1–20 base rewards, run & playtime estimator, and local progress tracking for all five launch commanders.",
+            "wm": "wm-poe",
+        },
+        "ru": {
+            "pill": "ИГРОВОЙ ХАБ · РЕЛИЗ 3 ДЕК",
+            "h2": "Планировщик прокачки Last Stand в Dawn of War IV.",
+            "para": "Полная таблица уровней 1–30 (251 010 XP), награды за 20 волн, расчёт забегов и локальное сохранение прогресса всех 5 командиров.",
             "wm": "wm-poe",
         },
     },
@@ -1814,6 +1880,34 @@ HUB_PREVIEW = {
             "cta": "Открыть отсчёт",
             "cta_tool": "poe2-launch-countdown",
             "hint": "Попробуйте «отсчёт», «класс», «сопротивления» или «чек-лист».",
+        },
+    },
+    "dawn-of-war-4": {
+        "en": {
+            "side_h": "One mode. Every level threshold checked.",
+            "bullets": [
+                ("251,010 XP to Level 30", "Verified level 1–30 thresholds across patch 1.0.3 community databases."),
+                ("5 Launch Commanders", "Separate local progression tracking for Cyrus, Ezrael, Gorgutz, Thothmek & Potentia-Delta-9."),
+                ("20 Survival Waves", "Base wave milestones from 100 XP (Wave 1) to 5,100 XP (Wave 20 full clear)."),
+            ],
+            "widget_title": "Last Stand XP & Level Planner",
+            "widget_small": "Patch 1.0.3 · 30 levels · 20 waves",
+            "cta": "Open the XP calculator",
+            "cta_tool": "dow4-last-stand-xp-calculator",
+            "hint": "Try “XP”, “level 30”, “wave 20” or “commanders”.",
+        },
+        "ru": {
+            "side_h": "Один режим. Все пороги уровней проверены.",
+            "bullets": [
+                ("251 010 XP до 30 уровня", "Сверено по открытым базам патча 1.0.3."),
+                ("5 стартовых командиров", "Отдельный локальный трекер для Cyrus, Ezrael, Gorgutz, Thothmek и Potentia-Delta-9."),
+                ("20 волн выживания", "Базовые награды от 100 XP (1 волна) до 5 100 XP (20 волна)."),
+            ],
+            "widget_title": "Калькулятор опыта Last Stand",
+            "widget_small": "Патч 1.0.3 · 30 уровней · 20 волн",
+            "cta": "Открыть калькулятор XP",
+            "cta_tool": "dow4-last-stand-xp-calculator",
+            "hint": "Попробуйте «XP», «30 уровень», «20 волна» или «командиры».",
         },
     },
 }
@@ -2273,6 +2367,8 @@ def hub_js(game_id, lang):
                            "released": pv["released"]},
                           ensure_ascii=False)
         js += HUB_WIDGET_POE2.replace("__WIDGET_STR__", wstr)
+    elif game_id == "dawn-of-war-4":
+        pass
     else:
         wstr = json.dumps({"leftoverOne": pv["leftover_one"],
                            "leftoverMany": pv["leftover_many"]}, ensure_ascii=False)
@@ -2349,7 +2445,7 @@ def hub_page(game_id, lang):
     cover_img = "/assets/games/%s-wide.jpg" % game["slug"]
     thumb_img = "/assets/games/%s-cover.jpg" % game["slug"]
     prefix = "" if lang == "en" else "/ru"
-    sw_order = [("path-of-exile-2", "Path of Exile 2"), ("gta-6", "GTA 6"), ("rob-run", "ROB RUN"), ("desktop-pension-squad", "DPS"), ("aion-2", "AION 2")]
+    sw_order = [("dawn-of-war-4", "Dawn of War IV"), ("path-of-exile-2", "Path of Exile 2"), ("gta-6", "GTA 6"), ("rob-run", "ROB RUN"), ("desktop-pension-squad", "DPS"), ("aion-2", "AION 2")]
     gtabs = "".join(
         '<a class="v3-gtab%s" href="%s/%s/"><img src="/assets/games/%s-cover.jpg" alt="">%s</a>'
         % (" active" if gid == game_id else "", prefix, gid, gid, lbl)
@@ -2433,6 +2529,19 @@ def hub_page(game_id, lang):
         widget = preview_widget_rob(lang, ui, pv)
     elif game_id == "path-of-exile-2":
         widget = preview_widget_poe2(lang, ui, pv)
+    elif game_id == "dawn-of-war-4":
+        _t = tool_by_id(pv["cta_tool"])
+        widget = (
+            '<div class="hub-calc"><div class="hub-calc-head">'
+            '<div class="hub-calc-icon" aria-hidden="true">%s</div>'
+            '<div><h3>%s</h3><small>%s</small></div></div>'
+            '<div class="countdown-big">251,010 XP</div>'
+            '<p class="hub-note">%s</p>'
+            '<p style="margin-top:16px"><a class="btn btn-primary" href="%s">%s %s</a></p></div>'
+            % (ICONS["dow4-last-stand-xp-calculator"], pv["widget_title"], pv["widget_small"],
+               "Level 1 → 30 · 50 base Wave 20 clears (5,100 XP/run)" if lang == "en" else "Уровень 1 → 30 · 50 полных зачисток 20 волны (5 100 XP)",
+               tool_url(lang, _t), pv["cta"], ARROW_SVG)
+        )
     else:
         widget = preview_widget_dps(lang, ui, pv)
     if widget.startswith('<div class="hub-calc">'):
@@ -2522,7 +2631,23 @@ def hub_page(game_id, lang):
         % (hero_html, crumbs_html(lang, [(game["name"][lang], None)]),
            tools_html, preview_html, guides_html, explore_html, faq_html)
     )
-    jl = breadcrumb_jsonld(lang, [(home_label, home_path), (game["name"][lang], hub_path)])
+    hub_items = []
+    pos = 1
+    for t in tools:
+        hub_items.append({"@type": "ListItem", "position": pos, "name": t["title"][lang], "url": BASE + tool_url(lang, t)})
+        pos += 1
+    for gd in guides:
+        hub_items.append({"@type": "ListItem", "position": pos, "name": gd["title"][lang], "url": BASE + guide_url(lang, gd)})
+        pos += 1
+    jl = [
+        breadcrumb_jsonld(lang, [(home_label, home_path), (game["name"][lang], hub_path)]),
+        {
+            "@context": "https://schema.org", "@type": "CollectionPage",
+            "name": c["h1"], "description": c["desc"], "url": BASE + hub_path, "inLanguage": lang,
+            "isPartOf": {"@type": "WebSite", "name": "BuffForge", "url": BASE},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(hub_items), "itemListElement": hub_items},
+        },
+    ]
     return page(lang, c["title"], c["desc"], hub_path, alt, body,
                 jsonld=jl, games=(game_id,), tail=hub_js(game_id, lang))
 
@@ -2632,7 +2757,7 @@ def not_found_entries(lang):
         {"name": c["about_name"], "type": c["about_type"], "href": "/%sabout/" % prefix,
          "key": c["about_key"]},
     ]
-    for gid in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2"):
+    for gid in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"):
         live = [t for t in tools_for(gid) if t["status"] == "live"]
         entries.append({
             "name": HUB_COPY[gid][lang]["h1"], "type": c["hub_type"],
@@ -2775,7 +2900,7 @@ def main():
     write("ru/index.html", home_page("ru"))
     write("about/index.html", about_page("en"))
     write("ru/about/index.html", about_page("ru"))
-    for gid in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2"):
+    for gid in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"):
         write("%s/index.html" % gid, hub_page(gid, "en"))
         write("ru/%s/index.html" % gid, hub_page(gid, "ru"))
     write("404.html", not_found_page("en"))
@@ -2784,7 +2909,7 @@ def main():
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://buffforge.com/sitemap.xml\n")
     write("_headers",
           "https://buffforge.pages.dev/*\n  X-Robots-Tag: noindex\n\n"
-          "https://*.buffforge.pages.dev/*\n  X-Robots-Tag: noindex\n")
+          "https://*.buffforge.pages.dev/*\n  X-Robots-Tag: noindex\n\n/data/*\n  X-Robots-Tag: noindex\n\n/api/*\n  X-Robots-Tag: noindex\n")
     write("_redirects",
           "# Canonical host: www -> bare domain (verify in Cloudflare dashboard too).\n"
           "https://www.buffforge.com/* https://buffforge.com/:splat 301\n"

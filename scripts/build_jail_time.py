@@ -291,7 +291,7 @@ JT = {
          "detail": "Lab Table production upgrade"},
         {"years": 410, "title": "Cargo Sheet (Cumulative)",
          "detail": "Cumulative cargo logistics upgrade"},
-        {"years": 500, "title": "Large Security Cabinet",
+        {"years": 500, "title": "Large Security Cabinet + Restricted Server Access (500 yrs)",
          "detail": "Jail Time unlock \u2014 threshold from the robrungame.com unlock table"},
         {"years": 800, "title": "Silence Mask (Legendary)",
          "detail": "Final reward (23 of 23) on the Trust No One Authority track"},
@@ -671,7 +671,7 @@ JT = {
          "detail": "\u0423\u043b\u0443\u0447\u0448\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0441\u0442\u0432\u0430 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u043d\u043e\u0433\u043e \u0441\u0442\u043e\u043b\u0430"},
         {"years": 410, "title": "\u0413\u0440\u0443\u0437\u043e\u0432\u043e\u0439 \u043b\u0438\u0441\u0442 (\u043d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439)",
          "detail": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u0443\u043b\u0443\u0447\u0448\u0435\u043d\u0438\u0435 \u0433\u0440\u0443\u0437\u043e\u0432\u043e\u0439 \u043b\u043e\u0433\u0438\u0441\u0442\u0438\u043a\u0438"},
-        {"years": 500, "title": "Large Security Cabinet (\u0431\u043e\u043b\u044c\u0448\u043e\u0439 \u0441\u0435\u0439\u0444)",
+        {"years": 500, "title": "Large Security Cabinet + \u0414\u043e\u0441\u0442\u0443\u043f \u043a Restricted Servers (500 \u043b\u0435\u0442)",
          "detail": "\u0420\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043a\u0430 \u0437\u0430 \u0442\u044e\u0440\u0435\u043c\u043d\u044b\u0439 \u0441\u0440\u043e\u043a \u2014 \u043f\u043e\u0440\u043e\u0433 \u0438\u0437 \u0442\u0430\u0431\u043b\u0438\u0446\u044b \u0440\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043e\u043a robrungame.com"},
         {"years": 800, "title": "\u041c\u0430\u0441\u043a\u0430 \u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044f (\u043b\u0435\u0433\u0435\u043d\u0434\u0430\u0440\u043d\u0430\u044f)",
          "detail": "\u0424\u0438\u043d\u0430\u043b\u044c\u043d\u0430\u044f \u043d\u0430\u0433\u0440\u0430\u0434\u0430 (23 \u0438\u0437 23) \u043d\u0430 \u0442\u0440\u0435\u043a\u0435 \u0430\u0432\u0442\u043e\u0440\u0438\u0442\u0435\u0442\u0430 \u00ab\u041d\u0438\u043a\u043e\u043c\u0443 \u043d\u0435 \u0432\u0435\u0440\u044c\u00bb"},
@@ -1167,7 +1167,18 @@ def jail_page(lang):
           faq_ld]
     body = ('<main id="main" class="wrap">%s%s</main>'
             % (crumbs_html(lang, [("ROB RUN", hub_path), (c["card_title"], None)]),
-               body_html(lang)))
+               body_html(lang).replace(
+            '<tbody id="methodsTableBody"></tbody></table></div></div></section>',
+            '<tbody id="methodsTableBody">' + "".join(
+                '<tr><td><strong>{0}</strong><div class="jt-sub">{1}</div></td><td>${2:,}/hr</td><td>{3:.2f} yr/hr</td><td>{4}</td></tr>'.format(
+                    m["name"], m["note"], m["rate"], m["rate"]/500000.0, m.get("risk", "")
+                ) for m in JT[lang]["js"]["methods"]
+            ) + '</tbody></table></div>' + (
+                '<p class="jt-sub" style="margin-top:12px">Targeting 500 years for a Restricted Server? Check TPM 2.0, Secure Boot &amp; $17.99 alternatives in our <a href="/rob-run/restricted-servers/">ROB RUN Restricted Servers Guide &amp; Checker</a>.</p>'
+                if lang == "en" else
+                '<p class="jt-sub" style="margin-top:12px">Копите 500 лет для входа на Restricted Server? Проверьте TPM 2.0, Secure Boot и порог $17.99 в нашем <a href="/ru/rob-run/restricted-servers/">гайде по ограниченным серверам ROB RUN</a>.</p>'
+            ) + '</div></section>'
+        )))
     return page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl,
                 games=("rob-run",), tail="<script>%s</script>\n" % script_for(lang))
 
