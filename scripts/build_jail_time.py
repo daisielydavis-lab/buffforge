@@ -22,11 +22,18 @@ Verified fixes vs the demo (facts checked 2026-11-24):
 - One-line caveat in the guide: some guides (robrun.info, Indiatimes)
   list a 1-year starting sentence on top of the $500K formula; this
   calculator follows the Steam breakdown thread and robrunwiki (no
-  automatic +1 year), capped at 40 years per server.
-- The 40-year/24h and 1,200-year caps are community-tracked figures
-  (robrun.info, post-Nov 17 patch); Kefir confirmed only that day +
-  overall limits exist, never the numbers. The attribution stays visible.
-- Review date 24 November 2026.
+  automatic +1 year). Asset years stay capped at 40 per server.
+- 4 Dec 2026 Steam update (gid 1851095567578528, 23:03 Beijing /
+  15:03 UTC): jail time+ accumulated through progress on one server
+  is limited to 40 years in total, and the daily 40-year cap remains.
+  Official RU: «Ограничили начисление срока заключения за прогресс на
+  одном сервере до 40 лет суммарно. Суточный лимит в 40 лет сохраняется.»
+  The 1,200-year overall cap is still community-tracked.
+- Lenny's +10 years is still added on top of the 40-year asset cap.
+  The 4 Dec announcement does not name Lenny, so the copy says that
+  stacking is unconfirmed. Do not change the formula until there is
+  in-game or clearer official evidence.
+- Review date 5 December 2026.
 """
 import json
 import os
@@ -41,6 +48,7 @@ BASE = "https://buffforge.com"
 CANON = {"en": "/rob-run/jail-time-authority-calculator/",
          "ru": "/ru/rob-run/jail-time-authority-calculator/"}
 
+STEAM_DEC4 = "https://store.steampowered.com/news/app/4262460/view/1851095567578528"
 KEFIR_URL = "https://kefirgames.helpshift.com/hc/en/14-rob-run/faq/1346-what-is-the-federal-raid-wipe/"
 WIKI_URL = "https://robrunwiki.net/jail-time/"
 TS_JAIL_URL = "https://timesaver.gg/blog/rob-run-jail-time"
@@ -60,9 +68,9 @@ JT = {
         "lede": ("Calculate your Federal Raid wipe sentence, estimate hours and "
                  "wipe cycles to your next Authority unlock, compare solo and squad "
                  "farming routes, and track permanent progression \u2014 all "
-                 "client-side with zero login. The 1 Dec 2026 Steam update makes "
-                 "500 years of jail time one way onto some restricted servers. It "
-                 "does not change the $500,000 = 1 year conversion or publish new cap numbers."),
+                 "client-side with zero login. Kefir's 4 Dec 2026 update limits "
+                 "jail time+ accumulated through progress on one server to 40 years "
+                 "in total. The daily 40-year cap remains."),
         "pills": ["Formula: $500,000 = +1 Year", "Cap: 40 Yrs / Server & 24h",
                   "Max Authority: 1,200 Years", "Lenny's Debt: $1M = +10 Years"],
         "kpi1": "Target Progress",
@@ -83,7 +91,7 @@ JT = {
         "assets_hint": ("Counts clean bank cash, items, vehicles, land plots, real "
                         "estate, unlocked research, and clan/bribe spend."),
         "lenny_title": "Include Lenny's $1M Debt",
-        "lenny_sub": "One-time +10 yrs (5x value, stacks over 40-yr cap)",
+        "lenny_sub": "One-time +10 yrs (5× usual rate). Stacking over the 40-yr cap is unconfirmed.",
         "daily_label": "Daily Playtime",
         "method_label": "Farming Method",
         "brk_h": "Wipe Breakdown & Strategy",
@@ -158,32 +166,36 @@ JT = {
                      "wealth into permanent <b>Jail Time</b> \u2014 which directly "
                      "equals your <b>Authority</b> level."),
         "guide_h3a": "The $500,000-Per-Year Conversion Formula & Caps",
-        "guide_p2": ("Based on community testing across Steam discussions and "
-                     "game-data wikis, every <b>$500,000</b> in confiscated assets "
-                     "awards <b>+1 year</b> of Jail Time (rounded down), capped at "
-                     "<b>40 years per server</b> (~$20,000,000 in assets). Following "
-                     "Kefir's November 17, 2026 patch, community trackers also list "
-                     "a <b>40 years per 24-hour daily limit</b> and a "
-                     "<b>1,200-year overall account cap</b>."),
+        "guide_p2": ("Kefir's 4 December 2026 update limits jail time+ accumulated "
+                     "through progress on a single server to <b>40 years in total</b>. "
+                     "The <b>daily limit of 40 years remains</b>. Community testing still "
+                     "reads the conversion as <b>$500,000</b> of confiscated assets per "
+                     "<b>+1 year</b>, rounded down (about $20,000,000 for 40 years). "
+                     "A <b>1,200-year overall account cap</b> is still community-tracked, "
+                     "not a number in that announcement."),
         "caveat": ("<b>Note on the +1 year:</b> some guides (robrun.info, "
                    "Indiatimes) list a 1-year starting sentence on top of the "
                    "$500K formula. This calculator follows the Steam breakdown "
                    "thread and robrunwiki (no automatic +1 year), capped at 40 "
                    "years per server."),
         "guide_h3b": "Why Lenny's $1,000,000 Debt Is the Fastest Early Boost",
-        "guide_p3": ("Paying off Lenny's $1,000,000 debt awards the New Chapter "
-                     "skin plus a one-time <b>+10 years of Jail Time</b> that "
-                     "stacks on top of the 40-year server cap. At <b>$100,000 per "
-                     "year</b>, it is <b>5x more efficient</b> than standard "
-                     "Federal Raid asset conversion."),
+        "guide_p3": ("Paying off Lenny's $1,000,000 debt is reported to award the "
+                     "New Chapter skin plus a one-time <b>+10 years of Jail Time</b> "
+                     "at <b>$100,000 per year</b> (5× the usual raid conversion). "
+                     "<b>Not yet confirmed:</b> whether those +10 years stack on top "
+                     "of the 40-year server cap. The 4 Dec 2026 announcement does not "
+                     "name Lenny. This calculator still adds them on top until there "
+                     "is in-game or clearer official evidence."),
         "guide_h3c": "Data Sources & Review Date",
         "sources": [
+            ("Kefir \u2014 ROB RUN update, 4 December 2026 (Steam)",
+             STEAM_DEC4, "official 40-year server and daily caps"),
             ("Kefir ROB RUN Help Center \u2014 Federal Raid (Wipe) FAQ",
              KEFIR_URL, "official carry-over rules"),
             ("ROB RUN Wiki \u2014 Jail Time & Authority Unlocks",
-             WIKI_URL, "unlock thresholds & Lenny's debt stacking"),
+             WIKI_URL, "unlock thresholds; Lenny +10 is community-reported"),
             ("Timesaver.gg \u2014 ROB RUN Jail Time & Nov 17 Patch Limits",
-             TS_JAIL_URL, "40/day & 1,200 total caps \u2014 community-tracked"),
+             TS_JAIL_URL, "1,200 total cap \u2014 community-tracked"),
             ("Timesaver.gg \u2014 ROB RUN Money Methods Ranked (Nov 2026)",
              TS_MONEY_URL, "verified $/hr benchmarks"),
             ("robrungame.com \u2014 ROB RUN Wipe Schedule",
@@ -199,8 +211,10 @@ JT = {
         ],
         "faq": [
             ("How is Jail Time calculated at the Federal Raid?",
-             "Players report 1 year of Jail Time per $500,000 of confiscated "
-             "server assets, rounded down, up to 40 years ($20M) per server cycle."),
+             "Kefir's 4 Dec 2026 update caps jail time+ from progress on one "
+             "server at 40 years in total. The daily 40-year cap remains. Players "
+             "still report 1 year per $500,000 of confiscated assets, rounded down "
+             "(about $20M for 40 years)."),
             ("Do I need to surrender to the Feds before the wipe?",
              "No. Your server assets convert automatically during the 7-day "
              "Federal Raid wipe even while offline. Early Federal Surrender is "
@@ -220,8 +234,11 @@ JT = {
              "In Shipments, the DRM-14 Mk3 unlocks at 1,000 years."),
         ],
         "research": (
-            "Reviewed 24 November 2026. Based on published game guides; details "
-            "can change with patches and discoveries. Sources: "
+            "Reviewed 5 December 2026. The 4 Dec 2026 Steam update caps jail time+ "
+            "from progress at 40 years per server and keeps the daily 40-year cap. "
+            "The $500,000 conversion and Lenny's +10 years still come from published "
+            "guides; whether Lenny stacks over the server cap is unconfirmed. Sources: "
+            "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Kefir, 4 Dec 2026 update</a>, "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Kefir Federal Raid (Wipe) FAQ</a>, "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">ROB RUN Wiki: Jail Time</a>, "
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Timesaver.gg: Jail Time & Nov 17 Limits</a>, "
@@ -229,7 +246,7 @@ JT = {
             "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">robrungame.com: Wipe Schedule</a>. "
             "BuffForge is an independent fan-made tools site and is not affiliated "
             "with Kefir or Valve. Spotted a mistake? Email "
-            "<a href=\"mailto:%s\">%s</a>." % (KEFIR_URL, WIKI_URL, TS_JAIL_URL, TS_MONEY_URL, ROBRUNGAME_URL, EMAIL, EMAIL)),
+            "<a href=\"mailto:%s\">%s</a>." % (STEAM_DEC4, KEFIR_URL, WIKI_URL, TS_JAIL_URL, TS_MONEY_URL, ROBRUNGAME_URL, EMAIL, EMAIL)),
         "webapp_desc": ("Interactive ROB RUN calculator for Jail Time, Authority "
                         "unlocks, Federal Raid asset conversion, and farming "
                         "efficiency."),
@@ -364,7 +381,7 @@ JT = {
     "lenny_on": "Enabled: $1M for +10 yrs (saves $4M equivalent farming)",
     "lenny_off": "Off: standard $500,000/yr rate",
     "advice_goal": "Goal complete! Your current Authority meets or exceeds {t} years. Set a higher target like STAR-H (180 yrs) or Silence Mask (800 yrs) to keep tracking.",
-    "advice_lenny": "Efficiency tip: If you have not paid Lenny's $1,000,000 debt yet, prioritize it first\u2014it yields +10 years at $100K/year (5x better than standard wipe conversion) and stacks over the 40-year cap.",
+    "advice_lenny": "Efficiency tip: If you have not paid Lenny's $1,000,000 debt yet, guides list +10 years at $100K/year (5× the usual wipe conversion). Whether those years stack over the 40-year server cap is unconfirmed \u2014 the 4 Dec 2026 notes do not name Lenny.",
     "advice_under": "Heads up: Assets under $500,000 round down to 0 years at wipe. Run Store Runs or Police Shifts to reach at least $500K in clean banked cash before the Federal Raid.",
     "advice_route": "Route plan: Using {method} ({rate}/hr), reaching {t} years takes ~{h} hrs. Launder Dirty Cash before wipe and aim for $500K multiples to avoid rounding loss.",
     "toast_saved": "Saved goal: {label}",
@@ -404,9 +421,10 @@ JT = {
              "\u043c\u0430\u0440\u0448\u0440\u0443\u0442\u044b \u0444\u0430\u0440\u043c\u0430 \u0441\u043e\u043b\u043e \u0438 \u0432 \u043e\u0442\u0440\u044f\u0434\u0435 "
              "\u0438 \u043e\u0442\u0441\u043b\u0435\u0436\u0438\u0432\u0430\u0439\u0442\u0435 \u043f\u043e\u0441\u0442\u043e\u044f\u043d\u043d\u044b\u0439 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 "
              "\u2014 \u0432\u0441\u0451 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u043e \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435, \u0431\u0435\u0437 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438. "
-             "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 Steam \u043e\u0442 1 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u0434\u0435\u043b\u0430\u0435\u0442 500 \u043b\u0435\u0442 \u0441\u0440\u043e\u043a\u0430 "
-             "\u043e\u0434\u043d\u0438\u043c \u0438\u0437 \u0441\u043f\u043e\u0441\u043e\u0431\u043e\u0432 \u043f\u043e\u043f\u0430\u0441\u0442\u044c \u043d\u0430 \u0447\u0430\u0441\u0442\u044c \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u043d\u044b\u0445 \u0441\u0435\u0440\u0432\u0435\u0440\u043e\u0432. "
-             "\u041e\u043d\u043e \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442 \u043f\u0435\u0440\u0435\u0441\u0447\u0451\u0442 $500 000 = 1 \u0433\u043e\u0434 \u0438 \u043d\u0435 \u043f\u0443\u0431\u043b\u0438\u043a\u0443\u0435\u0442 \u043d\u043e\u0432\u044b\u0435 \u0447\u0438\u0441\u043b\u0430 \u043b\u0438\u043c\u0438\u0442\u043e\u0432."),
+             "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 Kefir \u043e\u0442 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0438\u043b\u043e "
+             "\u043d\u0430\u0447\u0438\u0441\u043b\u0435\u043d\u0438\u0435 \u0441\u0440\u043e\u043a\u0430 \u0437\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0437\u0430 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 "
+             "\u043d\u0430 \u043e\u0434\u043d\u043e\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0434\u043e 40 \u043b\u0435\u0442 \u0441\u0443\u043c\u043c\u0430\u0440\u043d\u043e. "
+             "\u0421\u0443\u0442\u043e\u0447\u043d\u044b\u0439 \u043b\u0438\u043c\u0438\u0442 \u0432 40 \u043b\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f."),
     "pills": ["\u0424\u043e\u0440\u043c\u0443\u043b\u0430: $500 000 = +1 \u0433\u043e\u0434",
               "\u041b\u0438\u043c\u0438\u0442: 40 \u043b\u0435\u0442 / \u0441\u0435\u0440\u0432\u0435\u0440 \u0438 24 \u0447",
               "\u041c\u0430\u043a\u0441. \u0430\u0432\u0442\u043e\u0440\u0438\u0442\u0435\u0442: 1 200 \u043b\u0435\u0442",
@@ -430,7 +448,7 @@ JT = {
                     "\u043f\u0440\u0435\u0434\u043c\u0435\u0442\u044b, \u0442\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442, \u0443\u0447\u0430\u0441\u0442\u043a\u0438 \u0438 \u0434\u043e\u043c\u0430, "
                     "\u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f \u0438 \u0442\u0440\u0430\u0442\u044b \u043a\u043b\u0430\u043d\u0430 \u0438 \u043d\u0430 \u0432\u0437\u044f\u0442\u043a\u0438."),
     "lenny_title": "\u0423\u0447\u0435\u0441\u0442\u044c \u0434\u043e\u043b\u0433 \u041b\u0435\u043d\u043d\u0438 $1 \u043c\u043b\u043d",
-    "lenny_sub": "\u0420\u0430\u0437\u043e\u0432\u043e +10 \u043b\u0435\u0442 (\u0432 5 \u0440\u0430\u0437 \u0432\u044b\u0433\u043e\u0434\u043d\u0435\u0435, \u0441\u0432\u0435\u0440\u0445 \u043b\u0438\u043c\u0438\u0442\u0430 40 \u043b\u0435\u0442)",
+    "lenny_sub": "\u0420\u0430\u0437\u043e\u0432\u043e +10 \u043b\u0435\u0442 (\u0432 5 \u0440\u0430\u0437 \u0432\u044b\u0433\u043e\u0434\u043d\u0435\u0435). \u0421\u0432\u0435\u0440\u0445 \u043b\u0438\u043c\u0438\u0442\u0430 40 \u043b\u0435\u0442 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u043e.",
     "daily_label": "\u0418\u0433\u0440\u043e\u0432\u043e\u0435 \u0432\u0440\u0435\u043c\u044f \u0432 \u0434\u0435\u043d\u044c",
     "method_label": "\u041c\u0435\u0442\u043e\u0434 \u0444\u0430\u0440\u043c\u0430",
     "brk_h": "\u0420\u0430\u0437\u0431\u043e\u0440 \u0432\u0430\u0439\u043f\u0430 \u0438 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u044f",
@@ -518,16 +536,16 @@ JT = {
                  "\u0430 \u043e\u043d \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e \u0440\u0430\u0432\u0435\u043d \u0432\u0430\u0448\u0435\u043c\u0443 \u0443\u0440\u043e\u0432\u043d\u044e "
                  "<b>\u0430\u0432\u0442\u043e\u0440\u0438\u0442\u0435\u0442\u0430</b>."),
     "guide_h3a": "\u0424\u043e\u0440\u043c\u0443\u043b\u0430 \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0430\u0446\u0438\u0438 $500 000 \u0437\u0430 \u0433\u043e\u0434 \u0438 \u043b\u0438\u043c\u0438\u0442\u044b",
-    "guide_p2": ("\u041f\u043e \u0434\u0430\u043d\u043d\u044b\u043c \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430 \u0438\u0437 \u043e\u0431\u0441\u0443\u0436\u0434\u0435\u043d\u0438\u0439 "
-                 "Steam \u0438 \u0438\u0433\u0440\u043e\u0432\u044b\u0445 \u0432\u0438\u043a\u0438, \u043a\u0430\u0436\u0434\u044b\u0435 <b>$500 000</b> "
-                 "\u043a\u043e\u043d\u0444\u0438\u0441\u043a\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0434\u0430\u044e\u0442 "
-                 "<b>+1 \u0433\u043e\u0434</b> \u0442\u044e\u0440\u0435\u043c\u043d\u043e\u0433\u043e \u0441\u0440\u043e\u043a\u0430 (\u0441 \u043e\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435\u043c "
-                 "\u0432\u043d\u0438\u0437), \u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c <b>40 \u043b\u0435\u0442 \u043d\u0430 \u0441\u0435\u0440\u0432\u0435\u0440</b> "
-                 "(~$20 000 000 \u0430\u043a\u0442\u0438\u0432\u043e\u0432). \u041f\u043e\u0441\u043b\u0435 \u043f\u0430\u0442\u0447\u0430 Kefir \u043e\u0442 "
-                 "17 \u043d\u043e\u044f\u0431\u0440\u044f 2026 \u0433\u043e\u0434\u0430 \u0442\u0440\u0435\u043a\u0435\u0440\u044b \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430 "
-                 "\u0442\u0430\u043a\u0436\u0435 \u0443\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 <b>\u0434\u043d\u0435\u0432\u043d\u043e\u0439 \u043b\u0438\u043c\u0438\u0442 40 \u043b\u0435\u0442 "
-                 "\u0437\u0430 24 \u0447\u0430\u0441\u0430</b> \u0438 <b>\u043e\u0431\u0449\u0438\u0439 \u043b\u0438\u043c\u0438\u0442 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 "
-                 "1 200 \u043b\u0435\u0442</b>."),
+    "guide_p2": ("\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 Kefir \u043e\u0442 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 "
+                 "\u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0438\u043b\u043e \u043d\u0430\u0447\u0438\u0441\u043b\u0435\u043d\u0438\u0435 \u0441\u0440\u043e\u043a\u0430 \u0437\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f "
+                 "\u0437\u0430 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 \u043d\u0430 \u043e\u0434\u043d\u043e\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0434\u043e "
+                 "<b>40 \u043b\u0435\u0442 \u0441\u0443\u043c\u043c\u0430\u0440\u043d\u043e</b>. <b>\u0421\u0443\u0442\u043e\u0447\u043d\u044b\u0439 \u043b\u0438\u043c\u0438\u0442 "
+                 "\u0432 40 \u043b\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f</b>. \u041f\u043e \u0434\u0430\u043d\u043d\u044b\u043c \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430 "
+                 "\u043a\u0430\u0436\u0434\u044b\u0435 <b>$500 000</b> \u043a\u043e\u043d\u0444\u0438\u0441\u043a\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 "
+                 "\u0434\u0430\u044e\u0442 <b>+1 \u0433\u043e\u0434</b> (\u0441 \u043e\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435\u043c \u0432\u043d\u0438\u0437) \u2014 "
+                 "\u043e\u043a\u043e\u043b\u043e $20 000 000 \u0437\u0430 40 \u043b\u0435\u0442. <b>\u041e\u0431\u0449\u0438\u0439 \u043b\u0438\u043c\u0438\u0442 "
+                 "\u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 1 200 \u043b\u0435\u0442</b> \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u0438\u0437 \u0442\u0440\u0435\u043a\u0435\u0440\u043e\u0432 "
+                 "\u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430: \u0432 \u044d\u0442\u043e\u043c \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d\u0438\u0438 \u0435\u0433\u043e \u043d\u0435\u0442."),
     "caveat": ("<b>\u041f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u0435 \u043f\u0440\u043e +1 \u0433\u043e\u0434:</b> \u0432 \u043d\u0435\u043a\u043e\u0442\u043e\u0440\u044b\u0445 "
                "\u0433\u0430\u0439\u0434\u0430\u0445 (robrun.info, Indiatimes) \u043a \u0444\u043e\u0440\u043c\u0443\u043b\u0435 $500 000 "
                "\u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0441\u0442\u0430\u0440\u0442\u043e\u0432\u044b\u0439 \u0441\u0440\u043e\u043a \u0432 1 \u0433\u043e\u0434. "
@@ -535,21 +553,25 @@ JT = {
                "Steam \u0438 robrunwiki (\u0431\u0435\u0437 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e +1 \u0433\u043e\u0434\u0430), "
                "\u0441 \u043b\u0438\u043c\u0438\u0442\u043e\u043c 40 \u043b\u0435\u0442 \u043d\u0430 \u0441\u0435\u0440\u0432\u0435\u0440."),
     "guide_h3b": "\u041f\u043e\u0447\u0435\u043c\u0443 \u0434\u043e\u043b\u0433 \u041b\u0435\u043d\u043d\u0438 $1 000 000 \u2014 \u0441\u0430\u043c\u044b\u0439 \u0431\u044b\u0441\u0442\u0440\u044b\u0439 \u0440\u0430\u043d\u043d\u0438\u0439 \u0431\u043e\u043d\u0443\u0441",
-    "guide_p3": ("\u041f\u043e\u0433\u0430\u0448\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0433\u0430 \u041b\u0435\u043d\u043d\u0438 $1 000 000 \u0434\u0430\u0451\u0442 "
-                 "\u0441\u043a\u0438\u043d \u00ab\u041d\u043e\u0432\u0430\u044f \u0433\u043b\u0430\u0432\u0430\u00bb \u0438 \u0440\u0430\u0437\u043e\u0432\u044b\u0435 "
-                 "<b>+10 \u043b\u0435\u0442 \u0442\u044e\u0440\u0435\u043c\u043d\u043e\u0433\u043e \u0441\u0440\u043e\u043a\u0430</b>, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 "
-                 "\u0441\u0443\u043c\u043c\u0438\u0440\u0443\u044e\u0442\u0441\u044f \u0441\u0432\u0435\u0440\u0445 \u043b\u0438\u043c\u0438\u0442\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 "
-                 "\u0432 40 \u043b\u0435\u0442. \u041f\u043e <b>$100 000 \u0437\u0430 \u0433\u043e\u0434</b> \u044d\u0442\u043e \u0432 <b>5 \u0440\u0430\u0437 "
-                 "\u0432\u044b\u0433\u043e\u0434\u043d\u0435\u0435</b> \u043e\u0431\u044b\u0447\u043d\u043e\u0439 \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0430\u0446\u0438\u0438 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 "
-                 "\u043f\u0440\u0438 \u0424\u0435\u0434\u0435\u0440\u0430\u043b\u044c\u043d\u043e\u0439 \u043e\u0431\u043b\u0430\u0432\u0435."),
+    "guide_p3": ("\u041f\u043e\u0433\u0430\u0448\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0433\u0430 \u041b\u0435\u043d\u043d\u0438 $1 000 000, \u043f\u043e \u0433\u0430\u0439\u0434\u0430\u043c, "
+                 "\u0434\u0430\u0451\u0442 \u0441\u043a\u0438\u043d \u00ab\u041d\u043e\u0432\u0430\u044f \u0433\u043b\u0430\u0432\u0430\u00bb \u0438 \u0440\u0430\u0437\u043e\u0432\u044b\u0435 "
+                 "<b>+10 \u043b\u0435\u0442 \u0442\u044e\u0440\u0435\u043c\u043d\u043e\u0433\u043e \u0441\u0440\u043e\u043a\u0430</b> \u043f\u043e <b>$100 000 \u0437\u0430 \u0433\u043e\u0434</b> "
+                 "(\u0432 5 \u0440\u0430\u0437 \u0432\u044b\u0433\u043e\u0434\u043d\u0435\u0435 \u043e\u0431\u044b\u0447\u043d\u043e\u0439 \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0430\u0446\u0438\u0438 \u043f\u0440\u0438 \u043e\u0431\u043b\u0430\u0432\u0435). "
+                 "<b>\u041f\u043e\u043a\u0430 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u043e</b>, \u0441\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u043b\u0438 \u044d\u0442\u0438 +10 \u043b\u0435\u0442 "
+                 "\u0441\u0432\u0435\u0440\u0445 \u043b\u0438\u043c\u0438\u0442\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0432 40 \u043b\u0435\u0442: \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d\u0438\u0435 \u043e\u0442 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 "
+                 "\u043d\u0435 \u043d\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u041b\u0435\u043d\u043d\u0438. \u0424\u043e\u0440\u043c\u0443\u043b\u0430 \u043a\u0430\u043b\u044c\u043a\u0443\u043b\u044f\u0442\u043e\u0440\u0430 \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 "
+                 "\u043f\u0440\u0438\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u0438\u0445 \u0441\u0432\u0435\u0440\u0445\u0443, \u043f\u043e\u043a\u0430 \u043d\u0435\u0442 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u0432 \u0438\u0433\u0440\u0435 "
+                 "\u0438\u043b\u0438 \u0431\u043e\u043b\u0435\u0435 \u044f\u0432\u043d\u043e\u0433\u043e \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0442\u0435\u043a\u0441\u0442\u0430."),
     "guide_h3c": "\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438 \u0438 \u0434\u0430\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438",
     "sources": [
+        ("Kefir \u2014 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 ROB RUN, 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 (Steam)",
+         STEAM_DEC4, "\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u043b\u0438\u043c\u0438\u0442\u044b 40 \u043b\u0435\u0442 \u043d\u0430 \u0441\u0435\u0440\u0432\u0435\u0440 \u0438 \u0432 \u0441\u0443\u0442\u043a\u0438"),
         ("Kefir ROB RUN Help Center \u2014 Federal Raid (Wipe) FAQ",
          KEFIR_URL, "\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u0430 \u043f\u0435\u0440\u0435\u043d\u043e\u0441\u0430"),
         ("ROB RUN Wiki \u2014 Jail Time & Authority Unlocks",
-         WIKI_URL, "\u043f\u043e\u0440\u043e\u0433\u0438 \u0440\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043e\u043a \u0438 \u0441\u0442\u0430\u043a\u0438\u043d\u0433 \u0434\u043e\u043b\u0433\u0430 \u041b\u0435\u043d\u043d\u0438"),
+         WIKI_URL, "\u043f\u043e\u0440\u043e\u0433\u0438 \u0440\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043e\u043a; +10 \u043b\u0435\u0442 \u041b\u0435\u043d\u043d\u0438 \u2014 \u0434\u0430\u043d\u043d\u044b\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430"),
         ("Timesaver.gg \u2014 ROB RUN Jail Time & Nov 17 Patch Limits",
-         TS_JAIL_URL, "\u043b\u0438\u043c\u0438\u0442\u044b 40/\u0434\u0435\u043d\u044c \u0438 1 200 \u0432\u0441\u0435\u0433\u043e \u2014 \u0434\u0430\u043d\u043d\u044b\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430"),
+         TS_JAIL_URL, "\u043b\u0438\u043c\u0438\u0442 1 200 \u0432\u0441\u0435\u0433\u043e \u2014 \u0434\u0430\u043d\u043d\u044b\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430"),
         ("Timesaver.gg \u2014 ROB RUN Money Methods Ranked (Nov 2026)",
          TS_MONEY_URL, "\u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043d\u044b\u0435 \u0431\u0435\u043d\u0447\u043c\u0430\u0440\u043a\u0438 $/\u0447\u0430\u0441"),
         ("robrungame.com \u2014 ROB RUN Wipe Schedule",
@@ -565,9 +587,12 @@ JT = {
     ],
     "faq": [
         ("\u041a\u0430\u043a \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f \u0442\u044e\u0440\u0435\u043c\u043d\u044b\u0439 \u0441\u0440\u043e\u043a \u043f\u0440\u0438 \u0424\u0435\u0434\u0435\u0440\u0430\u043b\u044c\u043d\u043e\u0439 \u043e\u0431\u043b\u0430\u0432\u0435?",
-         "\u0418\u0433\u0440\u043e\u043a\u0438 \u0441\u043e\u043e\u0431\u0449\u0430\u044e\u0442: 1 \u0433\u043e\u0434 \u0442\u044e\u0440\u0435\u043c\u043d\u043e\u0433\u043e \u0441\u0440\u043e\u043a\u0430 "
-         "\u0437\u0430 $500 000 \u043a\u043e\u043d\u0444\u0438\u0441\u043a\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0441\u0435\u0440\u0432\u0435\u0440\u0430, "
-         "\u0441 \u043e\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435\u043c \u0432\u043d\u0438\u0437, \u0434\u043e 40 \u043b\u0435\u0442 ($20 \u043c\u043b\u043d) \u0437\u0430 \u0446\u0438\u043a\u043b \u0441\u0435\u0440\u0432\u0435\u0440\u0430."),
+         "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 Kefir \u043e\u0442 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0438\u043b\u043e "
+         "\u043d\u0430\u0447\u0438\u0441\u043b\u0435\u043d\u0438\u0435 \u0441\u0440\u043e\u043a\u0430 \u0437\u0430 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 \u043d\u0430 \u043e\u0434\u043d\u043e\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435 "
+         "\u0434\u043e 40 \u043b\u0435\u0442 \u0441\u0443\u043c\u043c\u0430\u0440\u043d\u043e. \u0421\u0443\u0442\u043e\u0447\u043d\u044b\u0439 \u043b\u0438\u043c\u0438\u0442 \u0432 40 \u043b\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f. "
+         "\u0418\u0433\u0440\u043e\u043a\u0438 \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u0441\u043e\u043e\u0431\u0449\u0430\u044e\u0442: 1 \u0433\u043e\u0434 \u0437\u0430 $500 000 "
+         "\u043a\u043e\u043d\u0444\u0438\u0441\u043a\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432, \u0441 \u043e\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435\u043c \u0432\u043d\u0438\u0437 "
+         "(\u043e\u043a\u043e\u043b\u043e $20 \u043c\u043b\u043d \u0437\u0430 40 \u043b\u0435\u0442)."),
         ("\u041d\u0443\u0436\u043d\u043e \u043b\u0438 \u0441\u0434\u0430\u0432\u0430\u0442\u044c\u0441\u044f \u0444\u0435\u0434\u0435\u0440\u0430\u043b\u0430\u043c \u043f\u0435\u0440\u0435\u0434 \u0432\u0430\u0439\u043f\u043e\u043c?",
          "\u041d\u0435\u0442. \u0410\u043a\u0442\u0438\u0432\u044b \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0438\u0440\u0443\u044e\u0442\u0441\u044f "
          "\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0432\u043e \u0432\u0440\u0435\u043c\u044f 7-\u0434\u043d\u0435\u0432\u043d\u043e\u0433\u043e \u0432\u0430\u0439\u043f\u0430 "
@@ -596,10 +621,14 @@ JT = {
          "\u043d\u0430 1 000 \u043b\u0435\u0442."),
     ],
     "research": (
-        "\u041f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043e 24 \u043d\u043e\u044f\u0431\u0440\u044f 2026 \u0433\u043e\u0434\u0430. "
-        "\u041f\u043e \u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d\u043d\u044b\u043c \u0433\u0430\u0439\u0434\u0430\u043c; \u0434\u0435\u0442\u0430\u043b\u0438 "
-        "\u043c\u043e\u0433\u0443\u0442 \u043c\u0435\u043d\u044f\u0442\u044c\u0441\u044f \u0441 \u043f\u0430\u0442\u0447\u0430\u043c\u0438 \u0438 \u043e\u0442\u043a\u0440\u044b\u0442\u0438\u044f\u043c\u0438. "
+        "\u041f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043e 5 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u0433\u043e\u0434\u0430. "
+        "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 Steam \u043e\u0442 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0438\u0432\u0430\u0435\u0442 "
+        "\u0441\u0440\u043e\u043a \u0437\u0430 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 40 \u0433\u043e\u0434\u0430\u043c\u0438 \u043d\u0430 \u0441\u0435\u0440\u0432\u0435\u0440 "
+        "\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442 \u0441\u0443\u0442\u043e\u0447\u043d\u044b\u0439 \u043b\u0438\u043c\u0438\u0442 \u0432 40 \u043b\u0435\u0442. "
+        "\u041f\u0435\u0440\u0435\u0441\u0447\u0451\u0442 $500 000 \u0438 +10 \u043b\u0435\u0442 \u041b\u0435\u043d\u043d\u0438 \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u0438\u0437 \u0433\u0430\u0439\u0434\u043e\u0432; "
+        "\u0441\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u043b\u0438 \u041b\u0435\u043d\u043d\u0438 \u0441\u0432\u0435\u0440\u0445 \u043b\u0438\u043c\u0438\u0442\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430, \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u043e. "
         "\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438: "
+        "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Kefir, \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026</a>, "
         "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Kefir: FAQ \u043e \u0424\u0435\u0434\u0435\u0440\u0430\u043b\u044c\u043d\u043e\u0439 \u043e\u0431\u043b\u0430\u0432\u0435</a>, "
         "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">ROB RUN Wiki: Jail Time</a>, "
         "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Timesaver.gg: Jail Time \u0438 \u043b\u0438\u043c\u0438\u0442\u044b 17 \u043d\u043e\u044f\u0431\u0440\u044f</a>, "
@@ -608,7 +637,7 @@ JT = {
         "BuffForge \u2014 \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u044b\u0439 \u0444\u0430\u043d\u0430\u0442\u0441\u043a\u0438\u0439 \u043f\u0440\u043e\u0435\u043a\u0442, "
         "\u043d\u0435 \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0439 \u0441 Kefir \u0438\u043b\u0438 Valve. \u041d\u0430\u0448\u043b\u0438 \u043e\u0448\u0438\u0431\u043a\u0443? "
         "\u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u043d\u0430 "
-        "<a href=\"mailto:%s\">%s</a>." % (KEFIR_URL, WIKI_URL, TS_JAIL_URL, TS_MONEY_URL, ROBRUNGAME_URL, EMAIL, EMAIL)),
+        "<a href=\"mailto:%s\">%s</a>." % (STEAM_DEC4, KEFIR_URL, WIKI_URL, TS_JAIL_URL, TS_MONEY_URL, ROBRUNGAME_URL, EMAIL, EMAIL)),
     "webapp_desc": ("\u0418\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0439 \u043a\u0430\u043b\u044c\u043a\u0443\u043b\u044f\u0442\u043e\u0440 ROB RUN "
                     "\u0434\u043b\u044f \u0442\u044e\u0440\u0435\u043c\u043d\u043e\u0433\u043e \u0441\u0440\u043e\u043a\u0430, \u0440\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043e\u043a "
                     "\u0430\u0432\u0442\u043e\u0440\u0438\u0442\u0435\u0442\u0430, \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0430\u0446\u0438\u0438 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 "
@@ -744,7 +773,7 @@ JT = {
     "lenny_on": "\u0412\u043a\u043b\u044e\u0447\u0435\u043d\u043e: $1 \u043c\u043b\u043d \u0437\u0430 +10 \u043b\u0435\u0442 (\u044d\u043a\u043e\u043d\u043e\u043c\u0438\u044f \u0444\u0430\u0440\u043c\u0430 \u043d\u0430 $4 \u043c\u043b\u043d)",
     "lenny_off": "\u0412\u044b\u043a\u043b\u044e\u0447\u0435\u043d\u043e: \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u0430\u044f \u0441\u0442\u0430\u0432\u043a\u0430 $500 000/\u0433\u043e\u0434",
     "advice_goal": "\u0426\u0435\u043b\u044c \u0434\u043e\u0441\u0442\u0438\u0433\u043d\u0443\u0442\u0430! \u0422\u0435\u043a\u0443\u0449\u0438\u0439 \u0430\u0432\u0442\u043e\u0440\u0438\u0442\u0435\u0442 \u0440\u0430\u0432\u0435\u043d \u0438\u043b\u0438 \u043f\u0440\u0435\u0432\u044b\u0448\u0430\u0435\u0442 {t} \u043b\u0435\u0442. \u041f\u043e\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u0446\u0435\u043b\u044c \u043f\u043e\u0432\u044b\u0448\u0435 \u2014 \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440, STAR-H (180 \u043b\u0435\u0442) \u0438\u043b\u0438 \u041c\u0430\u0441\u043a\u0430 \u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044f (800 \u043b\u0435\u0442), \u0447\u0442\u043e\u0431\u044b \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u043e\u0442\u0441\u043b\u0435\u0436\u0438\u0432\u0430\u0442\u044c.",
-    "advice_lenny": "\u0421\u043e\u0432\u0435\u0442 \u043f\u043e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u0438: \u0435\u0441\u043b\u0438 \u0432\u044b \u0435\u0449\u0451 \u043d\u0435 \u043f\u043e\u0433\u0430\u0441\u0438\u043b\u0438 \u0434\u043e\u043b\u0433 \u041b\u0435\u043d\u043d\u0438 $1 000 000, \u0441\u0434\u0435\u043b\u0430\u0439\u0442\u0435 \u044d\u0442\u043e \u0432 \u043f\u0435\u0440\u0432\u0443\u044e \u043e\u0447\u0435\u0440\u0435\u0434\u044c \u2014 \u044d\u0442\u043e +10 \u043b\u0435\u0442 \u043f\u043e $100 000 \u0437\u0430 \u0433\u043e\u0434 (\u0432 5 \u0440\u0430\u0437 \u0432\u044b\u0433\u043e\u0434\u043d\u0435\u0435 \u043e\u0431\u044b\u0447\u043d\u043e\u0439 \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0430\u0446\u0438\u0438 \u043f\u0440\u0438 \u0432\u0430\u0439\u043f\u0435) \u0438 \u0441\u0432\u0435\u0440\u0445 \u043b\u0438\u043c\u0438\u0442\u0430 40 \u043b\u0435\u0442.",
+    "advice_lenny": "\u0421\u043e\u0432\u0435\u0442 \u043f\u043e \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u0438: \u0435\u0441\u043b\u0438 \u0432\u044b \u0435\u0449\u0451 \u043d\u0435 \u043f\u043e\u0433\u0430\u0441\u0438\u043b\u0438 \u0434\u043e\u043b\u0433 \u041b\u0435\u043d\u043d\u0438 $1 000 000, \u0433\u0430\u0439\u0434\u044b \u0434\u0430\u044e\u0442 \u0437\u0430 \u043d\u0435\u0433\u043e +10 \u043b\u0435\u0442 \u043f\u043e $100 000 \u0437\u0430 \u0433\u043e\u0434 (\u0432 5 \u0440\u0430\u0437 \u0432\u044b\u0433\u043e\u0434\u043d\u0435\u0435 \u043e\u0431\u044b\u0447\u043d\u043e\u0439 \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0430\u0446\u0438\u0438 \u043f\u0440\u0438 \u0432\u0430\u0439\u043f\u0435). \u0421\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u043b\u0438 \u044d\u0442\u0438 \u0433\u043e\u0434\u044b \u0441\u0432\u0435\u0440\u0445 \u043b\u0438\u043c\u0438\u0442\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0432 40 \u043b\u0435\u0442, \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u043e \u2014 \u0432 \u0437\u0430\u043c\u0435\u0442\u043a\u0430\u0445 \u043e\u0442 4 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u041b\u0435\u043d\u043d\u0438 \u043d\u0435\u0442.",
     "advice_under": "\u0412\u043d\u0438\u043c\u0430\u043d\u0438\u0435: \u0430\u043a\u0442\u0438\u0432\u044b \u043c\u0435\u043d\u044c\u0448\u0435 $500 000 \u043e\u043a\u0440\u0443\u0433\u043b\u044f\u044e\u0442\u0441\u044f \u0432\u043d\u0438\u0437 \u0434\u043e 0 \u043b\u0435\u0442 \u043f\u0440\u0438 \u0432\u0430\u0439\u043f\u0435. \u0417\u0430\u0439\u043c\u0438\u0442\u0435\u0441\u044c \u043e\u0433\u0440\u0430\u0431\u043b\u0435\u043d\u0438\u044f\u043c\u0438 \u043c\u0430\u0433\u0430\u0437\u0438\u043d\u043e\u0432 \u0438\u043b\u0438 \u0441\u043c\u0435\u043d\u0430\u043c\u0438 \u0432 \u043f\u043e\u043b\u0438\u0446\u0438\u0438, \u0447\u0442\u043e\u0431\u044b \u043d\u0430\u043a\u043e\u043f\u0438\u0442\u044c \u0445\u043e\u0442\u044f \u0431\u044b $500K \u0447\u0438\u0441\u0442\u044b\u043c\u0438 \u0434\u0435\u043d\u044c\u0433\u0430\u043c\u0438 \u0432 \u0431\u0430\u043d\u043a\u0435 \u0434\u043e \u0424\u0435\u0434\u0435\u0440\u0430\u043b\u044c\u043d\u043e\u0439 \u043e\u0431\u043b\u0430\u0432\u044b.",
     "advice_route": "\u041f\u043b\u0430\u043d \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0430: \u0441 \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u043e\u043c {method} ({rate}/\u0447) \u0434\u043e\u0441\u0442\u0438\u0447\u044c {t} \u043b\u0435\u0442 \u0437\u0430\u0439\u043c\u0451\u0442 ~{h} \u0447. \u041e\u0442\u043c\u043e\u0439\u0442\u0435 \u0433\u0440\u044f\u0437\u043d\u044b\u0435 \u0434\u0435\u043d\u044c\u0433\u0438 \u0434\u043e \u0432\u0430\u0439\u043f\u0430 \u0438 \u0441\u0442\u0440\u0435\u043c\u0438\u0442\u0435\u0441\u044c \u043a \u0441\u0443\u043c\u043c\u0430\u043c, \u043a\u0440\u0430\u0442\u043d\u044b\u043c $500K, \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u0442\u0435\u0440\u044f\u0442\u044c \u043d\u0430 \u043e\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0438.",
     "toast_saved": "\u0426\u0435\u043b\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0430: {label}",
@@ -1174,9 +1203,9 @@ def jail_page(lang):
                     m["name"], m["note"], m["rate"], m["rate"]/500000.0, m.get("risk", "")
                 ) for m in JT[lang]["js"]["methods"]
             ) + '</tbody></table></div>' + (
-                '<p class="jt-sub" style="margin-top:12px">Targeting 500 years for a Restricted Server? Check TPM 2.0, Secure Boot &amp; $17.99 alternatives in our <a href="/rob-run/restricted-servers/">ROB RUN Restricted Servers Guide &amp; Checker</a>.</p>'
+                '<p class="jt-sub" style="margin-top:12px">Targeting 500 years for a Seasoned server? Check TPM 2.0, Secure Boot and the $17.99 path in the <a href="/rob-run/restricted-servers/">ROB RUN restricted servers guide</a>.</p>'
                 if lang == "en" else
-                '<p class="jt-sub" style="margin-top:12px">Копите 500 лет для входа на Restricted Server? Проверьте TPM 2.0, Secure Boot и порог $17.99 в нашем <a href="/ru/rob-run/restricted-servers/">гайде по ограниченным серверам ROB RUN</a>.</p>'
+                '<p class="jt-sub" style="margin-top:12px">Копите 500 лет для серверов «Бывалых»? Проверьте TPM 2.0, Secure Boot и порог $17.99 в <a href="/ru/rob-run/restricted-servers/">гайде по ограниченным серверам ROB RUN</a>.</p>'
             ) + '</div></section>'
         )))
     return page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl,
