@@ -30,6 +30,7 @@ def _faq_jsonld(pairs):
     }
 
 STEAM_DEC1 = "https://store.steampowered.com/news/app/4262460/view/712293302073822080"
+STEAM_DEC4 = "https://store.steampowered.com/news/app/4262460/view/1851095567578528"
 STEAMDB_BUILD = "https://steamdb.info/patchnotes/27059819/"
 KEFIR_HC = "https://kefirgames.helpshift.com/hc/en/14-rob-run/"
 MS_TPM = "https://support.microsoft.com/en-us/windows/security/devicesecurity/enable-tpm-2-0-on-your-pc"
@@ -246,9 +247,10 @@ def build_en():
         f'{STYLE}<main id="main" class="rr-wrap">'
         + crumbs_html("en", [("ROB RUN", "/rob-run/"), ("Restricted Servers", None)])
         + '<section class="rr-hero">'
-        + '<div class="rr-meta"><span class="rr-pill">EVERGREEN GUIDE</span><span class="rr-pill muted">Last reviewed: December 2, 2026</span><span class="rr-pill muted">Build 27059819</span></div>'
+        + '<div class="rr-meta"><span class="rr-pill">EVERGREEN GUIDE</span><span class="rr-pill muted">Last reviewed: December 5, 2026</span><span class="rr-pill muted">Build 27059819</span></div>'
         + '<h1>How to Join Restricted Servers in ROB RUN: Jail Time, TPM and Secure Boot</h1>'
         + '<p>ROB RUN introduced restricted servers on December 1, 2026, as part of Kefir\'s ongoing efforts to combat cheating and ban evasion.</p>'
+        + f'<p>Kefir\'s <a href="{STEAM_DEC4}" target="_blank" rel="noopener noreferrer">4 December 2026 update</a> calls them <strong>Seasoned servers</strong>.</p>'
         + '<p>Depending on the server, players need at least <strong>500 years of accumulated jail time</strong> or <strong>$17.99 in total in-game purchases</strong>. Both <strong>TPM 2.0</strong> and <strong>Secure Boot</strong> must also be enabled on your PC.</p>'
         + '<p>If you cannot join a restricted server, check its specific entry requirement before spending money or changing your Windows settings.</p>'
         + '</section>'
@@ -296,6 +298,7 @@ def build_en():
         + '<p>You can check your TPM status in Windows without installing third-party software:</p>'
         + '<ol><li>Press <strong>Windows + R</strong>.</li><li>Enter <code>tpm.msc</code>.</li><li>Check whether the TPM is ready for use.</li><li>Find <strong>Specification Version</strong> and confirm that it shows <strong>2.0</strong>.</li></ol>'
         + f'<p>If Windows cannot detect a compatible TPM, it may be disabled in your motherboard firmware or unsupported by your hardware. Refer to <a href="{MS_TPM}" target="_blank" rel="noopener noreferrer">Microsoft\'s TPM 2.0 guide</a> and your motherboard manufacturer\'s instructions before changing firmware settings.</p>'
+        + f'<p>Kefir\'s <a href="{STEAM_DEC4}" target="_blank" rel="noopener noreferrer">4 December 2026 update</a> added extended prompts upon entering Seasoned servers if the game identifies TPM 2.0 or Secure Boot errors.</p>'
         + '</section>'
 
         + '<section class="rr-sec" id="secure-boot"><h2>How to Check Secure Boot for ROB RUN</h2>'
@@ -339,12 +342,14 @@ def build_en():
         + '</section>'
         + '<section class="rr-sec" id="sources"><h2>Sources and Verification</h2>'
         + '<p>This guide is based on the December 1 ROB RUN update, official support documentation, Microsoft technical instructions and public player discussions:</p>'
-        + f'<ul><li><a href="{STEAM_DEC1}" target="_blank" rel="noopener noreferrer">Official ROB RUN December 1 Update (Steam News)</a></li>'
+        + f'<ul><li><a href="{STEAM_DEC4}" target="_blank" rel="noopener noreferrer">Official ROB RUN 4 December 2026 Update (Steam News)</a> — Seasoned servers; extended TPM 2.0 and Secure Boot prompts</li>'
+        + f'<li><a href="{STEAM_DEC1}" target="_blank" rel="noopener noreferrer">Official ROB RUN December 1 Update (Steam News)</a></li>'
         + f'<li><a href="{STEAMDB_BUILD}" target="_blank" rel="noopener noreferrer">SteamDB — Build 27059819</a></li>'
         + f'<li><a href="{KEFIR_HC}" target="_blank" rel="noopener noreferrer">ROB RUN Official Help Center (Kefir)</a></li>'
         + f'<li><a href="{MS_TPM}" target="_blank" rel="noopener noreferrer">Microsoft — Enable TPM 2.0 on your PC</a></li>'
         + f'<li><a href="{MS_SEC}" target="_blank" rel="noopener noreferrer">Microsoft — Device Encryption in Windows</a></li></ul>'
         + '<p>Community reports are treated as individual player experiences, not independently verified results. BuffForge is an independent gaming tools and guides website and is not affiliated with Kefir.</p>'
+        + '<p><strong>Update log — December 5, 2026:</strong> Official name Seasoned servers, and the 4 December extended prompts when the game identifies a TPM 2.0 or Secure Boot error.</p>'
         + '<p><strong>Update log — December 2, 2026:</strong> Initial evergreen guide and eligibility checker published following the December 1 restricted-server update.</p>'
         + '</section></main>'
     )
@@ -355,7 +360,7 @@ def build_en():
             "@context": "https://schema.org", "@type": "Article",
             "headline": "How to Join Restricted Servers in ROB RUN: Jail Time, TPM and Secure Boot",
             "description": desc,
-            "datePublished": "2026-12-02", "dateModified": "2026-12-02",
+            "datePublished": "2026-12-02", "dateModified": "2026-12-05",
             "author": {"@type": "Organization", "name": "BuffForge Editorial Team", "url": BASE + "/about/"},
             "publisher": {"@type": "Organization", "name": "BuffForge", "url": BASE + "/"},
             "mainEntityOfPage": BASE + canon,
@@ -422,9 +427,10 @@ def build_ru():
         f'{STYLE}<main id="main" class="rr-wrap">'
         + crumbs_html("ru", [("ROB RUN", "/ru/rob-run/"), ("Ограниченные серверы", None)])
         + '<section class="rr-hero">'
-        + '<div class="rr-meta"><span class="rr-pill">ПОСТОЯННЫЙ ГАЙД</span><span class="rr-pill muted">Проверено: 2 декабря 2026</span><span class="rr-pill muted">Build 27059819</span></div>'
+        + '<div class="rr-meta"><span class="rr-pill">ПОСТОЯННЫЙ ГАЙД</span><span class="rr-pill muted">Проверено: 5 декабря 2026</span><span class="rr-pill muted">Build 27059819</span></div>'
         + '<h1>Как зайти на ограниченные серверы ROB RUN: срок 500 лет, TPM 2.0 и Secure Boot</h1>'
         + '<p>1 декабря 2026 года Kefir добавила в ROB RUN ограниченные серверы (Restricted Servers) для борьбы с читерами и массовым созданием новых аккаунтов.</p>'
+        + f'<p>В <a href="{STEAM_DEC4}" target="_blank" rel="noopener noreferrer">обновлении от 4 декабря 2026</a> Kefir называет их серверами <strong>«Бывалых»</strong> (Seasoned servers).</p>'
         + '<p>В зависимости от сервера для входа требуется <strong>минимум 500 лет накопленного тюремного срока</strong> или <strong>минимум $17.99 суммарных покупок в игре</strong>. На ПК также обязательно должны быть включены <strong>TPM 2.0</strong> и <strong>Secure Boot</strong>.</p>'
         + '<p>Если вас не пускает на ограниченный сервер, проверьте точное условие выбранного сервера, прежде чем тратить деньги или менять настройки BIOS.</p>'
         + '</section>'
@@ -453,6 +459,7 @@ def build_ru():
         + '<ol><li><strong>TPM 2.0:</strong> нажмите <code>Windows + R</code>, введите <code>tpm.msc</code> и убедитесь, что статус готов и <em>Specification Version</em> равна <strong>2.0</strong> (<a href="' + MS_TPM + '" target="_blank" rel="noopener noreferrer">инструкция Microsoft</a>).</li>'
         + '<li><strong>Secure Boot:</strong> нажмите <code>Windows + R</code>, введите <code>msinfo32</code>, откройте <em>Сведения о системе</em> и проверьте, что <em>Состояние безопасной загрузки</em> (Secure Boot State) равно <strong>Вкл. (On)</strong>.</li></ol>'
         + f'<div class="rr-callout">Не очищайте TPM и не меняйте режим загрузки, если у вас включён BitLocker, без сохранённого ключа восстановления (<a href="{MS_SEC}" target="_blank" rel="noopener noreferrer">справка Microsoft</a>).</div>'
+        + f'<p>В <a href="{STEAM_DEC4}" target="_blank" rel="noopener noreferrer">том же обновлении от 4 декабря</a> добавлены расширенные подсказки при входе на серверы «Бывалых», если игра распознает ошибку TPM 2.0 или Secure Boot.</p>'
         + '</section>'
 
         + '<section class="rr-sec rr-faq" id="faq"><h2>Частые вопросы</h2>'
@@ -469,11 +476,12 @@ def build_ru():
         + '<p>Это объявление и счётчик игроков Steam не являются живым статусом серверов. О проблемах со входом — на странице <a href="/ru/rob-run/server-ne-rabotaet/">официальных объявлений Steam</a>.</p>'
         + '</section>'
         + '<section class="rr-sec" id="sources"><h2>Источники и проверка</h2>'
-        + f'<ul><li><a href="{STEAM_DEC1}" target="_blank" rel="noopener noreferrer">Официальное обновление ROB RUN от 1 декабря (Steam)</a></li>'
+        + f'<ul><li><a href="{STEAM_DEC4}" target="_blank" rel="noopener noreferrer">Официальное обновление ROB RUN от 4 декабря (Steam)</a> — серверы «Бывалых» и расширенные подсказки TPM 2.0 / Secure Boot</li>'
+        + f'<li><a href="{STEAM_DEC1}" target="_blank" rel="noopener noreferrer">Официальное обновление ROB RUN от 1 декабря (Steam)</a></li>'
         + f'<li><a href="{STEAMDB_BUILD}" target="_blank" rel="noopener noreferrer">SteamDB — Build 27059819</a></li>'
         + f'<li><a href="{KEFIR_HC}" target="_blank" rel="noopener noreferrer">Официальный справочный центр ROB RUN (Kefir)</a></li>'
         + f'<li><a href="{MS_TPM}" target="_blank" rel="noopener noreferrer">Microsoft — Включение TPM 2.0</a></li></ul>'
-        + '<p>BuffForge — независимый проект и не связан с Kefir. Обновлено: 2 декабря 2026.</p>'
+        + '<p>BuffForge — независимый проект и не связан с Kefir. Обновлено 5 декабря 2026: официальное имя «Бывалых» и расширенные подсказки TPM 2.0 / Secure Boot из патча 4 декабря.</p>'
         + '</section></main>'
     )
 
@@ -483,7 +491,7 @@ def build_ru():
             "@context": "https://schema.org", "@type": "Article",
             "headline": "Как зайти на ограниченные серверы ROB RUN: срок 500 лет, TPM 2.0 и Secure Boot",
             "description": desc,
-            "datePublished": "2026-12-02", "dateModified": "2026-12-02",
+            "datePublished": "2026-12-02", "dateModified": "2026-12-05",
             "author": {"@type": "Organization", "name": "BuffForge Editorial Team", "url": BASE + "/ru/about/"},
             "publisher": {"@type": "Organization", "name": "BuffForge", "url": BASE + "/ru/"},
             "mainEntityOfPage": BASE + canon,
