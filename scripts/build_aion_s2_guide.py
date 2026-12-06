@@ -2,11 +2,14 @@
 """AION 2 Season 2 Complete Guide (Dec 16, 2026) + KR/TW Winter Roadmap (EN + RU).
 
 Run: cd <repo root> && python3 scripts/build_aion_s2_guide.py
-All facts verified 29 Nov 2026 against:
+Season 2 start (Wed 16 Dec 2026, after maintenance) verified 29 Nov 2026 against:
 - Official Steam Season 2 Roadmap Notice (23 Nov 2026)
 - NC America Tico Direct YouTube stream (23 Nov 2026, aY4wguoKvX4)
 - Timesaver.gg Global Season 2, Brawler & KR/TW Winter Roadmap guides
 - BlazingBoost & Inven Global 1st Anniversary coverage
+
+Dec 2, 2026 Global row re-checked 6 Dec 2026 against NC [Notice] Patch Notes | Dec. 2.
+That cell is Atreia’s Winter Welcome (cube boost + Pledge of Dawn), not Ludra Hunt.
 """
 import json
 import os
@@ -18,6 +21,7 @@ from shell import (BASE, breadcrumb_jsonld, crumbs_html, page)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STEAM_S2 = "https://store.steampowered.com/news/app/3393110/view/675137971401262388?snr=1_49_4_1593_salesmartrecentevents&curator_clanid=41316928"
+NC_DEC2 = "https://aion2.plaync.com/en-us/board/update/view?articleId=6b0fd000aeebab965ff06ba5"
 TICO_YT = "https://www.youtube.com/watch?v=aY4wguoKvX4"
 TS_S2 = "https://timesaver.gg/blog/aion-2-season-2-release-date"
 TS_BRAWLER = "https://timesaver.gg/blog/aion-2-brawler"
@@ -118,7 +122,7 @@ def build_en():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("en", [("AION 2", "/aion-2/"), ("Season 2 Guide (Dec 16, 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">OFFICIAL ROADMAP · DEC 16, 2026</span><span class="ag-pill date">Verified Nov 29, 2026</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">OFFICIAL ROADMAP · DEC 16, 2026</span><span class="ag-pill date">Verified Dec 6, 2026</span></div>'
         + '<h1>AION 2 Season 2 Complete Guide: Release Date, Brawler, How to Prepare &amp; KR/TW Winter Update</h1>'
         + '<p class="lede">NCSoft officially confirmed that <strong>AION 2 Global Season 2 starts Wednesday, December 16, 2026</strong> after scheduled maintenance. This guide breaks down every confirmed December &amp; January feature, how the new Gauntlet Brawler plays, what expires at the end of Season 1, and what is simultaneously happening on the Korean &amp; Taiwanese servers.</p>'
         + '<div class="ag-cd-box"><span>Estimated countdown to Dec 16, 2026 (Wed) launch window</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
@@ -166,7 +170,7 @@ def build_en():
         + '<div class="ag-tbl-wrap"><table class="ag-tbl"><thead><tr><th>Date</th><th>Global (NA/EU/Steam)</th><th>Korea &amp; Taiwan (KR/TW)</th></tr></thead><tbody>'
         + '<tr><td><strong>Nov 11, 2026</strong></td><td>Expedition Hard modes (Fire Temple / Ferocious Horn Den)</td><td><strong>1st Anniversary Update live:</strong> Chapter 1 Part 2 "Boundary of Light and Veil", Level Cap 50 → 55, Housing, Urugugu Canyon rework, Nightmare Floor V &amp; solo dungeon options.</td></tr>'
         + '<tr><td><strong>Nov 25, 2026</strong></td><td>World Market &amp; Exchange (20% tax), new Daily Dungeon (~300k bound Kinah), 5 Stigma slots, 14-Day Attendance event.</td><td>Ongoing Anniversary &amp; Winter progression events.</td></tr>'
-        + '<tr><td><strong>Dec 2, 2026</strong></td><td>Season 1 final stretch (Prelude to Flight &amp; Ludra Hunt).</td><td><strong>Ludra Challenge Event</strong> launches.</td></tr>'
+        + f'<tr><td><strong>Dec 2, 2026</strong></td><td><strong>Atreia’s Winter Welcome</strong> (after maintenance Dec 2, before maintenance Dec 15 PST / Dec 16 CET): Snowman merchant in Verteron and Altgard, higher Hidden Cube spawns, Large Hidden Cubes (5 keys), Expedition/Transcendence cube opens raised (Membership inactive x1→x2, active x2→x3), and Daeva Pass: Pledge of Dawn. <a href="{NC_DEC2}" target="_blank" rel="noopener noreferrer">NC Dec 2 notes</a>.</td><td><strong>Ludra Challenge Event</strong> launches.</td></tr>'
         + '<tr><td><strong>Dec 16, 2026</strong></td><td><strong>Season 2 Launch:</strong> Brawler (Dec window), Abyss Middle Layer &amp; Outland, Dying Dramata\'s Nest, Cradle of Nihility, Submerged Life Temple 1–4.</td><td>Pre-Christmas build-up.</td></tr>'
         + '<tr><td><strong>Dec 23, 2026</strong></td><td>Season 2 live progression.</td><td><strong>Winter Wave 2:</strong> Void Arkanis Expedition, Frostwind Valley Transcendence, Nightmare Floor VI &amp; Christmas Event.</td></tr>'
         + '<tr><td><strong>Jan 2027</strong></td><td>Housing (private islands), Chalice of Muspel Sanctuary, Hall of Illusion, Azure Breath Island, Mirror of Scarlet Desire.</td><td><strong>Jan 20, 2027:</strong> Ascension Fortress Sanctuary Raid + 3 Q1 IP collaborations.</td></tr>'
@@ -184,7 +188,7 @@ def build_en():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-11-29",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-06",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
@@ -225,7 +229,7 @@ def build_ru():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("ru", [("AION 2", "/ru/aion-2/"), ("Гайд по 2 сезону (16 дек 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">ОФИЦИАЛЬНАЯ ДОРОЖНАЯ КАРТА · 16 ДЕК 2026</span><span class="ag-pill date">Проверено 29 ноя 2026</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">ОФИЦИАЛЬНАЯ ДОРОЖНАЯ КАРТА · 16 ДЕК 2026</span><span class="ag-pill date">Проверено 6 дек 2026</span></div>'
         + '<h1>Гайд по 2 сезону AION 2: дата выхода, класс Brawler, как подготовиться и обновления KR/TW</h1>'
         + '<p class="lede">NCSoft официально подтвердила: <strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после плановых техработ. Разбираем все новинки декабря и января, механики нового класса Brawler, чек-лист завершения 1 сезона и параллельное зимнее обновление серверов Кореи и Тайваня.</p>'
         + '<div class="ag-cd-box"><span>Ориентировочный отсчёт до старта 16 декабря 2026 (ср)</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
@@ -272,7 +276,7 @@ def build_ru():
         + '<div class="ag-tbl-wrap"><table class="ag-tbl"><thead><tr><th>Дата</th><th>Global (NA/EU/Steam)</th><th>Корея и Тайвань (KR/TW)</th></tr></thead><tbody>'
         + '<tr><td><strong>11 ноя 2026</strong></td><td>Hard-режимы Fire Temple и Ferocious Horn Den.</td><td><strong>Юбилейный патч уже вышел:</strong> Глава 1 Часть 2 «Boundary of Light and Veil», кап уровня 50 → 55, Housing, обновлённый Urugugu Canyon, Nightmare Floor V и соло-режимы.</td></tr>'
         + '<tr><td><strong>25 ноя 2026</strong></td><td>World Market / Exchange (налог 20%), новый Daily Dungeon (~300k привязанной Кинары), 5 слотов стигм, ивент на 14 дней.</td><td>Юбилейные события и ускорение прокачки.</td></tr>'
-        + '<tr><td><strong>2 дек 2026</strong></td><td>Финальный отрезок 1 сезона.</td><td>Старт события <strong>Ludra Challenge</strong>.</td></tr>'
+        + f'<tr><td><strong>2 дек 2026</strong></td><td><strong>Зимнее приветствие Атреи</strong> (после техработ 2 декабря, до техработ 15 декабря PST / 16 декабря CET): торговец Снеговик в Вертероне и Альтгарде, чаще скрытые кубы, большие скрытые кубы (5 ключей), больше открытий кубов экспедиций и превосходства (без подписки x1→x2, с подпиской x2→x3) и пропуск дэва «Клятва рассвета». <a href="{NC_DEC2}" target="_blank" rel="noopener noreferrer">Патчноуты NC от 2 декабря</a>.</td><td>Старт события <strong>Ludra Challenge</strong>.</td></tr>'
         + '<tr><td><strong>16 дек 2026</strong></td><td><strong>Старт 2 сезона:</strong> Brawler (окно декабря), Abyss Middle Layer и Outland, Dying Dramata\'s Nest, Cradle of Nihility, Submerged Life Temple 1–4.</td><td>Подготовка к рождественской волне.</td></tr>'
         + '<tr><td><strong>23 дек 2026</strong></td><td>Прогресс 2 сезона.</td><td><strong>Зимняя волна 2:</strong> экспедиция Void Arkanis, Frostwind Valley Transcendence, Nightmare Floor VI и рождественский ивент.</td></tr>'
         + '<tr><td><strong>Янв 2027</strong></td><td>Housing (личные острова), Chalice of Muspel Sanctuary, Hall of Illusion, Azure Breath Island, Mirror of Scarlet Desire.</td><td><strong>20 января 2027:</strong> новый рейд Ascension Fortress + 3 коллаборации в Q1 2027.</td></tr>'
@@ -290,7 +294,7 @@ def build_ru():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-11-29",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-06",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },

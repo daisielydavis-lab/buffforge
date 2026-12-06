@@ -52,7 +52,7 @@
         <p class="kicker">Global servers · NA / EU / SA / Asia</p>
         <h1>AION 2 Daily &amp; Weekly Tracker</h1>
         <p class="lede">Every daily and weekly counter that matters at level 45, with live reset countdowns. Tick things off as you finish them — your ticks are saved on this device and clear themselves when the reset passes.</p>
-        <span class="stamp">Data as of Nov 12, 2026 · global build after Nov 11 patch</span>
+        <span class="stamp">Data as of Dec 2, 2026 · NC patch notes</span>
       </header>
 
       <div class="resets">
@@ -76,6 +76,7 @@
         </div>
         <div class="progress-bar" role="progressbar" aria-label="Daily progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="daily-bar-wrap"><div class="progress-fill" id="daily-bar"></div></div>
         <p class="section-note">All counters below reset at 07:00 UTC. Caps are for a level 45 character, from client-data trackers — where trackers disagree, the row is tagged so you can check in-game.</p>
+        <p class="section-note">During Atreia’s Winter Welcome, the Cap 14 on Transcendence reward count is only the normal client-data figure. NC’s Dec 2 notes raise Expedition/Transcendence reward-cube opens — Membership inactive x1→x2, Membership active x2→x3 — and do not publish a new cap number. Exploration (Krao, Urugugu, Fire Temple) and Sanctuary (Ludra, Bargott) cubes are excluded.</p>
         <ul class="list" id="daily-list"></ul>
       </section>
 
@@ -85,7 +86,7 @@
           <span class="progress-text"><b id="weekly-done">0</b> of 8 done</span>
         </div>
         <div class="progress-bar" role="progressbar" aria-label="Weekly progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="weekly-bar-wrap"><div class="progress-fill" id="weekly-bar"></div></div>
-        <p class="section-note">Everything here resets Wednesday 07:00 UTC, at the same moment as that day's daily reset.</p>
+        <p class="section-note">Everything here resets Wednesday 07:00 UTC, at the same moment as that day's daily reset. Weekly boss-kill counts are not the Expedition/Transcendence cube-open limit described above.</p>
         <ul class="list" id="weekly-list"></ul>
       </section>
 
@@ -93,7 +94,7 @@
         <div class="section-head">
           <h2 id="events-h">Live events</h2>
         </div>
-        <p class="section-note">End dates per NC announcements. These campaign countdowns run to 07:00 UTC on the listed end date — the daily reset — except Ludra Hunt, which ends at the maintenance. That is separate from the in-game attendance/event-day rollover at 08:00 UTC noted below.</p>
+        <p class="section-note">End dates per NC’s Dec 2, 2026 patch notes. Season 1 counts down to 07:00 UTC on Dec 16. Atreia’s Winter Welcome and Pledge of Dawn end before maintenance — Dec 15 (PST) / Dec 16 (CET). Their countdown uses this page’s Wednesday maintenance estimate, about 30 minutes before the 07:00 UTC reset, on the later CET date. NC publishes those maintenance dates, not a clock time. Attendance and the event day still roll at 08:00 UTC, as noted below.</p>
         <ul class="events" id="event-list"></ul>
       </section>
 
@@ -105,6 +106,7 @@
         <div class="sources">
           <p>Sources</p>
           <ul>
+            <li><a href="https://aion2.plaync.com/en-us/board/update/view?articleId=6b0fd000aeebab965ff06ba5" target="_blank" rel="noopener">NC patch notes | Dec 2, 2026</a> — live events</li>
             <li><a href="https://timesaver.gg" target="_blank" rel="noopener">timesaver.gg</a> — reset guide</li>
             <li><a href="https://metabot.gg" target="_blank" rel="noopener">metabot.gg</a> — endgame guide</li>
             <li><a href="https://www.ncsoft.com/en/games/aion2" target="_blank" rel="noopener">AION 2 official site</a> — official game page</li>
@@ -122,7 +124,7 @@
       (function () {
         "use strict";
 
-        /* ---------------- data (verified 2026-11-12) ---------------- */
+        /* ---------------- data (verified 2026-12-02) ---------------- */
         var DAILY = [
           { id: "duty", name: "Duty Missions",
             detail: "<strong>5</strong> paid completions per day. The one counter that <strong>cannot be banked</strong> — use them or lose them.",
@@ -178,14 +180,14 @@
         ];
 
         var EVENTS = [
-          { name: "Ludra check-in", detail: "7 rewards spread over 14 days.", endsLabel: "Ends Nov 17, 2026",
-            end: Date.UTC(2026, 10, 17, 7, 0, 0) },
-          { name: "Twitch Drops", detail: "Watch-to-earn campaign.", endsLabel: "Ends Nov 17, 2026",
-            end: Date.UTC(2026, 10, 17, 7, 0, 0) },
-          { name: "Daeva Bootcamp", detail: "Server milestone event.", endsLabel: "Ends Nov 17, 2026",
-            end: Date.UTC(2026, 10, 17, 7, 0, 0) },
-          { name: "Ludra Hunt", detail: "Defeat Ludra before the maintenance.", endsLabel: "Ends at maintenance · Nov 24 (PST) / Nov 25 (CET), 2026",
-            end: Date.UTC(2026, 10, 25, 6, 30, 0) },
+          { name: "Atreia’s Winter Welcome",
+            detail: "Snowman merchant in Verteron and Altgard towns. Hidden Cubes spawn more often; a Large Hidden Cube needs 5 keys. Expedition/Transcendence reward-cube opens: Membership inactive x1→x2, active x2→x3. Exploration (Krao, Urugugu, Fire Temple) and Sanctuary (Ludra, Bargott) cubes are excluded.",
+            endsLabel: "Ends before maintenance · Dec 15 (PST) / Dec 16 (CET), 2026",
+            end: Date.UTC(2026, 11, 16, 6, 30, 0) },
+          { name: "Daeva Pass: Pledge of Dawn",
+            detail: "New pass for the same window as Atreia’s Winter Welcome. Basic is free; Premium is 500 Quna. Once per character.",
+            endsLabel: "Ends before maintenance · Dec 15 (PST) / Dec 16 (CET), 2026",
+            end: Date.UTC(2026, 11, 16, 6, 30, 0) },
           { name: "Season 1", detail: "First season of the global service.", endsLabel: "Ends Dec 16, 2026",
             end: Date.UTC(2026, 11, 16, 7, 0, 0) }
         ];
