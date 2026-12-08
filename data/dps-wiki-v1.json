@@ -65,10 +65,9 @@
    "type": "Character",
    "id": "character-5",
    "source": "https://dpsquad.wiki/characters",
-   "version": "v1.0.3 extract; wording checked v1.0.6",
-   "status": "Wording checked on dpsquad.wiki 22 Nov 2026; not a new client extract",
-   "sale": false,
-   "availability": "In the game files. Not on sale (dpsquad.wiki v1.0.6, checked 22 Nov 2026)."
+   "version": "v1.0.3 extract; sale note corrected 7 Dec 2026",
+   "status": "Skill rows are the older extract. Geumeum DLC shipped with v1.0.7; v1.0.8 and v1.0.9 notes are not in this row.",
+   "availability": "Character DLC. Shipped with v1.0.7. Skill rows on this page are the older extract."
   },
   {
    "name": "Death's Reprieve",
@@ -450,7 +449,7 @@
    "source": "https://dpsquad.wiki/skills",
    "version": "v1.0.3 extract; wording checked v1.0.6",
    "status": "Wording checked on dpsquad.wiki 22 Nov 2026; not a new client extract",
-   "description": "The ally who gains a Shield takes less DMG for 3s. The v1.0.6 wiki note says this replaced a DEF increase. Geumeum is not on sale. Exact percentages were not re-extracted."
+   "description": "The ally who gains a Shield takes less DMG for 3s. The v1.0.6 wiki note says this replaced a DEF increase. Geumeum DLC shipped in v1.0.7; this skill row is still the older extract. Exact percentages were not re-extracted."
   },
   {
    "name": "Soul Requiem",
@@ -461,7 +460,7 @@
    "source": "https://dpsquad.wiki/skills",
    "version": "v1.0.3 extract; wording checked v1.0.6",
    "status": "Wording checked on dpsquad.wiki 22 Nov 2026; not a new client extract",
-   "description": "Casts every 25s, drains HP from the other ally with the most HP, and hits the enemy ahead. The v1.0.3 extract said it triggered when an ally’s Shield broke, on a 3s cooldown. Geumeum is not on sale. Exact numbers were not re-extracted; later builds encrypt the code."
+   "description": "Casts every 25s, drains HP from the other ally with the most HP, and hits the enemy ahead. The v1.0.3 extract said it triggered when an ally’s Shield broke, on a 3s cooldown. Geumeum DLC shipped in v1.0.7; this skill row is still the older extract. Exact numbers were not re-extracted; later builds encrypt the code."
   },
   {
    "name": "Grand Applause",
