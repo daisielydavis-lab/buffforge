@@ -24,19 +24,18 @@ FALLBACK = os.path.join(
 
 EN = {
     "title": "DPS fusion calculator: fuse vs salvage odds — BuffForge",
-    "desc": ("Free Desktop Pension Squad fusion calculator. Check nine-item "
-             "fuse odds for every level bracket, and compare expected Soul "
-             "from fusing versus salvaging. Odds transcribed from client "
-             "v1.0.2 and last matched to the v1.0.6 wiki page. v1.0.7 notes "
-             "do not publish a new table."),
+    "desc": ("Free Desktop Pension Squad fusion calculator. The odds table is a "
+             "pre-v1.0.8 extract. Official v1.0.8 raised two brackets and did "
+             "not publish a new table. Current notes are v1.0.9. Soul prices "
+             "stay unknown."),
     "crumb": "Fuse or Salvage Calculator",
 }
 RU = {
     "title": "Калькулятор слияния DPS: шансы и разбор на Soul — BuffForge",
     "desc": ("Бесплатный калькулятор слияния Desktop Pension Squad. "
-             "Проверьте шансы слияния девяти предметов для каждого диапазона "
-             "уровней и сравните ожидаемый Soul от слияния и от разбора. "
-             "Шансы переписаны из клиента v1.0.2 и 22 ноября сверены со страницей вики v1.0.6. Заметки v1.0.7 новой таблицы не публикуют."),
+             "Таблица шансов — выгрузка до v1.0.8. В официальных заметках "
+             "v1.0.8 подняты два диапазона, новой таблицы нет. Сейчас заметки "
+             "v1.0.9. Цена Soul неизвестна."),
     "crumb": "Калькулятор слияния и разбора",
 }
 
@@ -53,14 +52,14 @@ RU_BODY = [
      "Калькулятор использует указанные шансы слияния для каждого диапазона уровней и — если ввести цены продажи — "
      "сравнивает ожидаемый Soul от слияния и от разбора всего."),
     ("Odds from <a href=\"https://dpsquad.wiki/workshop\" rel=\"noopener noreferrer\">DPSquad Wiki</a>. "
-     "Original table: client v1.0.2, build 26611958, wiki read 12 Nov 2026. "
-     "Cross-check 22 Nov 2026: those rows still match the wiki’s v1.0.6 page, build 26804378. Not a new extract. "
-     "v1.0.7 notes (26 Nov 2026, SteamDB build 26935432) add a Workshop fusion animation and do not publish a new odds table. These rows were not re-checked against a v1.0.7 client. "
+     "Historical table only, pre-v1.0.8: client v1.0.2, build 26611958, wiki read 12 Nov 2026. "
+     "The same rows were still on the wiki’s v1.0.6 page, build 26804378, on 22 Nov 2026. Not a new extract, and not current official odds. "
+     "Official notes are v1.0.9. v1.0.8 (3 Dec 2026) raised 9× Hero→Legendary by about 30 percentage points (around 60% higher) and 9× Legendary→Immortal by about 17 percentage points (around 50% higher). Great Success is unchanged. No full new table was published, so none is reconstructed here. Brackets the patch did not restate, including Epic Lv. 10–15, may be outdated. Soul prices are still unknown. "
      "Listed percentages are rounded, then scaled so one roll sums to 100%. <a href=\"#faq\">Source notes</a>.",
      "Шансы: <a href=\"https://dpsquad.wiki/workshop\" rel=\"noopener noreferrer\">DPSquad Wiki</a>. "
-     "Исходная таблица: клиент v1.0.2, сборка 26611958, чтение вики 12 ноября 2026. "
-     "Сверка 22 ноября 2026: те же строки на странице вики v1.0.6, сборка 26804378. Это не новая выгрузка. "
-     "Заметки v1.0.7 (26 ноября 2026, сборка SteamDB 26935432) добавляют анимацию слияния в мастерской и не публикуют новую таблицу шансов. Эти строки с клиентом v1.0.7 заново не сверялись. "
+     "Только историческая таблица, до v1.0.8: клиент v1.0.2, сборка 26611958, чтение вики 12 ноября 2026. "
+     "Те же строки 22 ноября 2026 ещё были на странице вики v1.0.6, сборка 26804378. Это не новая выгрузка и не текущие официальные шансы. "
+     "Официальные заметки — v1.0.9. v1.0.8 (3 декабря 2026) подняла 9× Hero→Legendary примерно на 30 процентных пунктов (около 60% выше) и 9× Legendary→Immortal примерно на 17 процентных пунктов (около 50% выше). Great Success не менялся. Полной новой таблицы нет, и здесь она не восстанавливается. Диапазоны, которые патч не пересказал, включая Epic ур. 10–15, могут быть устаревшими. Цена Soul по-прежнему неизвестна. "
      "Указанные проценты округлены, затем приведены к сумме 100%. <a href=\"#faq\">Примечания об источниках</a>."),
     ("Your batch", "Ваша партия"),
     ("Level bracket", "Диапазон уровней"),
@@ -111,8 +110,8 @@ RU_BODY = [
      "редкость и диапазон — не тир и не характеристики самих предметов. Для более высоких диапазонов нужен "
      "более высокий уровень куба. Источник: DPSquad Wiki / Workshop."),
     ("Where do these odds come from?", "Откуда берутся эти шансы?"),
-    ("They were transcribed from the DPSquad Wiki Workshop table for game client build 26611958 (v1.0.2), read 12 Nov 2026. On 22 Nov 2026 the same rows were still on that page, which now cites build 26804378 (v1.0.6) and says the Workshop is unchanged. This calculator was not re-extracted from 26804378. The figures are the game’s own rounded percentages; we normalize them so a roll sums to 100%. We never invent a row that the source does not list. Official v1.0.6 notes say fusion results no longer roll back. That is client behavior, not a new odds table. Official v1.0.7 notes (26 Nov 2026) add a fusion animation and still do not publish new odds.",
-     "Они переписаны из таблицы Workshop на DPSquad Wiki для сборки клиента 26611958 (v1.0.2), чтение 12 ноября 2026 года. 22 ноября 2026 те же строки всё ещё были на странице: вики теперь ссылается на сборку 26804378 (v1.0.6) и пишет, что Workshop не менялся. Калькулятор из 26804378 заново не снимали. Цифры — округлённые проценты игры; мы нормализуем их до 100%. Строк, которых нет в источнике, мы не выдумываем. В официальных заметках v1.0.6 результат слияния больше не откатывается. Это поведение клиента, а не новая таблица шансов. В заметках v1.0.7 (26 ноября 2026) есть анимация слияния и по-прежнему нет новых шансов."),
+    ("They were transcribed from the DPSquad Wiki Workshop table for game client build 26611958 (v1.0.2), read 12 Nov 2026. On 22 Nov 2026 the same rows were still on that page, which cites build 26804378 (v1.0.6). This calculator was not re-extracted. The figures are the game’s own rounded percentages from before v1.0.8; we normalize them so a roll sums to 100%. We never invent a row the source does not list. Official v1.0.8 notes (3 Dec 2026) raise 9× Hero→Legendary by about 30 percentage points and 9× Legendary→Immortal by about 17 percentage points, and leave Great Success unchanged. They do not publish a full table. Brackets they do not restate may be outdated. Current official notes are v1.0.9. Soul prices are still unknown.",
+     "Они переписаны из таблицы Workshop на DPSquad Wiki для сборки клиента 26611958 (v1.0.2), чтение 12 ноября 2026 года. 22 ноября 2026 те же строки ещё были на странице, которая ссылается на сборку 26804378 (v1.0.6). Калькулятор заново не снимали. Цифры — округлённые проценты игры до v1.0.8; мы нормализуем их до 100%. Строк, которых нет в источнике, мы не выдумываем. Официальные заметки v1.0.8 (3 декабря 2026) поднимают 9× Hero→Legendary примерно на 30 процентных пунктов и 9× Legendary→Immortal примерно на 17, а Great Success не меняют. Полной таблицы нет. Диапазоны, которые заметки не пересказывают, могут быть устаревшими. Сейчас официальные заметки — v1.0.9. Цена Soul по-прежнему неизвестна."),
     ("When does salvaging make sense?", "Когда разбор выгоден?"),
     ("Salvage converts 1–9 unequipped items with a sell price into Soul equal to the sum of those prices. "
      "Fuse then salvage only “wins” on Soul if the expected output sell value beats nine times the input. "
@@ -200,8 +199,8 @@ RU_JS = [
      "o.grade + ': ' + percent(o.display) + ' указано'"),
     ("'Salvage all: ' + $('salvage-total').textContent + ' | Fuse then salvage: ' + $('fuse-total').textContent",
      "'Разобрать всё: ' + $('salvage-total').textContent + ' | Слить, потом разобрать: ' + $('fuse-total').textContent"),
-    ("'Source: dpsquad.wiki/workshop. Transcribed from client v1.0.2, build 26611958. Same rows on the v1.0.6 page (build 26804378), checked 22 Nov 2026. Not a new extract. v1.0.7 notes (26 Nov 2026) do not publish a new odds table. Independent rolls, no pity.'",
-     "'Источник: dpsquad.wiki/workshop. Переписано из клиента v1.0.2, сборка 26611958. Те же строки на странице v1.0.6 (сборка 26804378), сверка 22 ноября 2026. Не новая выгрузка. Заметки v1.0.7 (26 ноября 2026) новой таблицы шансов не публикуют. Независимые броски, без pity.'"),
+    ("'Source: dpsquad.wiki/workshop. Pre-v1.0.8 extract from client v1.0.2, build 26611958. Same rows on the v1.0.6 page (build 26804378), checked 22 Nov 2026. Not current official odds. v1.0.8 did not publish a full table. Current notes are v1.0.9. Independent rolls, no pity.'",
+     "'Источник: dpsquad.wiki/workshop. Выгрузка до v1.0.8 из клиента v1.0.2, сборка 26611958. Те же строки на странице v1.0.6 (сборка 26804378), сверка 22 ноября 2026. Не текущие официальные шансы. v1.0.8 полной таблицы не публикует. Сейчас заметки v1.0.9. Независимые броски, без pity.'"),
 ]
 
 
@@ -279,19 +278,22 @@ def dps_page(lang, inner, js):
 # The in-repo page is the prototype when the design file is absent, so a
 # sourced wording change has to land here or the next rebuild drops it.
 EN_REFRESH = [
+    ("<span class=\"source-pill\">v1.0.2 · build 26611958</span>",
+     "<span class=\"source-pill\">pre-v1.0.8 · build 26611958</span>"),
     ("Odds from <a href=\"https://dpsquad.wiki/workshop\" rel=\"noopener noreferrer\">DPSquad Wiki</a>. "
      "Original table: client v1.0.2, build 26611958, wiki read 12 Nov 2026. "
      "Cross-check 22 Nov 2026: those rows still match the wiki’s v1.0.6 page, build 26804378. Not a new extract. "
+     "v1.0.7 notes (26 Nov 2026, SteamDB build 26935432) add a Workshop fusion animation and do not publish a new odds table. These rows were not re-checked against a v1.0.7 client. "
      "Listed percentages are rounded, then scaled so one roll sums to 100%. <a href=\"#faq\">Source notes</a>.",
      "Odds from <a href=\"https://dpsquad.wiki/workshop\" rel=\"noopener noreferrer\">DPSquad Wiki</a>. "
-     "Original table: client v1.0.2, build 26611958, wiki read 12 Nov 2026. "
-     "Cross-check 22 Nov 2026: those rows still match the wiki’s v1.0.6 page, build 26804378. Not a new extract. "
-     "v1.0.7 notes (26 Nov 2026, SteamDB build 26935432) add a Workshop fusion animation and do not publish a new odds table. These rows were not re-checked against a v1.0.7 client. "
+     "Historical table only, pre-v1.0.8: client v1.0.2, build 26611958, wiki read 12 Nov 2026. "
+     "The same rows were still on the wiki’s v1.0.6 page, build 26804378, on 22 Nov 2026. Not a new extract, and not current official odds. "
+     "Official notes are v1.0.9. v1.0.8 (3 Dec 2026) raised 9× Hero→Legendary by about 30 percentage points (around 60% higher) and 9× Legendary→Immortal by about 17 percentage points (around 50% higher). Great Success is unchanged. No full new table was published, so none is reconstructed here. Brackets the patch did not restate, including Epic Lv. 10–15, may be outdated. Soul prices are still unknown. "
      "Listed percentages are rounded, then scaled so one roll sums to 100%. <a href=\"#faq\">Source notes</a>."),
-    ("Official v1.0.6 notes say fusion results no longer roll back. That is client behavior, not a new odds table.",
-     "Official v1.0.6 notes say fusion results no longer roll back. That is client behavior, not a new odds table. Official v1.0.7 notes (26 Nov 2026) add a fusion animation and still do not publish new odds."),
-    ("'Source: dpsquad.wiki/workshop. Transcribed from client v1.0.2, build 26611958. Same rows on the v1.0.6 page (build 26804378), checked 22 Nov 2026. Not a new extract. Independent rolls, no pity.'",
-     "'Source: dpsquad.wiki/workshop. Transcribed from client v1.0.2, build 26611958. Same rows on the v1.0.6 page (build 26804378), checked 22 Nov 2026. Not a new extract. v1.0.7 notes (26 Nov 2026) do not publish a new odds table. Independent rolls, no pity.'"),
+    ("They were transcribed from the DPSquad Wiki Workshop table for game client build 26611958 (v1.0.2), read 12 Nov 2026. On 22 Nov 2026 the same rows were still on that page, which now cites build 26804378 (v1.0.6) and says the Workshop is unchanged. This calculator was not re-extracted from 26804378. The figures are the game’s own rounded percentages; we normalize them so a roll sums to 100%. We never invent a row that the source does not list. Official v1.0.6 notes say fusion results no longer roll back. That is client behavior, not a new odds table. Official v1.0.7 notes (26 Nov 2026) add a fusion animation and still do not publish new odds.",
+     "They were transcribed from the DPSquad Wiki Workshop table for game client build 26611958 (v1.0.2), read 12 Nov 2026. On 22 Nov 2026 the same rows were still on that page, which cites build 26804378 (v1.0.6). This calculator was not re-extracted. The figures are the game’s own rounded percentages from before v1.0.8; we normalize them so a roll sums to 100%. We never invent a row the source does not list. Official v1.0.8 notes (3 Dec 2026) raise 9× Hero→Legendary by about 30 percentage points and 9× Legendary→Immortal by about 17 percentage points, and leave Great Success unchanged. They do not publish a full table. Brackets they do not restate may be outdated. Current official notes are v1.0.9. Soul prices are still unknown."),
+    ("'Source: dpsquad.wiki/workshop. Transcribed from client v1.0.2, build 26611958. Same rows on the v1.0.6 page (build 26804378), checked 22 Nov 2026. Not a new extract. v1.0.7 notes (26 Nov 2026) do not publish a new odds table. Independent rolls, no pity.'",
+     "'Source: dpsquad.wiki/workshop. Pre-v1.0.8 extract from client v1.0.2, build 26611958. Same rows on the v1.0.6 page (build 26804378), checked 22 Nov 2026. Not current official odds. v1.0.8 did not publish a full table. Current notes are v1.0.9. Independent rolls, no pity.'"),
 ]
 
 

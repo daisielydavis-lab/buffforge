@@ -139,7 +139,7 @@ HOME_COPY = {
         "faq_label": "Questions",
         "faq": [
             ("I play MMOs — which tools are actually useful?", "The ones that track what resets. In AION 2, daily duties reset at 07:00 UTC and weekly duties every Wednesday — miss a reset and that day is gone. The AION 2 tracker on this site lists your duties and counts down to each reset, so you can see what is still open before you log off."),
-            ("I play idle games — how do I stop wasting items?", "Check the odds before you commit. In Desktop Pension Squad, nine items go into one fusion and the game never shows the odds. The calculator uses the v1.0.2 Workshop table (build 26611958), checked unchanged on the v1.0.6 wiki page, and compares fusing against selling."),
+            ("I play idle games — how do I stop wasting items?", "Check the odds before you commit. In Desktop Pension Squad, nine items go into one fusion and the game never shows the odds. The calculator still shows a pre-v1.0.8 extract. Official v1.0.8 raised two brackets and did not publish a new table. Current notes are v1.0.9. Soul prices stay blank until you type them."),
             ("I play single-player games — what should I check?", "Four things: disk space, unlock time, edition, and console. GTA 6 has been out since 19 Nov 2026. This site has a 212 GB free-space check, the unlock time by store region, Standard vs Ultimate at US prices, and a console check — official figures only."),
             ("What about FPS games?", "The tools FPS players ask for most are a sensitivity converter, a crosshair overlay, and an FPS/ping monitor — they keep your aim consistent and tell you whether a bad round is you or your connection. BuffForge does not list one yet: we only add tools whose numbers can be sourced and checked."),
             ("How do you check numbers?", "Public sources only. Every tool shows its data version, sources, and review date. Corrections are welcome — see About."),
@@ -173,7 +173,7 @@ HOME_COPY = {
         "faq_label": "Вопросы",
         "faq": [
             ("Играю в MMO — какие инструменты правда полезны?", "Те, что следят за сбросами. В AION 2 ежедневные задания сбрасываются в 10:00 по Москве, еженедельные — в среду в 10:00: пропустил сброс — и день потерян. Трекер на этом сайте показывает ваши задания и считает время до каждого сброса, так что перед выходом из игры видно, что ещё не сделано."),
-            ("Играю в idle-игры — как не тратить предметы зря?", "Проверяйте шансы до того, как потратить предметы. В Desktop Pension Squad девять предметов уходят в одно слияние, а шансы игра не показывает. Калькулятор использует таблицу Workshop v1.0.2 (сборка 26611958), сверенную как неизменную со страницей вики v1.0.6, и сравнивает слияние с продажей."),
+            ("Играю в idle-игры — как не тратить предметы зря?", "Проверяйте шансы до того, как потратить предметы. В Desktop Pension Squad девять предметов уходят в одно слияние, а шансы игра не показывает. Калькулятор по-прежнему показывает выгрузку до v1.0.8. В официальных заметках v1.0.8 подняты два диапазона, новой таблицы нет. Сейчас заметки v1.0.9. Цена Soul пустая, пока вы её не введёте."),
             ("Играю в одиночные игры — что проверить?", "Четыре вещи: место на диске, время открытия, издание и консоль. GTA 6 вышла 19 ноября 2026 года. На сайте есть проверка минимума 212 ГБ, время открытия по региону магазина, Standard и Ultimate по ценам США и проверка консоли — только официальные цифры."),
             ("А что с FPS-играми?", "Чаще всего игроки в FPS просят конвертер чувствительности, прицел-оверлей и монитор FPS и пинга: они держат прицеливание стабильным и показывают, виноваты ли вы или соединение. На BuffForge такого инструмента пока нет: мы добавляем только то, чьи цифры можно подтвердить и проверить."),
             ("Как вы проверяете цифры?", "Только открытые источники. У каждого инструмента видны версия, источники и дата проверки. Исправления приветствуются — см. «О проекте»."),
@@ -263,10 +263,10 @@ HERO_VISUAL = {
         '<div class="hero-visual" aria-hidden="true"><div class="device">'
         '<div class="device-bar"><i></i><i></i><i></i><span>buffforge.com — fuse calculator</span></div>'
         '<div class="mini"><div class="lab">Desktop Pension Squad <b>LIVE</b></div>'
-        '<div class="big">50.12% <small>Legendary, per fuse</small></div>'
-        '<p class="note">Nine Epic items, Lv. 10–15. Listed odds from client v1.0.2, same row on the v1.0.6 wiki page.</p>'
-        '<div class="odds-row"><div class="odds-pill"><em>Epic</em><strong>49.88%</strong></div>'
-        '<div class="odds-pill"><em>Legendary</em><strong>50.12%</strong></div>'
+        '<div class="big">v1.0.9 <small>client notes</small></div>'
+        '<p class="note">v1.0.8 raised two fusion brackets and did not publish a new odds table. The old Epic row is not current official.</p>'
+        '<div class="odds-row"><div class="odds-pill"><em>Hero → Leg.</em><strong>+30 pp</strong></div>'
+        '<div class="odds-pill"><em>Leg. → Imm.</em><strong>+17 pp</strong></div>'
         '<div class="odds-pill"><em>9 items →</em><strong>1 fuse</strong></div></div></div>'
         '<div class="mini"><div class="lab">AION 2 daily reset <b>07:00 UTC</b></div>'
         '<div class="big">Live <small>countdown · local ticks</small></div>'
@@ -281,10 +281,10 @@ HERO_VISUAL = {
         '<div class="hero-visual" aria-hidden="true"><div class="device">'
         '<div class="device-bar"><i></i><i></i><i></i><span>buffforge.com — калькулятор слияния</span></div>'
         '<div class="mini"><div class="lab">Desktop Pension Squad <b>LIVE</b></div>'
-        '<div class="big">50.12% <small>Legendary за одно слияние</small></div>'
-        '<p class="note">Девять предметов Epic, ур. 10–15. Шансы клиента v1.0.2, та же строка на странице вики v1.0.6.</p>'
-        '<div class="odds-row"><div class="odds-pill"><em>Epic</em><strong>49.88%</strong></div>'
-        '<div class="odds-pill"><em>Legendary</em><strong>50.12%</strong></div>'
+        '<div class="big">v1.0.9 <small>заметки клиента</small></div>'
+        '<p class="note">v1.0.8 подняла два диапазона слияния и не опубликовала новую таблицу. Старая строка Epic — не текущий официальный шанс.</p>'
+        '<div class="odds-row"><div class="odds-pill"><em>Hero → Leg.</em><strong>+30 п.п.</strong></div>'
+        '<div class="odds-pill"><em>Leg. → Imm.</em><strong>+17 п.п.</strong></div>'
         '<div class="odds-pill"><em>9 шт. →</em><strong>1 слияние</strong></div></div></div>'
         '<div class="mini"><div class="lab">AION 2, ежедневный сброс <b>07:00 UTC</b></div>'
         '<div class="big">Live <small>таймер · локальные отметки</small></div>'
@@ -552,7 +552,7 @@ def home_page(lang):
 
     lb_items = [
         ("#1", "/assets/games/path-of-exile-2-cover.jpg", "PoE 2 1.0 Full Guide" if not is_ru else "Гайд PoE 2 1.0", "Path of Exile 2", "NEW", "%s/path-of-exile-2/1-0-full-release-guide/" % prefix),
-        ("#2", "/assets/games/desktop-pension-squad-cover.jpg", "DPS Fuse Calculator" if not is_ru else "Калькулятор слияния DPS", "Workshop v1.0.2–v1.0.6", "50.12%", "%s/desktop-pension-squad/fuse-salvage-calculator/" % prefix),
+        ("#2", "/assets/games/desktop-pension-squad-cover.jpg", "DPS Fuse Calculator" if not is_ru else "Калькулятор слияния DPS", "Client notes v1.0.9" if not is_ru else "Заметки клиента v1.0.9", "v1.0.9", "%s/desktop-pension-squad/fuse-salvage-calculator/" % prefix),
         ("#3", "/assets/games/rob-run-cover.jpg", "ROB RUN Wipe Planner" if not is_ru else "Планировщик вайпа ROB RUN", "7-day Federal Raid" if not is_ru else "Облава раз в 7 дней", "7D", "%s/rob-run/wipe-planner/" % prefix),
         ("#4", "/assets/games/gta-6-cover.jpg", "GTA 6 Storage Check" if not is_ru else "Проверка места GTA 6", "PS5 & Xbox Series X|S", "212 GB", "%s/gta-6/storage-check/" % prefix),
     ]
@@ -745,7 +745,7 @@ def home_page(lang):
     }, ensure_ascii=False)
 
     script_html = (
-        '<script>(function(){var C=%s,POE=Date.UTC(2026,11,11,8,0,0);'
+        '<script>(function(){var C=%s,POE=Date.UTC(2026,11,11,19,0,0);'
         'function pad(n){return n<10?"0"+n:""+n;}'
         'function tick(){var now=Date.now(),d1=Math.max(0,POE-now);'
         'var p=Math.floor(d1/86400000)+"d "+pad(Math.floor((d1%%86400000)/3600000))+"h "+pad(Math.floor((d1%%3600000)/60000))+"m";'
@@ -1132,17 +1132,17 @@ def about_page(lang):
 HUB_COPY = {
     "desktop-pension-squad": {
         "en": {
-            "title": "Desktop Pension Squad tools and guides (client v1.0.7) — BuffForge",
-            "desc": "Desktop Pension Squad tools: fuse or salvage calculator and a fan wiki search. Official notes and client are v1.0.7. Fusion odds are the v1.0.2 table, last matched to the v1.0.6 wiki page; 1.0.7 published no new table.",
+            "title": "Desktop Pension Squad tools and guides (client v1.0.9) — BuffForge",
+            "desc": "Desktop Pension Squad tools: fuse or salvage calculator and a fan wiki search. Official notes are v1.0.9. v1.0.8 raised two fusion brackets and did not publish a new odds table. Soul prices stay unknown.",
             "h1": "Desktop Pension Squad tools and guides",
-            "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. Official notes reached v1.0.7 on 26 Nov 2026: they add a Workshop fusion animation and do not publish a new odds table. The calculator still uses the table transcribed from client v1.0.2, Steam build 26611958, last matched to the v1.0.6 wiki page on 22 Nov 2026. That match is not a new extract. Blank Soul prices stay unknown.",
+            "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. Official client notes are v1.0.9. v1.0.8 (3 Dec 2026) raised the chance of Legendary gear from nine Hero-grade items by about 30 percentage points (around 60% higher than before), and Immortal gear from nine Legendary-grade items by about 17 percentage points (around 50% higher). Great Success is unchanged. Those notes do not publish a full odds table, so this site does not reconstruct one. The calculator still shows the pre-v1.0.8 extract (client v1.0.2, build 26611958, last matched to the v1.0.6 wiki page on 22 Nov 2026). Brackets the patch did not restate, including Epic Lv. 10–15, may be outdated. Soul prices stay unknown. Event Stages are previewed for 10 Dec; no stage table was published.",
             "tools_h": "Tools", "guides_h": "Guides",
         },
         "ru": {
-            "title": "Desktop Pension Squad: инструменты и гайды (клиент v1.0.7) — BuffForge",
-            "desc": "Инструменты Desktop Pension Squad: калькулятор слияния и поиск по фанатской вики. Официальные заметки и клиент — v1.0.7. Шансы слияния — таблица v1.0.2, сверенная со страницей вики v1.0.6; v1.0.7 новой таблицы не публикует.",
+            "title": "Desktop Pension Squad: инструменты и гайды (клиент v1.0.9) — BuffForge",
+            "desc": "Инструменты Desktop Pension Squad: калькулятор слияния и поиск по фанатской вики. Официальные заметки — v1.0.9. В v1.0.8 подняты два диапазона слияния, новой таблицы шансов нет. Цена Soul неизвестна.",
             "h1": "Инструменты и гайды по Desktop Pension Squad",
-            "lede": "Desktop Pension Squad — бесплатная idle-RPG в раннем доступе Steam. Девять предметов уходят в одно слияние, и игра шансы не показывает. Официальные заметки дошли до v1.0.7 26 ноября 2026: в мастерской появилась анимация слияния, новой таблицы шансов нет. Калькулятор по-прежнему использует таблицу из клиента v1.0.2, сборка Steam 26611958, сверенную со страницей вики v1.0.6 22 ноября 2026. Это не новая выгрузка. Пустая цена Soul остаётся неизвестной.",
+            "lede": "Desktop Pension Squad — бесплатная idle-RPG в раннем доступе Steam. Девять предметов уходят в одно слияние, и игра шансы не показывает. Официальные заметки клиента — v1.0.9. В v1.0.8 (3 декабря 2026) шанс Legendary из девяти предметов Hero вырос примерно на 30 процентных пунктов (около 60% выше прежнего), а шанс Immortal из девяти Legendary — примерно на 17 процентных пунктов (около 50% выше). Great Success не менялся. Полной таблицы в заметках нет, и сайт её не восстанавливает. Калькулятор по-прежнему показывает выгрузку до v1.0.8 (клиент v1.0.2, сборка 26611958, сверка со страницей вики v1.0.6 22 ноября 2026). Диапазоны, которые патч не пересказал, включая Epic ур. 10–15, могут быть устаревшими. Цена Soul неизвестна. Event Stages анонсированы на 10 декабря; таблицы этапов нет.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
@@ -1197,16 +1197,16 @@ HUB_COPY = {
     "path-of-exile-2": {
         "en": {
             "title": "Path of Exile 2 tools and guides — BuffForge",
-            "desc": "Path of Exile 2 tools and guides: 1.0 launch countdown, class selector, resistance calculator, and campaign reward checklist. Early Access 0.5.5 data reviewed 25 Nov 2026. No login, no ads.",
+            "desc": "Path of Exile 2 tools and guides. Launch is 11 Dec 2026 at 11:00 AM PST. Class, resistance, and checklist figures are still Early Access 0.5.5, reviewed 25 Nov 2026. No login, no ads.",
             "h1": "Path of Exile 2 tools and guides",
-            "lede": "Path of Exile 2 leaves Early Access on 11 Dec 2026 (PST) and goes free to play, with a six-act campaign, two new classes — Shadow and Duelist — and a new challenge league. Until then, everything here is Early Access 0.5.5 data, reviewed 25 Nov 2026: count down to launch, find a class that fits how you play, check your resistances against the campaign penalty, and tick off every permanent campaign reward.",
+            "lede": "Path of Exile 2 leaves Early Access on 11 Dec 2026 at 11:00 AM PST and goes free to play. Realms close at 11:00 PM PST on 10 Dec. The class list, resistance penalties, and campaign checklist on this hub are still Early Access 0.5.5, reviewed 25 Nov 2026. Full numeric 1.0 patch notes were not published as of 7 Dec 2026.",
             "tools_h": "Tools", "guides_h": "Guides",
         },
         "ru": {
             "title": "Path of Exile 2: инструменты и гайды — BuffForge",
-            "desc": "Инструменты и гайды по Path of Exile 2: отсчёт до 1.0, выбор класса, калькулятор сопротивлений и чек-лист наград кампании. Данные раннего доступа 0.5.5, сверка 25 ноября 2026. Без регистрации и рекламы.",
+            "desc": "Инструменты и гайды по Path of Exile 2. Запуск 11 декабря 2026 в 11:00 PST. Цифры классов, сопротивлений и чек-листа — всё ещё ранний доступ 0.5.5, сверка 25 ноября 2026. Без регистрации и рекламы.",
             "h1": "Инструменты и гайды по Path of Exile 2",
-            "lede": "Path of Exile 2 выходит из раннего доступа 11 декабря 2026 года (тихоокеанское время) и становится бесплатной: шесть актов кампании, два новых класса — Тень и Дуэлянт — и новая лига испытаний. До этого момента здесь данные раннего доступа 0.5.5, сверенные 25 ноября 2026 года: отсчёт до выхода, подбор класса под ваш стиль игры, проверка сопротивлений с учётом штрафа кампании и чек-лист всех постоянных наград кампании.",
+            "lede": "Path of Exile 2 выходит из раннего доступа 11 декабря 2026 года в 11:00 по тихоокеанскому времени и становится бесплатной. Миры закроют в 23:00 PST 10 декабря. Список классов, штрафы сопротивлений и чек-лист кампании на этом хабе — всё ещё ранний доступ 0.5.5, сверка 25 ноября 2026. Полных числовых патчноутов 1.0 на 7 декабря 2026 не было.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
@@ -1249,7 +1249,7 @@ HUB_BODY = {
             "faq_h": "Frequently asked questions",
             "faq": [
                 ("How does fusion work in Desktop Pension Squad?", "Fusion combines nine items of the same rarity, category and level bracket into one item of a higher rarity. The result rarity is random; the odds are listed in the calculator. Unequip the items first — equipped items cannot be fused."),
-                ("Where do the fusion odds come from?", "The odds were transcribed from DPSquad Wiki’s reading of client v1.0.2, Steam build 26611958, reviewed 12 Nov 2026. On 22 Nov 2026 the same Epic rows were still on the wiki’s Workshop page, which now cites build 26804378 (v1.0.6) and says the Workshop is unchanged. The numbers were not re-extracted from that build."),
+                ("Where do the fusion odds come from?", "The rows were transcribed from DPSquad Wiki’s reading of client v1.0.2, Steam build 26611958, reviewed 12 Nov 2026, and the same Epic rows were still on the v1.0.6 wiki page on 22 Nov 2026. That is a pre-v1.0.8 extract, not current official odds. v1.0.8 (3 Dec 2026) raised 9× Hero to Legendary by about 30 percentage points and 9× Legendary to Immortal by about 17 percentage points, and left Great Success unchanged. It did not publish a full table. Brackets it did not restate may be outdated. Current notes are v1.0.9. Soul prices are still unknown."),
                 ("Is Desktop Pension Squad free?", "Yes. It is free to play on Steam (Early Access since Nov 11, 2026). There is no official Russian server; the game has a Russian interface."),
             ],
             "other_h": "Other games on BuffForge",
@@ -1269,7 +1269,7 @@ HUB_BODY = {
             "faq_h": "Частые вопросы",
             "faq": [
                 ("Как работает слияние в Desktop Pension Squad?", "Слияние объединяет девять предметов одной редкости, категории и диапазона уровней в один предмет более высокой редкости. Итоговая редкость случайна, шансы указаны в калькуляторе. Сначала снимите предметы — экипированные предметы слить нельзя."),
-                ("Откуда берутся шансы слияния?", "Шансы переписаны из чтения DPSquad Wiki клиента v1.0.2, сборка Steam 26611958, сверка 12 ноября 2026 года. 22 ноября 2026 года те же строки Epic всё ещё были на странице Workshop: вики теперь ссылается на сборку 26804378 (v1.0.6) и пишет, что Workshop не менялся. Из этой сборки числа заново не снимали."),
+                ("Откуда берутся шансы слияния?", "Строки переписаны из чтения DPSquad Wiki клиента v1.0.2, сборка Steam 26611958, сверка 12 ноября 2026 года. 22 ноября 2026 те же строки Epic ещё были на странице вики v1.0.6. Это выгрузка до v1.0.8, не текущие официальные шансы. В v1.0.8 (3 декабря 2026) 9× Hero → Legendary выросли примерно на 30 процентных пунктов, 9× Legendary → Immortal — примерно на 17, Great Success не менялся. Полной таблицы нет. Диапазоны, которые патч не пересказал, могут быть устаревшими. Сейчас заметки v1.0.9. Цена Soul по-прежнему неизвестна."),
                 ("Desktop Pension Squad бесплатна?", "Да. Игра бесплатна в Steam (ранний доступ с 11 ноября 2026 года). Официального русского сервера нет; русский интерфейс в игре есть."),
             ],
             "other_h": "Другие игры на BuffForge",
@@ -1412,7 +1412,7 @@ HUB_BODY = {
             "guides_note": "No guides published yet. Guides appear here only when we can source the numbers — nothing is listed until then.",
             "faq_h": "Frequently asked questions",
             "faq": [
-                ("When does Path of Exile 2 1.0 come out?", "11 Dec 2026 (PST). The exact launch hour has not been announced. The game becomes free to play at launch."),
+                ("When does Path of Exile 2 1.0 come out?", "11 Dec 2026 at 11:00 AM PST, on every supported platform. Realms close at 11:00 PM PST on 10 Dec, twelve hours early. The game is free to play at launch. Source: the 7 Dec 2026 Steam FAQ. Full numeric 1.0 patch notes were not published as of that date."),
                 ("Are these tools updated for 1.0?", "Not yet. The class list, resistance penalties and campaign rewards reflect Early Access 0.5.5, reviewed 25 Nov 2026. Acts 5–6 and the new classes' final numbers are not presented as confirmed until they are verified after launch."),
                 ("Which class should I start with?", "Start with the combat pattern you enjoy, not a damage ranking. The Class Selector matches the eight Early Access classes by playstyle. Shadow and Duelist arrive with 1.0 and are not scored until their final mechanics are verified."),
                 ("Do I need an account?", "No. The tools run in your browser; the campaign checklist saves locally."),
@@ -1428,7 +1428,7 @@ HUB_BODY = {
             "guides_note": "Гайдов пока нет. Гайды появятся здесь, только когда мы сможем проверить цифры, — до тех пор ничего не публикуется.",
             "faq_h": "Частые вопросы",
             "faq": [
-                ("Когда выходит Path of Exile 2 1.0?", "11 декабря 2026 года (тихоокеанское время). Точный час запуска пока не объявлен. При выходе игра становится бесплатной."),
+                ("Когда выходит Path of Exile 2 1.0?", "11 декабря 2026 года в 11:00 по тихоокеанскому времени, на всех поддерживаемых платформах. Миры закроют в 23:00 PST 10 декабря, на 12 часов раньше. При выходе игра бесплатная. Источник — Steam FAQ от 7 декабря 2026. Полных числовых патчноутов 1.0 на эту дату не было."),
                 ("Инструменты обновлены под 1.0?", "Пока нет. Список классов, штрафы сопротивлений и награды кампании — по раннему доступу 0.5.5, сверка 25 ноября 2026 года. Акты 5–6 и финальные цифры новых классов не выдаются за подтверждённые, пока не будут сверены после выхода."),
                 ("С какого класса начать?", "С того стиля боя, который нравится, а не с рейтинга урона. Подборщик классов сопоставляет восемь классов раннего доступа по стилю игры. Тень и Дуэлянт появятся в 1.0 и не оцениваются, пока их финальная механика не проверена."),
                 ("Нужна ли регистрация?", "Нет. Инструменты работают в браузере, а чек-лист кампании сохраняется локально."),
@@ -1591,13 +1591,13 @@ HUB_HERO = {
         "en": {
             "pill": "GAME HUB · EARLY ACCESS",
             "h2": "Your DPS fusion workspace, all in one place.",
-            "para": "A fuse or salvage calculator: nine-item fusion odds for every level bracket, plus a Soul comparison when you enter sell prices. Odds were transcribed from client v1.0.2, build 26611958, and matched the fan wiki’s v1.0.6 Workshop page on 22 Nov 2026.",
+            "para": "A fuse or salvage calculator for nine-item fusion, plus a Soul comparison when you enter sell prices. Official notes are v1.0.9. The odds on the calculator are a pre-v1.0.8 extract. v1.0.8 did not publish a new table.",
             "wm": "wm-dps",
         },
         "ru": {
             "pill": "ИГРОВОЙ ХАБ · РАННИЙ ДОСТУП",
             "h2": "Ваш хаб слияний DPS — всё в одном месте.",
-            "para": "Калькулятор слияния и разбора: шансы девяти предметов для каждого диапазона уровней и сравнение Soul по введённым ценам. Шансы переписаны из клиента v1.0.2, сборка 26611958, и 22 ноября 2026 совпали со страницей Workshop вики v1.0.6.",
+            "para": "Калькулятор слияния и разбора для девяти предметов и сравнение Soul по введённым ценам. Официальные заметки — v1.0.9. Шансы в калькуляторе — выгрузка до v1.0.8. Новой таблицы v1.0.8 не публиковал.",
             "wm": "wm-dps",
         },
     },
@@ -1619,13 +1619,13 @@ HUB_HERO = {
         "en": {
             "pill": "GAME HUB · EARLY ACCESS",
             "h2": "Your Path of Exile 2 launch workspace, all in one place.",
-            "para": "A 1.0 launch countdown, a class selector for the eight Early Access classes, a resistance calculator with the campaign penalty table, and a checklist of the campaign's permanent rewards. All Early Access 0.5.5 data, reviewed 25 Nov 2026.",
+            "para": "A 1.0 launch countdown to 11:00 AM PST on 11 Dec 2026, a class selector for the eight Early Access classes, a resistance calculator, and a campaign checklist. The class, resistance, and checklist figures are still Early Access 0.5.5, reviewed 25 Nov 2026.",
             "wm": "wm-poe",
         },
         "ru": {
             "pill": "ИГРОВОЙ ХАБ · РАННИЙ ДОСТУП",
             "h2": "Ваш хаб запуска Path of Exile 2 — всё в одном месте.",
-            "para": "Отсчёт до выхода 1.0, подборщик классов из восьми классов раннего доступа, калькулятор сопротивлений с таблицей штрафов кампании и чек-лист постоянных наград кампании. Все данные — ранний доступ 0.5.5, сверка 25 ноября 2026 года.",
+            "para": "Отсчёт до выхода 1.0 в 11:00 PST 11 декабря 2026, подборщик восьми классов раннего доступа, калькулятор сопротивлений и чек-лист кампании. Цифры классов, сопротивлений и чек-листа — всё ещё ранний доступ 0.5.5, сверка 25 ноября 2026.",
             "wm": "wm-poe",
         },
     },
@@ -1742,27 +1742,27 @@ HUB_PREVIEW = {
         "en": {
             "side_h": "One calculator. Every fusion answered.",
             "bullets": [
-                ("Odds from client v1.0.2",
-                 "Cross-checked 22 Nov 2026 against the fan wiki’s v1.0.6 Workshop page. The table was unchanged. Not a new extract."),
-                ("Early Access — numbers can change",
-                 "The calculator shows its data version and is updated when the game changes."),
-                ("No account needed",
-                 "Free to use, no login."),
+                ("Official notes are v1.0.9",
+                 "v1.0.8 raised 9× Hero→Legendary by about +30 percentage points and 9× Legendary→Immortal by about +17. Great Success is unchanged. No new full table."),
+                ("The example below is pre-v1.0.8",
+                 "Epic Lv. 10–15 was not restated. Do not read 50.12% as current official odds."),
+                ("Soul prices stay unknown",
+                 "Blank is unknown, not zero. Geumeum DLC shipped with v1.0.7."),
             ],
             "widget_title": "Fusion Preview",
-            "widget_small": "Example: Epic, Lv. 10–15",
+            "widget_small": "Historical example · pre-v1.0.8 · Epic Lv. 10–15",
             "label_items": "How many Epic items do you have?",
             "stat_fusions": "Complete fusions",
             "leftover_init": "0 leftover items",
             "leftover_one": "1 leftover item",
             "leftover_many": "{n} leftover items",
             "stat_per": "Legendary+ per fuse",
-            "stat_per_sub": "Listed odds, Epic Lv. 10–15",
+            "stat_per_sub": "Pre-v1.0.8 extract, not restated",
             "stat_atleast": "At least one Legendary+",
             "stat_atleast_sub": "across your fusions",
             "stat_expected": "Expected Legendary+ hits",
             "stat_expected_sub": "average, not a guarantee",
-            "source_note": "Odds transcribed from client v1.0.2, build 26611958. Same Epic row on the fan wiki’s v1.0.6 page (build 26804378), checked 22 Nov 2026. Not a new extract.",
+            "source_note": "Historical Epic Lv. 10–15 row from client v1.0.2, build 26611958, still on the v1.0.6 wiki page on 22 Nov 2026. v1.0.8 did not restate this bracket. Not current official odds. Current notes are v1.0.9.",
             "cta": "Open the calculator",
             "cta_tool": "dps-fuse-salvage-calculator",
             "hint": "Try \u201cfuse\u201d, \u201csalvage\u201d or \u201codds\u201d.",
@@ -1770,27 +1770,27 @@ HUB_PREVIEW = {
         "ru": {
             "side_h": "Один калькулятор. Все слияния посчитаны.",
             "bullets": [
-                ("Шансы — из клиента игры",
-                 "Таблица v1.0.2. 22 ноября 2026 сверена со страницей Workshop вики v1.0.6: числа те же. Это не новая выгрузка."),
-                ("Ранний доступ — цифры могут меняться",
-                 "У калькулятора указана версия данных; при изменении игры данные обновляются."),
-                ("Без регистрации",
-                 "Бесплатно, без входа."),
+                ("Официальные заметки — v1.0.9",
+                 "v1.0.8 подняла 9× Hero→Legendary примерно на +30 п.п. и 9× Legendary→Immortal примерно на +17. Great Success не менялся. Полной таблицы нет."),
+                ("Пример ниже — до v1.0.8",
+                 "Epic ур. 10–15 патч не пересказал. 50.12% — не текущий официальный шанс."),
+                ("Цена Soul неизвестна",
+                 "Пустое поле — неизвестно, не ноль. DLC Geumeum вышел с v1.0.7."),
             ],
             "widget_title": "Предпросмотр слияния",
-            "widget_small": "Пример: Epic, ур. 10–15",
+            "widget_small": "Исторический пример · до v1.0.8 · Epic, ур. 10–15",
             "label_items": "Сколько у вас предметов Epic?",
             "stat_fusions": "Полных слияний",
             "leftover_init": "Остаток: 0 шт.",
             "leftover_one": "Остаток: 1 шт.",
             "leftover_many": "Остаток: {n} шт.",
             "stat_per": "Legendary+ за одно слияние",
-            "stat_per_sub": "Указанные шансы, Epic, ур. 10–15",
+            "stat_per_sub": "Выгрузка до v1.0.8, патч не пересказал",
             "stat_atleast": "Хотя бы один Legendary+",
             "stat_atleast_sub": "по вашим слияниям",
             "stat_expected": "Ожидаемо Legendary+",
             "stat_expected_sub": "в среднем, без гарантии",
-            "source_note": "Шансы переписаны из клиента v1.0.2, сборка 26611958. Та же строка Epic на странице вики v1.0.6 (сборка 26804378), сверка 22 ноября 2026. Это не новая выгрузка.",
+            "source_note": "Историческая строка Epic ур. 10–15 из клиента v1.0.2, сборка 26611958; 22 ноября 2026 она ещё была на странице вики v1.0.6. v1.0.8 этот диапазон не пересказал. Это не текущие официальные шансы. Сейчас заметки v1.0.9.",
             "cta": "Открыть калькулятор",
             "cta_tool": "dps-fuse-salvage-calculator",
             "hint": "Попробуйте «слияние», «разбор» или «шансы».",
@@ -1842,19 +1842,19 @@ HUB_PREVIEW = {
         "en": {
             "side_h": "One game. Launch day covered.",
             "bullets": [
-                ("1.0 launches 11 Dec 2026 (PST)",
-                 "Free to play. Exact launch hour not announced yet."),
+                ("1.0 launches 11 Dec 2026, 11:00 AM PST",
+                 "Free to play. Realms close 11:00 PM PST on 10 Dec. Steam FAQ, 7 Dec 2026."),
                 ("10 classes at 1.0",
                  "Eight Early Access classes plus Shadow and Duelist."),
                 ("Early Access data, reviewed 25 Nov 2026",
                  "Campaign rewards and resistance penalties are 0.5.5; Acts 5–6 are not presented as confirmed."),
             ],
             "widget_title": "1.0 Launch Countdown",
-            "widget_small": "Dec 11, 2026 (PST) · free to play",
+            "widget_small": "11:00 AM PST, 11 Dec 2026 · free to play",
             "days_one": "day",
             "days_few": "days",
             "days_many": "days",
-            "until_suffix": "until release date",
+            "until_suffix": "until 11:00 AM PST",
             "released": "Release date is here — check the official announcement for live availability.",
             "cta": "Open the countdown",
             "cta_tool": "poe2-launch-countdown",
@@ -1863,19 +1863,19 @@ HUB_PREVIEW = {
         "ru": {
             "side_h": "Одна игра. День выхода учтён.",
             "bullets": [
-                ("1.0 выйдет 11 декабря 2026 (Тихоокеанское время)",
-                 "Игра станет бесплатной. Точный час запуска пока не объявлен."),
+                ("1.0 выйдет 11 декабря 2026, 11:00 PST",
+                 "Игра станет бесплатной. Миры закроют в 23:00 PST 10 декабря. Steam FAQ, 7 декабря 2026."),
                 ("10 классов в 1.0",
                  "Восемь классов раннего доступа плюс Тень и Дуэлянт."),
                 ("Данные раннего доступа, сверка 25 ноября 2026",
                  "Награды кампании и штрафы сопротивлений — 0.5.5; акты 5–6 не выдаются за подтверждённые."),
             ],
             "widget_title": "Отсчёт до выхода 1.0",
-            "widget_small": "11 декабря 2026 (Тихоокеанское время) · бесплатно",
+            "widget_small": "11:00 PST, 11 декабря 2026 · бесплатно",
             "days_one": "день",
             "days_few": "дня",
             "days_many": "дней",
-            "until_suffix": "до даты выхода",
+            "until_suffix": "до 11:00 PST",
             "released": "День выхода настал — смотрите официальное объявление о доступности.",
             "cta": "Открыть отсчёт",
             "cta_tool": "poe2-launch-countdown",
@@ -2228,9 +2228,10 @@ HUB_WIDGET_AION = """
 })();
 """
 
-# DPS widget: fixed Epic, Lv. 10-15 (bracket index 2). P = 0.5012 Legendary
-# per fuse (listed 49.88 Epic / 50.12 Legendary). Lv. 20-30 is a different
-# row (49.88 / 49.88 / 0.25) and is not shown here.
+# DPS widget: historical Epic, Lv. 10-15 (bracket index 2), pre-v1.0.8.
+# P = 0.5012 is the old listed row (49.88 Epic / 50.12 Legendary).
+# v1.0.8 did not restate this bracket. Not current official odds.
+# Lv. 20-30 is a different row and is not shown here.
 # fusions = floor(items / 9);
 # at-least-one = 1 - (1 - p)^n; expected = n * p. Same math as the
 # calculator (independent rolls, no pity).
@@ -2292,7 +2293,7 @@ HUB_WIDGET_ROB = """
 HUB_WIDGET_POE2 = """
 (function () {
   var STR = __WIDGET_STR__;
-  var start = new Date('2026-12-11T00:00:00-08:00');
+  var start = new Date('2026-12-11T11:00:00-08:00');
   var countEl = document.getElementById('hub-poe2-count');
   var metaEl = document.getElementById('hub-poe2-meta');
   function plural(n, forms) {

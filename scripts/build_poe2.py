@@ -10,9 +10,11 @@ below. No Google Fonts. No live data: every number is Early Access 0.5.5
 or the confirmed 1.0 date.
 
 Verified vs the demo (facts checked 2026-11-25):
-- 1.0 launches 11 Dec 2026 (PST), free to play; exact launch hour not
-  announced (Steam API, app 2694490; GGG ExileCon announcement). The
-  countdown tracks the confirmed calendar date only, never an assumed hour.
+- 1.0 launches 11 Dec 2026 at 11:00 AM PST. Realms close 10 Dec 2026 at
+  11:00 PM PST. Source: Steam FAQ gid 698783137904199598, posted 7 Dec 2026.
+  Full numeric 1.0 patch notes were not published as of that date.
+- Review date for the countdown is 7 Dec 2026. Class, resistance, and
+  checklist figures stay Early Access 0.5.5, reviewed 25 Nov 2026.
 - Resistance: default max 75%, hard cap 90%; penalty Act 2 -10%, Act 3
   -20%, Act 4 -30%, area 54-59 -40%, 60-64 -50%, 65+ -60%; penalty does
   NOT apply to chaos (poe2wiki Resistance, read live 25 Nov 2026). The
@@ -39,6 +41,7 @@ from shell import (BASE, breadcrumb_jsonld, crumbs_html, page)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STEAM_URL = "https://store.steampowered.com/app/2694490/Path_of_Exile_2/"
+FAQ_URL = "https://store.steampowered.com/news/app/2694490/view/698783137904199598"
 WIKI_RES_URL = "https://www.poe2wiki.net/wiki/Resistance"
 POE2REF_URL = "https://poe2ref.com/guides/resistances"
 WIKI_CLASS_URL = "https://www.poe2wiki.net/wiki/Category:Character_classes"
@@ -164,38 +167,42 @@ POE = {
         "explore_h": "Explore more tools",
         "countdown": {
             "title": "PoE 2 Release Date & Countdown | BuffForge",
-            "desc": "Track the confirmed release date and understand the launch window in your local time.",
+            "desc": "Path of Exile 2 1.0 launches 11 Dec 2026 at 11:00 AM PST. Realms close at 11:00 PM PST on 10 Dec. Free to play. Numeric patch notes are not published.",
             "h1": "Path of Exile 2 Full Release Countdown",
-            "lede": "Track the confirmed release date and understand the launch window in your local time.",
+            "lede": "The official launch is 11 Dec 2026 at 11:00 AM PST. Realms close twelve hours earlier, at 11:00 PM PST on 10 Dec, so players can download.",
             "card_title": "Release Countdown",
-            "pills": ["Release date: 11 Dec 2026 (PST)", "Free to play", "Exact hour: not announced"],
+            "reviewed": "Data reviewed 7 Dec 2026 · Steam FAQ. Class, resistance, and checklist tools are still Early Access 0.5.5.",
+            "pills": ["11 Dec 2026, 11:00 AM PST", "Free to play", "Realms down 10 Dec, 11:00 PM PST"],
             "date_label": "Release date",
-            "date_val": "Dec 11, 2026 (PST)",
+            "date_val": "Dec 11, 2026",
             "access_label": "Access",
             "access_val": "Free to play",
-            "hour_label": "Exact hour",
-            "hour_val": "Not confirmed",
-            "window_h": "Possible local release window",
-            "window_p": "Shows the full confirmed calendar day in PST, not an announced launch time.",
+            "hour_label": "Launch",
+            "hour_val": "11:00 AM PST · 3:00 AM Dec 12 Beijing",
+            "window_h": "Launch time in your zone",
+            "window_p": "11:00 AM PST on 11 Dec is 3:00 AM on 12 Dec in Beijing. Realms close at 11:00 PM PST on 10 Dec, which is 3:00 PM on 11 Dec in Beijing. The menu below shows both instants in the zone you pick.",
             "zone_label": "Time zone",
             "what_h": "What\u2019s changing in 1.0?",
-            "what_p": "Six-act campaign, two additional classes and weapon types, balance changes and a new challenge league. Preload details remain to be verified.",
-            "steam_link": "Official Steam listing and announcement",
+            "what_p": "Free to play, about 150 GB, 25 achievements, and Steam Deck support. Realms close 12 hours early for the download. Full numeric 1.0 patch notes were not published as of 7 Dec 2026.",
+            "steam_link": "Steam FAQ: 1.0 full release (7 Dec 2026)",
             "faq": [
                 ("When does Path of Exile 2 1.0 come out?",
-                 "11 Dec 2026 (PST). The exact launch hour has not been announced. The game becomes free to play at launch."),
+                 "11 Dec 2026 at 11:00 AM PST, on every supported platform. The game is free to play. Source: the Steam FAQ posted 7 Dec 2026."),
                 ("What time exactly does it launch?",
-                 "The exact hour has not been announced. This page counts down to the confirmed calendar date, 11 Dec 2026 PST, and shows that whole day in your time zone — it does not assume a launch hour."),
-                ("Is PoE 2 free to play at 1.0?",
-                 "Yes. The full release on 11 Dec 2026 (PST) is free to play on Steam, PlayStation 5 and Xbox Series X|S."),
+                 "11:00 AM PST on 11 Dec 2026, which is 3:00 AM on 12 Dec in Beijing. Realms go down at 11:00 PM PST on 10 Dec (3:00 PM on 11 Dec in Beijing), twelve hours early."),
+                ("Are the full 1.0 patch notes out?",
+                 "Not as of 7 Dec 2026. This page does not invent patch numbers. The class, resistance, and checklist tools stay on Early Access 0.5.5."),
             ],
-            "sources": [("Grinding Gear Games: Path of Exile 2 1.0 announcement (ExileCon 2026)", "https://www.pathofexile2.com/", "1.0 date and free-to-play launch"),
-                        ("Steam store page (Path of Exile 2)", STEAM_URL, "Dec 11, 2026 release date")],
+            "sources": [("Steam: Path of Exile 2 1.0 Full Release FAQ", FAQ_URL, "11:00 AM PST launch, realm downtime, 150 GB, achievements, Steam Deck, character migration"),
+                        ("Steam store page (Path of Exile 2)", STEAM_URL, "app 2694490")],
             "js": {"days_one": "day", "days_few": "days", "days_many": "days",
-                   "until_suffix": "until release date",
-                   "released": "Release date is here",
-                   "date_only": "Date countdown only — no exact launch hour is assumed.",
-                   "check_official": "Check the official announcement for live availability."},
+                   "until_suffix": "until 11:00 AM PST",
+                   "released": "Launch time has passed",
+                   "date_only": "Counting down to 11:00 AM PST on 11 Dec 2026.",
+                   "check_official": "Check the official FAQ for live availability.",
+                   "launch_label": "Launch",
+                   "realms_label": "Realms down",
+                   "beijing_label": "Beijing"},
         },
         "class": {
             "title": "PoE 2 Class Selector – Find Your Playstyle | BuffForge",
@@ -311,38 +318,42 @@ POE = {
         "explore_h": "Другие инструменты",
         "countdown": {
             "title": "Дата выхода PoE 2 и отсчёт до 1.0 | BuffForge",
-            "desc": "Следите за подтверждённой датой выхода и поймите окно запуска в вашем часовом поясе.",
+            "desc": "Path of Exile 2 1.0 выходит 11 декабря 2026 в 11:00 PST. Миры закроют в 23:00 PST 10 декабря. Игра бесплатная. Числовых патчноутов нет.",
             "h1": "Отсчёт до полного выхода Path of Exile 2",
-            "lede": "Следите за подтверждённой датой выхода и поймите окно запуска в вашем часовом поясе.",
+            "lede": "Официальный запуск — 11 декабря 2026 в 11:00 по тихоокеанскому времени. Миры закроют на двенадцать часов раньше, в 23:00 PST 10 декабря, чтобы игроки успели скачать обновление.",
             "card_title": "Отсчёт до выхода",
-            "pills": ["Дата выхода: 11 декабря 2026 (Тихоокеанское время)", "Бесплатно", "Точный час не объявлен"],
+            "reviewed": "Данные сверены 7 декабря 2026 · Steam FAQ. Классы, сопротивления и чек-лист — всё ещё ранний доступ 0.5.5.",
+            "pills": ["11 декабря 2026, 11:00 PST", "Бесплатно", "Миры закроют 10 декабря, 23:00 PST"],
             "date_label": "Дата выхода",
-            "date_val": "11 декабря 2026 (Тихоокеанское время)",
+            "date_val": "11 декабря 2026",
             "access_label": "Доступ",
             "access_val": "Бесплатно",
-            "hour_label": "Точный час",
-            "hour_val": "Не подтверждён",
-            "window_h": "Возможное окно выхода по местному времени",
-            "window_p": "Показан весь подтверждённый календарный день по тихоокеанскому времени, а не объявленное время запуска.",
+            "hour_label": "Запуск",
+            "hour_val": "11:00 PST · 3:00 12 декабря, Пекин",
+            "window_h": "Время запуска в вашем поясе",
+            "window_p": "11:00 PST 11 декабря — это 3:00 12 декабря по Пекину. Миры закроют в 23:00 PST 10 декабря, то есть в 15:00 11 декабря по Пекину. Меню ниже показывает оба момента в выбранном поясе.",
             "zone_label": "Часовой пояс",
             "what_h": "Что меняется в 1.0?",
-            "what_p": "Кампания из шести актов, два новых класса и вида оружия, правки баланса и новая лига испытаний. Детали предзагрузки пока не проверены.",
-            "steam_link": "Официальная страница и объявление в Steam",
+            "what_p": "Бесплатно, около 150 ГБ, 25 достижений и поддержка Steam Deck. Миры закроют на 12 часов раньше, чтобы скачать обновление. Полных числовых патчноутов 1.0 на 7 декабря 2026 не было.",
+            "steam_link": "Steam FAQ: полный выход 1.0 (7 декабря 2026)",
             "faq": [
                 ("Когда выходит Path of Exile 2 1.0?",
-                 "11 декабря 2026 года (тихоокеанское время). Точный час запуска не объявлен. При выходе игра становится бесплатной."),
+                 "11 декабря 2026 года в 11:00 по тихоокеанскому времени, на всех поддерживаемых платформах. Игра бесплатная. Источник — Steam FAQ от 7 декабря 2026."),
                 ("Во сколько именно запуск?",
-                 "Точный час не объявлен. Эта страница считает дни до подтверждённой календарной даты, 11 декабря 2026 года по тихоокеанскому времени, и показывает этот день целиком в вашем часовом поясе — час запуска не предполагается."),
-                ("PoE 2 будет бесплатной в 1.0?",
-                 "Да. Полный выход 11 декабря 2026 года (тихоокеанское время) — бесплатный, в Steam, на PlayStation 5 и Xbox Series X|S."),
+                 "11:00 PST 11 декабря 2026, это 3:00 12 декабря по Пекину. Миры закроют в 23:00 PST 10 декабря (15:00 11 декабря по Пекину), на двенадцать часов раньше."),
+                ("Полные патчноуты 1.0 уже вышли?",
+                 "На 7 декабря 2026 — нет. Эта страница не выдумывает номера патча. Инструменты классов, сопротивлений и чек-листа остаются на раннем доступе 0.5.5."),
             ],
-            "sources": [("Grinding Gear Games: анонс Path of Exile 2 1.0 (ExileCon 2026)", "https://www.pathofexile2.com/", "дата 1.0 и бесплатный выход"),
-                        ("Страница в Steam (Path of Exile 2)", STEAM_URL, "дата выхода 11 декабря 2026")],
+            "sources": [("Steam: FAQ полного выхода Path of Exile 2 1.0", FAQ_URL, "запуск в 11:00 PST, простой миров, 150 ГБ, достижения, Steam Deck, перенос персонажей"),
+                        ("Страница в Steam (Path of Exile 2)", STEAM_URL, "приложение 2694490")],
             "js": {"days_one": "день", "days_few": "дня", "days_many": "дней",
-                   "until_suffix": "до даты выхода",
-                   "released": "День выхода настал",
-                   "date_only": "Только отсчёт до даты — точный час запуска не предполагается.",
-                   "check_official": "Смотрите официальное объявление о доступности."},
+                   "until_suffix": "до 11:00 PST",
+                   "released": "Время запуска прошло",
+                   "date_only": "Отсчёт до 11:00 PST 11 декабря 2026.",
+                   "check_official": "Смотрите официальный FAQ о доступности.",
+                   "launch_label": "Запуск",
+                   "realms_label": "Миры закроют",
+                   "beijing_label": "Пекин"},
         },
         "class": {
             "title": "Подборщик классов PoE 2 — найдите свой стиль игры | BuffForge",
@@ -460,11 +471,12 @@ def _esc(s):
 
 def hero(lang, c):
     pills = "".join('<span class="wlh-pill">%s</span>' % p for p in c["pills"])
+    reviewed = c.get("reviewed") or POE[lang]["reviewed"]
     return ('<section class="tool-hero">'
             '<p class="wlh-eyebrow">%s</p><h1>%s</h1>'
             '<p class="lede">%s</p><div class="wlh-pills">%s</div>'
             '<p class="field-help" style="margin-top:14px">%s</p></section>'
-            % (POE[lang]["eyebrow"], c["h1"], c["lede"], pills, POE[lang]["reviewed"]))
+            % (POE[lang]["eyebrow"], c["h1"], c["lede"], pills, reviewed))
 
 
 def sources_block(lang, c):
@@ -533,8 +545,8 @@ def countdown_body(lang):
              "Europe/Berlin", "Europe/Moscow", "Asia/Shanghai", "Asia/Tokyo",
              "America/Sao_Paulo"]
     opts = "".join('<option value="%s">%s</option>' % (z, z) for z in zones)
-    pending = ("Confirmed date · Exact hour pending" if lang == "en"
-               else "Подтверждённая дата · точный час неизвестен")
+    pending = ("Official launch · 11:00 AM PST" if lang == "en"
+               else "Официальный запуск · 11:00 PST")
     return (
         hero(lang, c)
         + '<section class="panel"><p class="wlh-eyebrow">%s</p>' % pending
@@ -550,15 +562,15 @@ def countdown_body(lang):
         + '<div class="poe-window" id="cdWindow" style="margin-top:14px"></div></section>'
         + '<section class="panel"><div class="panel-title"><h2>%s</h2></div><p>%s</p>' % (c["what_h"], c["what_p"])
         + '<p><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></section>'
-        % (STEAM_URL, c["steam_link"])
+        % (FAQ_URL, c["steam_link"])
     )
 
 
 CD_JS = """
 (function () {
   var STR = __STR__;
-  var start = new Date('2026-12-11T00:00:00-08:00'),
-      end = new Date('2026-12-12T00:00:00-08:00');
+  var launch = new Date('2026-12-11T11:00:00-08:00'),
+      realms = new Date('2026-12-10T23:00:00-08:00');
   var z = document.getElementById('cdZone');
   var tz = null;
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
@@ -579,8 +591,8 @@ CD_JS = """
     var n = Date.now();
     var daysEl = document.getElementById('cdDays');
     var statusEl = document.getElementById('cdStatus');
-    if (n < start) {
-      var d = Math.max(0, Math.ceil((start - n) / 86400000));
+    if (n < launch) {
+      var d = Math.max(0, Math.ceil((launch - n) / 86400000));
       daysEl.textContent = d + ' ' + plural(d, [STR.days_one, STR.days_few, STR.days_many]) + ' ' + STR.until_suffix;
       statusEl.textContent = STR.date_only;
     } else {
@@ -589,7 +601,10 @@ CD_JS = """
     }
     try {
       var f = new Intl.DateTimeFormat('en', {timeZone: z.value, dateStyle: 'medium', timeStyle: 'short'});
-      document.getElementById('cdWindow').textContent = f.format(start) + ' \\u2013 ' + f.format(end);
+      var bj = new Intl.DateTimeFormat('en', {timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short'});
+      document.getElementById('cdWindow').textContent =
+        STR.launch_label + ': ' + f.format(launch) + ' \\u00b7 ' + STR.beijing_label + ' ' + bj.format(launch) +
+        ' \\u2014 ' + STR.realms_label + ': ' + f.format(realms) + ' \\u00b7 ' + STR.beijing_label + ' ' + bj.format(realms);
     } catch (e) {}
   }
   z.addEventListener('change', update);
