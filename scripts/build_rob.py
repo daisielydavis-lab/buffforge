@@ -370,7 +370,7 @@ def countdown_page(lang):
 PROFIT = {
     "en": {
         "title": "ROB RUN Loot Profit Calculator & Run Analytics — BuffForge",
-        "desc": "Search 569 ROB RUN items (373 priced), set Notoriety & squad split, log completed or failed runs, rank your real profit/hr by route, and send your pace to the Jail Time Calculator.",
+        "desc": "Search 569 ROB RUN items (373 priced), split squad loot, log runs, rank real profit/hr by route, and sync your pace with Jail Time Calculator.",
         "h1": "Loot profit calculator & run analytics",
         "lede": "Build a haul from the 569-item database, log each run (including failed extractions) to see your real profit/hr by route, and pass your personal pace straight to the Jail Time Calculator.",
         "find_h": "Find loot",
@@ -437,7 +437,7 @@ PROFIT = {
     },
     "ru": {
         "title": "Калькулятор добычи и аналитика забегов ROB RUN — BuffForge",
-        "desc": "База из 569 предметов ROB RUN (373 с ценой), расчёт дурной славы и дележа в отряде, журнал успешных и проваленных забегов, рейтинг доходности в час и передача темпа в калькулятор срока.",
+        "desc": "569 предметов ROB RUN (373 с ценой), делёж в отряде, журнал забегов, рейтинг доходности в час и передача темпа в калькулятор срока.",
         "h1": "Калькулятор добычи и аналитика забегов",
         "lede": "Соберите добычу из базы 569 предметов, записывайте каждый забег (включая провалы), сравнивайте реальный доход в час по маршрутам и передавайте свой темп в калькулятор тюремного срока.",
         "find_h": "Найти добычу",

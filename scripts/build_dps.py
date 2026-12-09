@@ -20,10 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 COPY = {
     "en": {
-        "title": "DPS Fusion Calculator v1.0.9: Fuse Odds, Upgrade Planner & Salvage — BuffForge",
-        "desc": ("Updated Desktop Pension Squad fusion calculator (v1.0.9, build 27112704). "
-                 "Check all 10 level brackets, compare pre-v1.0.8 vs v1.0.9 odds (80% Epic→Legendary, "
-                 "50% Legendary→Immortal), plan items needed for 90%/95%/99% success, and compare Soul salvage."),
+        "title": "DPS Fusion Calculator v1.0.9: Odds & Planner — BuffForge",
+        "desc": "Verified v1.0.9 (build 27112704) Desktop Pension Squad 9-item fusion odds for all 10 brackets, Upgrade Planner, pre-v1.0.8 diff, and Soul EV.",
         "crumb": "Fuse or Salvage Calculator",
         "kicker": "Desktop Pension Squad · Workshop v1.0.9",
         "h1": "DPS Fusion Calculator: v1.0.9 Odds, Upgrade Planner & Salvage",
@@ -144,10 +142,8 @@ COPY = {
         },
     },
     "ru": {
-        "title": "Калькулятор слияния DPS v1.0.9: шансы, планировщик и разбор на Soul — BuffForge",
-        "desc": ("Обновлённый калькулятор слияния Desktop Pension Squad (v1.0.9, сборка 27112704). "
-                 "Все 10 диапазонов уровней, сравнение старых и новых шансов (80% Epic→Legendary, "
-                 "50% Legendary→Immortal), планировщик предметов на 90%/95%/99% и сравнение Soul."),
+        "title": "Калькулятор слияния DPS v1.0.9 и планировщик — BuffForge",
+        "desc": "Проверенные шансы слияния 9 предметов DPS v1.0.9 (сборка 27112704) по всем 10 диапазонам, планировщик цели, сравнение с до v1.0.8 и Soul.",
         "crumb": "Калькулятор слияния и разбора",
         "kicker": "Desktop Pension Squad · Мастерская v1.0.9",
         "h1": "Калькулятор слияния DPS: шансы v1.0.9, планировщик и Soul",
