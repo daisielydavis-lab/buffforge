@@ -369,10 +369,10 @@ def countdown_page(lang):
 # cargo 1.00/1.05/1.10/1.15/1.25. Cash has no verified symbol.
 PROFIT = {
     "en": {
-        "title": "ROB RUN loot profit calculator — BuffForge",
-        "desc": "Search the ROB RUN item database, set your Notoriety level, and see the estimated sale payout, net profit and per-player share. Prices from the public robrunwiki catalogue, game version 0.7.0.",
-        "h1": "Loot profit calculator",
-        "lede": "Pick loot from the item database, set your Notoriety level, then subtract gear and other costs. Sale prices are estimates from the public catalogue — confirm the actual offer in game.",
+        "title": "ROB RUN Loot Profit Calculator & Run Analytics — BuffForge",
+        "desc": "Search 569 ROB RUN items (373 priced), set Notoriety & squad split, log completed or failed runs, rank your real profit/hr by route, and send your pace to the Jail Time Calculator.",
+        "h1": "Loot profit calculator & run analytics",
+        "lede": "Build a haul from the 569-item database, log each run (including failed extractions) to see your real profit/hr by route, and pass your personal pace straight to the Jail Time Calculator.",
         "find_h": "Find loot",
         "search_label": "Search items",
         "search_ph": "Gold Bar, Diamond, слиток…",
@@ -436,10 +436,10 @@ PROFIT = {
         "sources": "Item prices: public catalogue at robrunwiki.com, game version 0.7.0. 569 entries, 373 with a published sale price. Not live prices — confirm in game. The 20 Nov 2026 and 1 Dec 2026 official Steam notes did not list price changes, so these figures stay labelled 0.7.0. The 1 Dec notes describe a red fuse with no published price. BuffForge is an independent fan project, not affiliated with Kefir.",
     },
     "ru": {
-        "title": "Калькулятор добычи ROB RUN — BuffForge",
-        "desc": "Найдите предметы ROB RUN в базе, выберите уровень дурной славы и узнайте примерную выручку, чистую прибыль и долю на игрока. Цены — из открытого каталога robrunwiki, версия игры 0.7.0.",
-        "h1": "Калькулятор добычи",
-        "lede": "Соберите добычу из базы предметов, выберите уровень дурной славы и вычтите снаряжение и прочие расходы. Цены примерные, из открытого каталога — точное предложение проверяйте в игре.",
+        "title": "Калькулятор добычи и аналитика забегов ROB RUN — BuffForge",
+        "desc": "База из 569 предметов ROB RUN (373 с ценой), расчёт дурной славы и дележа в отряде, журнал успешных и проваленных забегов, рейтинг доходности в час и передача темпа в калькулятор срока.",
+        "h1": "Калькулятор добычи и аналитика забегов",
+        "lede": "Соберите добычу из базы 569 предметов, записывайте каждый забег (включая провалы), сравнивайте реальный доход в час по маршрутам и передавайте свой темп в калькулятор тюремного срока.",
         "find_h": "Найти добычу",
         "search_label": "Поиск предметов",
         "search_ph": "Gold Bar, слиток, Diamond…",
@@ -985,9 +985,258 @@ PROFIT_JS = r"""
     e.target.value = '';
   });
   document.getElementById('resetData').addEventListener('click', function () { loadData(); });
+  // --- V2 Run Logger, Route Analytics & Jail Time Linkage ---
+  var RUNS_KEY = 'buffforge_rob_runs_v2_' + STR.lang;
+  var PACE_KEY = 'buffforge_rob_personal_rate_v1';
+  var runRouteEl = document.getElementById('runRoute');
+  var runCustomWrap = document.getElementById('runCustomWrap');
+  var runCustomEl = document.getElementById('runCustomRoute');
+  var runMinsEl = document.getElementById('runMins');
+  var runOutcomeEl = document.getElementById('runOutcome');
+  var logPreviewEl = document.getElementById('logPreview');
+  var logRunBtn = document.getElementById('logRunBtn');
+  var logNoteEl = document.getElementById('logNote');
+  var runsCountBadge = document.getElementById('runsCountBadge');
+  var demoBanner = document.getElementById('demoBanner');
+  var kpiTotalNet = document.getElementById('kpiTotalNet');
+  var kpiRateHr = document.getElementById('kpiRateHr');
+  var kpiRunCount = document.getElementById('kpiRunCount');
+  var kpiTotalTime = document.getElementById('kpiTotalTime');
+  var kpiSuccessRate = document.getElementById('kpiSuccessRate');
+  var kpiWinLoss = document.getElementById('kpiWinLoss');
+  var routesEmpty = document.getElementById('routesEmpty');
+  var routesList = document.getElementById('routesList');
+  var historyEmpty = document.getElementById('historyEmpty');
+  var historyTableWrap = document.getElementById('historyTableWrap');
+  var runsTbody = document.getElementById('runsTbody');
+  var clearRunsBtn = document.getElementById('clearRunsBtn');
+  var jailPaceSub = document.getElementById('jailPaceSub');
+  var sendToJailBtn = document.getElementById('sendToJailBtn');
+  var runs = [];
+  var clearArmTimer = null;
+  var clearArmed = false;
+
+  function fmtCompact(v) {
+    var sign = v < 0 ? '-' : '';
+    var a = Math.abs(v);
+    if (a >= 1000000) return sign + (a / 1000000).toLocaleString(STR.locale, {maximumFractionDigits: 2}) + 'M';
+    if (a >= 1000) return sign + Math.round(a / 1000).toLocaleString(STR.locale) + 'K';
+    return sign + Math.round(a).toLocaleString(STR.locale);
+  }
+  function fmtMins(m) {
+    m = Math.round(m);
+    if (m < 60) return m + (STR.lang === 'ru' ? ' мин' : ' min');
+    var h = Math.floor(m / 60), rem = m % 60;
+    return h + (STR.lang === 'ru' ? 'ч ' : 'h ') + rem + (STR.lang === 'ru' ? 'м' : 'm');
+  }
+  function getCurrentRunCalc() {
+    var lvl = +notorietyEl.value;
+    var sale = 0;
+    for (var i = 0; i < haul.length; i++) {
+      var x = haul[i], s = findItem(x.id) || x, p = priceAt(s, lvl);
+      if (p !== null) sale += p * Math.max(1, Math.floor(x.qty) || 1);
+    }
+    var costs = pos(gearEl.value) + pos(otherEl.value);
+    var split = Math.max(1, +(splitEl.value || 1));
+    var ok = runOutcomeEl.value === 'ok';
+    var mins = Math.max(1, Math.min(600, Math.round(Number(runMinsEl.value) || 20)));
+    var net = ok ? Math.round((sale - costs) / split) : -Math.round(costs / split);
+    return {sale: sale, costs: costs, split: split, ok: ok, mins: mins, net: net, items: haul.length};
+  }
+  function updateLogPreview() {
+    if (!logPreviewEl) return;
+    var c = getCurrentRunCalc();
+    var rate = Math.round(c.net / (c.mins / 60));
+    var sp = c.split > 1 ? STR.v2SplitTag.replace('{s}', c.split) : '';
+    var tpl = c.ok ? STR.v2PrevOk : STR.v2PrevFail;
+    logPreviewEl.textContent = tpl
+      .replace('{net}', (c.net >= 0 ? '+' : '') + fmt(c.net))
+      .replace('{m}', c.mins)
+      .replace('{rate}', fmtCompact(rate))
+      .replace('{split}', sp);
+  }
+  function loadRuns() {
+    try {
+      var raw = localStorage.getItem(RUNS_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) runs = parsed.slice(0, 200);
+      }
+    } catch (e) { runs = []; }
+  }
+  function saveRuns() {
+    try { localStorage.setItem(RUNS_KEY, JSON.stringify(runs.slice(0, 200))); } catch (e) {}
+  }
+  function renderAnalytics() {
+    var totalNet = 0, totalMins = 0, okCount = 0, hasDemo = false;
+    var byRoute = {};
+    for (var i = 0; i < runs.length; i++) {
+      var r = runs[i];
+      totalNet += r.net;
+      totalMins += r.mins;
+      if (r.ok) okCount++;
+      if (r.demo) hasDemo = true;
+      if (!byRoute[r.route]) byRoute[r.route] = {route: r.route, net: 0, mins: 0, count: 0, ok: 0};
+      byRoute[r.route].net += r.net;
+      byRoute[r.route].mins += r.mins;
+      byRoute[r.route].count++;
+      if (r.ok) byRoute[r.route].ok++;
+    }
+    var overallRate = totalMins > 0 ? Math.round(totalNet / (totalMins / 60)) : 0;
+    var succPct = runs.length > 0 ? Math.round((okCount / runs.length) * 100) : 0;
+    runsCountBadge.textContent = runs.length;
+    demoBanner.hidden = !hasDemo;
+    kpiTotalNet.textContent = (totalNet < 0 ? '-' : '') + fmtCompact(Math.abs(totalNet));
+    kpiTotalNet.style.color = totalNet < 0 ? '#DC2626' : 'var(--ink)';
+    kpiRateHr.textContent = totalMins > 0 ? fmtCompact(overallRate) + '/h' : '0';
+    kpiRunCount.textContent = runs.length;
+    kpiTotalTime.textContent = fmtMins(totalMins);
+    kpiSuccessRate.textContent = runs.length ? succPct + '%' : '—';
+    kpiWinLoss.textContent = runs.length ? STR.v2WinLoss.replace('{ok}', okCount).replace('{fail}', runs.length - okCount) : '—';
+
+    var routeArr = Object.keys(byRoute).map(function (k) {
+      var g = byRoute[k];
+      g.rate = g.mins > 0 ? Math.round(g.net / (g.mins / 60)) : 0;
+      g.succ = Math.round((g.ok / g.count) * 100);
+      return g;
+    }).sort(function (a, b) { return b.rate - a.rate; });
+
+    routesEmpty.hidden = routeArr.length > 0;
+    if (routeArr.length) {
+      var maxAbs = 1;
+      for (var j = 0; j < routeArr.length; j++) maxAbs = Math.max(maxAbs, Math.abs(routeArr[j].rate));
+      routesList.innerHTML = routeArr.map(function (g, idx) {
+        var pct = Math.max(4, Math.round((Math.abs(g.rate) / maxAbs) * 100));
+        var cls = g.rate < 0 ? ' neg' : (idx === 0 ? ' top' : '');
+        var meta = STR.v2RunsMeta.replace('{n}', g.count).replace('{succ}', g.succ).replace('{m}', g.mins);
+        return '<div class="v2-bar-card"><div class="v2-bar-top"><div><span class="v2-bar-name">' + esc(g.route) + '</span> <span class="v2-bar-meta">· ' + esc(meta) + '</span></div><span class="v2-bar-val' + (g.rate < 0 ? ' neg' : '') + '">' + fmtCompact(g.rate) + '/h</span></div><div class="v2-bar-track"><div class="v2-bar-fill' + cls + '" style="width:' + pct + '%"></div></div></div>';
+      }).join('');
+    } else {
+      routesList.innerHTML = '';
+    }
+
+    historyEmpty.hidden = runs.length > 0;
+    historyTableWrap.hidden = runs.length === 0;
+    runsTbody.innerHTML = runs.map(function (r) {
+      var rRate = Math.round(r.net / (r.mins / 60));
+      var pill = '<span class="v2-pill ' + (r.ok ? 'ok' : 'fail') + '">' + esc(r.ok ? STR.v2Ok : STR.v2Fail) + '</span>';
+      return '<tr><td><strong>' + esc(r.route) + '</strong>' + (r.split > 1 ? ' <span class="hint">(1/' + r.split + ')</span>' : '') + '</td><td>' + r.mins + (STR.lang === 'ru' ? ' мин' : ' min') + '</td><td>' + pill + '</td><td class="num" style="color:' + (r.net < 0 ? '#DC2626' : 'var(--ink)') + ';font-weight:700">' + (r.net >= 0 ? '+' : '') + fmt(r.net) + '</td><td class="num">' + fmtCompact(rRate) + '/h</td><td class="num"><button type="button" class="btn btn-ghost" data-del-run="' + esc(r.id) + '" aria-label="' + esc(STR.remove) + '">×</button></td></tr>';
+    }).join('');
+
+    if (overallRate > 0) {
+      var yrsHr = (overallRate / 500000).toLocaleString(STR.locale, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      jailPaceSub.textContent = STR.v2JailPace.replace('{rate}', fmt(overallRate)).replace('{yrs}', yrsHr);
+      sendToJailBtn.textContent = STR.v2JailBtnReady.replace('{rate}', fmtCompact(overallRate));
+      sendToJailBtn.href = STR.v2JailBase + '?rate=' + overallRate + '&src=loot';
+      try { localStorage.setItem(PACE_KEY, JSON.stringify({rate: overallRate, runs: runs.length, updated: Date.now()})); } catch (e) {}
+    } else {
+      jailPaceSub.textContent = STR.v2JailEmpty;
+      sendToJailBtn.textContent = STR.v2JailBtnDefault;
+      sendToJailBtn.href = STR.v2JailBase;
+    }
+  }
+
+  var _origUpdateTotals = updateTotals;
+  updateTotals = function () { _origUpdateTotals(); updateLogPreview(); };
+
+  runRouteEl.addEventListener('change', function () {
+    runCustomWrap.hidden = runRouteEl.value !== 'custom';
+    if (!runCustomWrap.hidden) runCustomEl.focus();
+  });
+  runMinsEl.addEventListener('input', updateLogPreview);
+  runOutcomeEl.addEventListener('change', updateLogPreview);
+
+  logRunBtn.addEventListener('click', function () {
+    var route = runRouteEl.value === 'custom' ? runCustomEl.value.trim() : runRouteEl.value;
+    if (!route) { logNoteEl.textContent = STR.v2NeedCustomRoute; runCustomEl.focus(); return; }
+    var mins = Math.round(Number(runMinsEl.value));
+    if (!isFinite(mins) || mins < 1 || mins > 600) { logNoteEl.textContent = STR.v2NeedMins; runMinsEl.focus(); return; }
+    var c = getCurrentRunCalc();
+    if (c.ok && c.items === 0) { logNoteEl.textContent = STR.v2NeedHaul; return; }
+    runs = runs.filter(function (x) { return !x.demo; });
+    runs.unshift({
+      id: 'r-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      route: route, mins: mins, ok: c.ok, net: c.net, costs: c.costs,
+      items: c.items, split: c.split, ts: Date.now(), demo: false
+    });
+    saveRuns();
+    renderAnalytics();
+    logNoteEl.textContent = STR.v2Logged;
+    setTimeout(function () { if (logNoteEl.textContent === STR.v2Logged) logNoteEl.textContent = ''; }, 3000);
+  });
+
+  document.querySelectorAll('[data-v2tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.getAttribute('data-v2tab');
+      document.querySelectorAll('[data-v2tab]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.getElementById('v2PanelRoutes').hidden = t !== 'routes';
+      document.getElementById('v2PanelHistory').hidden = t !== 'history';
+    });
+  });
+
+  document.getElementById('loadDemoBtn').addEventListener('click', function () {
+    runs = STR.v2DemoRuns.map(function (d, idx) {
+      return Object.assign({id: 'demo-' + idx, ts: Date.now() - idx * 1800000}, d);
+    });
+    saveRuns();
+    renderAnalytics();
+  });
+  document.getElementById('clearDemoBtn').addEventListener('click', function () {
+    runs = runs.filter(function (x) { return !x.demo; });
+    saveRuns();
+    renderAnalytics();
+  });
+  runsTbody.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-del-run]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-del-run');
+    runs = runs.filter(function (x) { return x.id !== id; });
+    saveRuns();
+    renderAnalytics();
+  });
+  clearRunsBtn.addEventListener('click', function () {
+    if (!runs.length) return;
+    if (!clearArmed) {
+      clearArmed = true;
+      clearRunsBtn.textContent = STR.v2ConfirmClear;
+      clearTimeout(clearArmTimer);
+      clearArmTimer = setTimeout(function () { clearArmed = false; clearRunsBtn.textContent = STR.v2ClearBtn; }, 3500);
+      return;
+    }
+    clearArmed = false;
+    clearTimeout(clearArmTimer);
+    clearRunsBtn.textContent = STR.v2ClearBtn;
+    runs = [];
+    saveRuns();
+    renderAnalytics();
+    logNoteEl.textContent = STR.v2Cleared;
+  });
+  document.getElementById('exportRunsCsv').addEventListener('click', function () {
+    if (!runs.length) { logNoteEl.textContent = STR.v2NoRunsExport; return; }
+    var rows = [['Route', 'Minutes', 'Outcome', 'Net Profit', 'Cash per Hour', 'Squad Split']];
+    for (var i = 0; i < runs.length; i++) {
+      var r = runs[i];
+      rows.push([r.route, r.mins, r.ok ? 'Extracted' : 'Failed', r.net, Math.round(r.net / (r.mins / 60)), r.split || 1]);
+    }
+    var csv = rows.map(function (row) {
+      return row.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+    link.download = 'rob-run-history.csv';
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  });
+
   window.addEventListener('hashchange', updateFromHash);
+  loadRuns();
   renderResults();
   renderHaul();
+  renderAnalytics();
   loadData().then(updateFromHash);
 })();
 </script>
@@ -1068,8 +1317,50 @@ def profit_page(lang):
         '<button type="button" class="btn btn-secondary" id="saveHaul">%s</button>'
         '<button type="button" class="btn btn-secondary" id="restoreHaul">%s</button>'
         '</div><p class="hint" id="toolNote"></p>'
+        '<div class="v2-log-box">'
+        '<h3>__V2_LOG_H__</h3>'
+        '<div class="v2-log-grid">'
+        '<div><label for="runRoute">__V2_ROUTE_L__</label><select id="runRoute">__V2_ROUTE_OPTS__</select></div>'
+        '<div><label for="runMins">__V2_MINS_L__</label><input id="runMins" type="number" inputmode="numeric" min="1" max="600" value="20"></div>'
+        '<div><label for="runOutcome">__V2_OUTCOME_L__</label><select id="runOutcome"><option value="ok">__V2_OUT_OK__</option><option value="fail">__V2_OUT_FAIL__</option></select></div>'
+        '</div>'
+        '<div id="runCustomWrap" class="v2-custom-wrap" hidden><label for="runCustomRoute">__V2_CUSTOM_L__</label><input id="runCustomRoute" type="text" maxlength="40" placeholder="__V2_CUSTOM_PH__"></div>'
+        '<div class="v2-log-foot"><p class="hint" id="logPreview" style="margin:0"></p><button type="button" class="btn btn-primary" id="logRunBtn">__V2_LOG_BTN__</button></div>'
+        '<p class="hint" id="logNote" role="status" style="margin:6px 0 0"></p>'
+        '</div>'
         '</section></div>'
         '<p class="hint">%s</p></div>'
+        '<section class="v2-analytics" id="analytics" aria-labelledby="v2AnalyticsHeading">'
+        '<div class="v2-an-head">'
+        '<div><p class="v2-eyebrow">__V2_EYEBROW__</p><h2 id="v2AnalyticsHeading">__V2_AN_H__</h2><p class="hint" style="margin:4px 0 0">__V2_AN_SUB__</p></div>'
+        '<div class="v2-tabs" role="tablist">'
+        '<button type="button" role="tab" class="v2-tab active" data-v2tab="routes" aria-selected="true">__V2_TAB_ROUTES__</button>'
+        '<button type="button" role="tab" class="v2-tab" data-v2tab="history" aria-selected="false">__V2_TAB_HIST__ <span class="v2-badge" id="runsCountBadge">0</span></button>'
+        '</div></div>'
+        '<div id="demoBanner" class="v2-demo-banner" hidden><span>__V2_DEMO_NOTE__</span><button type="button" class="btn btn-ghost" id="clearDemoBtn">__V2_DEMO_CLEAR__</button></div>'
+        '<div class="v2-kpis">'
+        '<div class="v2-kpi"><em>__V2_KPI_NET__</em><strong id="kpiTotalNet">0</strong><span id="kpiNetSub">__V2_CASH_UNIT__</span></div>'
+        '<div class="v2-kpi"><em>__V2_KPI_RATE__</em><strong id="kpiRateHr" class="v2-accent">0</strong><span id="kpiRateSub">__V2_PER_HR__</span></div>'
+        '<div class="v2-kpi"><em>__V2_KPI_RUNS__</em><strong id="kpiRunCount">0</strong><span id="kpiTotalTime">0 min</span></div>'
+        '<div class="v2-kpi"><em>__V2_KPI_SUCC__</em><strong id="kpiSuccessRate">—</strong><span id="kpiWinLoss">—</span></div>'
+        '</div>'
+        '<div id="v2PanelRoutes" class="v2-panel">'
+        '<div id="routesEmpty" class="v2-empty"><p>__V2_EMPTY_P__</p><button type="button" class="btn btn-secondary" id="loadDemoBtn">__V2_DEMO_BTN__</button></div>'
+        '<div id="routesList" class="v2-bars"></div>'
+        '</div>'
+        '<div id="v2PanelHistory" class="v2-panel" hidden>'
+        '<div id="historyEmpty" class="v2-empty"><p>__V2_EMPTY_H__</p></div>'
+        '<div id="historyTableWrap" class="v2-table-wrap" hidden><table class="v2-table"><thead><tr><th>__V2_TH_ROUTE__</th><th>__V2_TH_TIME__</th><th>__V2_TH_OUT__</th><th class="num">__V2_TH_NET__</th><th class="num">__V2_TH_RATE__</th><th></th></tr></thead><tbody id="runsTbody"></tbody></table></div>'
+        '<div class="v2-hist-actions">'
+        '<button type="button" class="btn btn-secondary" id="exportRunsCsv">__V2_EXPORT_RUNS__</button>'
+        '<button type="button" class="btn btn-ghost" id="clearRunsBtn">__V2_CLEAR_RUNS__</button>'
+        '</div>'
+        '</div>'
+        '<div class="v2-jail-card" id="jailLinkBox">'
+        '<div><strong id="jailPaceTitle">__V2_JAIL_TITLE__</strong><p id="jailPaceSub" class="hint" style="margin:4px 0 0">__V2_JAIL_EMPTY__</p></div>'
+        '<a id="sendToJailBtn" class="btn btn-primary" href="__V2_JAIL_HREF__">__V2_JAIL_BTN__</a>'
+        '</div>'
+        '</section>'
         '<div class="note-box"><h2>%s</h2><p>%s</p>'
         '<p class="hint" id="dataMeta"></p>'
         '<div class="actions">'
@@ -1155,9 +1446,216 @@ def profit_page(lang):
             "dataMetaOff": "Ограниченная встроенная подборка.",
             "customSource": "Свой предмет",
         }
+    v2_css = (
+        '<style>'
+        '.v2-log-box{margin-top:20px;padding:16px 18px;border:1px solid #FECDD3;background:#FFF5F6;border-radius:14px}'
+        '.v2-log-box h3{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--ink)}'
+        '.v2-log-grid{display:grid;grid-template-columns:1.2fr .7fr 1.1fr;gap:10px}'
+        '.v2-log-grid label,.v2-custom-wrap label{display:block;font-size:13px;font-weight:600;color:var(--body);margin-bottom:4px}'
+        '.v2-log-grid select,.v2-log-grid input,.v2-custom-wrap input{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:#FFF;color:var(--ink)}'
+        '.v2-custom-wrap{margin-top:10px}'
+        '.v2-log-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}'
+        '.v2-analytics{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl,18px);box-shadow:var(--shadow);padding:24px 26px;margin:24px 0}'
+        '.v2-an-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}'
+        '.v2-eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E11D48;margin:0 0 4px}'
+        '.v2-an-head h2{margin:0;font-size:clamp(20px,2.4vw,24px);color:var(--ink)}'
+        '.v2-tabs{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}'
+        '.v2-tab{border:0;background:transparent;color:var(--body);font-size:14px;font-weight:600;padding:8px 14px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}'
+        '.v2-tab.active{background:#FFF;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.08)}'
+        '.v2-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#FFF1F2;color:#BE123C;font-size:12px;font-weight:700}'
+        '.v2-demo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:16px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:14px}'
+        '.v2-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}'
+        '.v2-kpi{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}'
+        '.v2-kpi em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}'
+        '.v2-kpi strong{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:800;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}'
+        '.v2-kpi strong.v2-accent{color:#E11D48}'
+        '.v2-kpi span{display:block;font-size:13px;color:var(--muted)}'
+        '.v2-empty{text-align:center;padding:24px 16px;border:1px dashed var(--line-strong);border-radius:12px;background:var(--paper-2)}'
+        '.v2-empty p{margin:0 0 12px;color:var(--body);font-size:15px}'
+        '.v2-bars{display:grid;gap:12px}'
+        '.v2-bar-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}'
+        '.v2-bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}'
+        '.v2-bar-name{font-weight:700;color:var(--ink);font-size:15px}'
+        '.v2-bar-meta{font-size:13px;color:var(--muted)}'
+        '.v2-bar-val{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}'
+        '.v2-bar-val.neg{color:#DC2626}'
+        '.v2-bar-track{height:10px;border-radius:999px;background:#E2E8F0;overflow:hidden}'
+        '.v2-bar-fill{height:100%;border-radius:999px;background:#0D9488;transition:width .25s ease}'
+        '.v2-bar-fill.top{background:#E11D48}'
+        '.v2-bar-fill.neg{background:#DC2626}'
+        '.v2-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}'
+        '.v2-table{width:100%;border-collapse:collapse;font-size:14.5px}'
+        '.v2-table th,.v2-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}'
+        '.v2-table th{background:var(--paper-2);font-size:13px;font-weight:700;color:var(--muted)}'
+        '.v2-table tr:last-child td{border-bottom:0}'
+        '.v2-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}'
+        '.v2-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}'
+        '.v2-pill.ok{background:#CCFBF1;color:#0F766E}'
+        '.v2-pill.fail{background:#FFE4E6;color:#BE123C}'
+        '.v2-hist-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}'
+        '.v2-jail-card{margin-top:20px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#FFF1F2 0%,#F0FDFA 100%);border:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}'
+        '.v2-jail-card strong{font-size:16px;color:var(--ink)}'
+        '@media(max-width:780px){.v2-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-log-grid{grid-template-columns:1fr}}'
+        '</style>'
+    )
+    if lang == "en":
+        v2_routes = [
+            ("Bank Heist", "Bank Heist"),
+            ("Jewelry Store", "Jewelry Store"),
+            ("Cargo Run", "Cargo Run"),
+            ("Store Runs", "Store Runs"),
+            ("Police Shift", "Police Shift"),
+            ("Grow Room", "Grow Room"),
+            ("custom", "Custom route…"),
+        ]
+        v2_rep = {
+            "__V2_LOG_H__": "Log this run to your history",
+            "__V2_ROUTE_L__": "Route / location",
+            "__V2_MINS_L__": "Duration (min)",
+            "__V2_OUTCOME_L__": "Extraction",
+            "__V2_OUT_OK__": "Extracted (Success)",
+            "__V2_OUT_FAIL__": "Failed / Busted (Loss)",
+            "__V2_CUSTOM_L__": "Custom route name",
+            "__V2_CUSTOM_PH__": "e.g., Harbor Warehouse, Solo Vault",
+            "__V2_LOG_BTN__": "Save run to history",
+            "__V2_EYEBROW__": "PERSONAL TRACKER · LOCAL STORAGE",
+            "__V2_AN_H__": "Loot & Profit Analytics",
+            "__V2_AN_SUB__": "Rank your real net cash/hr across routes — failed extractions and gear losses are included automatically.",
+            "__V2_TAB_ROUTES__": "Route Analysis",
+            "__V2_TAB_HIST__": "Run History",
+            "__V2_DEMO_NOTE__": "Showing illustrative sample runs (not official game benchmarks). Log your own run or clear anytime.",
+            "__V2_DEMO_CLEAR__": "Clear demo",
+            "__V2_KPI_NET__": "Total Net Profit",
+            "__V2_CASH_UNIT__": "cash (net)",
+            "__V2_KPI_RATE__": "Real Profit / Hour",
+            "__V2_PER_HR__": "cash / hr",
+            "__V2_KPI_RUNS__": "Recorded Runs",
+            "__V2_KPI_SUCC__": "Extraction Rate",
+            "__V2_EMPTY_P__": "No runs logged yet. Build a haul above and click “Save run to history” to see your real profit/hr by route.",
+            "__V2_DEMO_BTN__": "Load 4 sample demo runs",
+            "__V2_EMPTY_H__": "Your logged runs will appear here with duration, outcome, net profit, and hourly rate.",
+            "__V2_TH_ROUTE__": "Route",
+            "__V2_TH_TIME__": "Time",
+            "__V2_TH_OUT__": "Outcome",
+            "__V2_TH_NET__": "Net Profit",
+            "__V2_TH_RATE__": "Cash / hr",
+            "__V2_EXPORT_RUNS__": "Export history CSV",
+            "__V2_CLEAR_RUNS__": "Clear history",
+            "__V2_JAIL_TITLE__": "Jail Time & Authority Goal Linkage",
+            "__V2_JAIL_EMPTY__": "Log at least one profitable run to pass your real cash/hr straight into the Jail Time Calculator ($500,000 = +1 yr).",
+            "__V2_JAIL_HREF__": "/rob-run/jail-time-authority-calculator/",
+            "__V2_JAIL_BTN__": "Open Jail Time Calculator →",
+        }
+        strings.update({
+            "v2JailBase": "/rob-run/jail-time-authority-calculator/",
+            "v2NeedHaul": "Add at least one loot item first, or switch Extraction to Failed to log a lost run.",
+            "v2NeedCustomRoute": "Enter a custom route name.",
+            "v2NeedMins": "Enter a run duration between 1 and 600 minutes.",
+            "v2Logged": "Run saved to your browser history.",
+            "v2PrevOk": "Will log: {net} cash · {m} min ({rate}/hr){split}",
+            "v2PrevFail": "Failed run: {net} cash (gear & costs lost) · {m} min{split}",
+            "v2SplitTag": " · 1/{s} squad share",
+            "v2Ok": "Extracted",
+            "v2Fail": "Failed",
+            "v2RunsMeta": "{n} run(s) · {succ}% extracted · {m} min",
+            "v2WinLoss": "{ok} extracted · {fail} failed",
+            "v2ConfirmClear": "Click again to confirm",
+            "v2ClearBtn": "Clear history",
+            "v2Cleared": "Run history cleared.",
+            "v2NoRunsExport": "No runs to export yet.",
+            "v2JailBtnReady": "Send my {rate}/hr to Jail Time Calculator →",
+            "v2JailBtnDefault": "Open Jail Time Calculator →",
+            "v2JailPace": "Your real pace: {rate} cash/hr ({yrs} yrs/hr). Send this to the Jail Time Calculator to see exact hours & wipes to your next Authority unlock or 500-yr Restricted Server.",
+            "v2JailEmpty": "Log at least one profitable run to pass your real cash/hr straight into the Jail Time Calculator ($500,000 = +1 yr).",
+            "v2DemoRuns": [
+                {"route": "Bank Heist", "mins": 32, "ok": True, "net": 256000, "costs": 35000, "items": 9, "split": 1, "demo": True},
+                {"route": "Jewelry Store", "mins": 18, "ok": True, "net": 105000, "costs": 15000, "items": 6, "split": 1, "demo": True},
+                {"route": "Cargo Run", "mins": 25, "ok": True, "net": 100000, "costs": 12000, "items": 4, "split": 1, "demo": True},
+                {"route": "Bank Heist", "mins": 15, "ok": False, "net": -35000, "costs": 35000, "items": 0, "split": 1, "demo": True},
+            ],
+        })
+    else:
+        v2_routes = [
+            ("Ограбление банка", "Ограбление банка"),
+            ("Ювелирный магазин", "Ювелирный магазин"),
+            ("Перевозка груза", "Перевозка груза"),
+            ("Ограбления магазинов", "Ограбления магазинов"),
+            ("Смена в полиции", "Смена в полиции"),
+            ("Гроурум", "Гроурум"),
+            ("custom", "Свой маршрут…"),
+        ]
+        v2_rep = {
+            "__V2_LOG_H__": "Записать этот забег в историю",
+            "__V2_ROUTE_L__": "Маршрут / локация",
+            "__V2_MINS_L__": "Время (мин)",
+            "__V2_OUTCOME_L__": "Исход",
+            "__V2_OUT_OK__": "Успешная эвакуация",
+            "__V2_OUT_FAIL__": "Провал / Арест (убыток)",
+            "__V2_CUSTOM_L__": "Название своего маршрута",
+            "__V2_CUSTOM_PH__": "например, Склад в порту, Соло-сейф",
+            "__V2_LOG_BTN__": "Сохранить забег",
+            "__V2_EYEBROW__": "ЛИЧНЫЙ ТРЕКЕР · ЛОКАЛЬНО В БРАУЗЕРЕ",
+            "__V2_AN_H__": "Аналитика добычи и доходности",
+            "__V2_AN_SUB__": "Рейтинг вашей реальной чистой прибыли в час по маршрутам — проваленные забеги и потеря снаряжения учитываются автоматически.",
+            "__V2_TAB_ROUTES__": "Анализ маршрутов",
+            "__V2_TAB_HIST__": "История забегов",
+            "__V2_DEMO_NOTE__": "Показаны демонстрационные примеры (не игровые бенчмарки). Запишите свой забег или очистите список.",
+            "__V2_DEMO_CLEAR__": "Очистить демо",
+            "__V2_KPI_NET__": "Общая чистая прибыль",
+            "__V2_CASH_UNIT__": "денег (чистыми)",
+            "__V2_KPI_RATE__": "Реальный доход / час",
+            "__V2_PER_HR__": "денег / ч",
+            "__V2_KPI_RUNS__": "Записано забегов",
+            "__V2_KPI_SUCC__": "Успешность",
+            "__V2_EMPTY_P__": "Забегов пока нет. Соберите добычу выше и нажмите «Сохранить забег», чтобы увидеть реальный доход в час по маршрутам.",
+            "__V2_DEMO_BTN__": "Загрузить 4 демо-забега",
+            "__V2_EMPTY_H__": "Здесь появятся ваши забеги: маршрут, время, исход, чистая прибыль и доход в час.",
+            "__V2_TH_ROUTE__": "Маршрут",
+            "__V2_TH_TIME__": "Время",
+            "__V2_TH_OUT__": "Исход",
+            "__V2_TH_NET__": "Чистая прибыль",
+            "__V2_TH_RATE__": "Доход / ч",
+            "__V2_EXPORT_RUNS__": "Экспорт истории CSV",
+            "__V2_CLEAR_RUNS__": "Очистить историю",
+            "__V2_JAIL_TITLE__": "Связка с калькулятором тюремного срока",
+            "__V2_JAIL_EMPTY__": "Запишите хотя бы один прибыльный забег, чтобы передать реальный доход/час в калькулятор срока ($500 000 = +1 год).",
+            "__V2_JAIL_HREF__": "/ru/rob-run/jail-time-authority-calculator/",
+            "__V2_JAIL_BTN__": "Открыть калькулятор срока →",
+        }
+        strings.update({
+            "v2JailBase": "/ru/rob-run/jail-time-authority-calculator/",
+            "v2NeedHaul": "Сначала добавьте хотя бы один предмет или переключите исход на «Провал».",
+            "v2NeedCustomRoute": "Введите название маршрута.",
+            "v2NeedMins": "Укажите длительность забега от 1 до 600 минут.",
+            "v2Logged": "Забег сохранён в истории браузера.",
+            "v2PrevOk": "Будет записано: {net} · {m} мин ({rate}/ч){split}",
+            "v2PrevFail": "Провал: {net} (потери на снаряжение) · {m} мин{split}",
+            "v2SplitTag": " · доля 1/{s}",
+            "v2Ok": "Успех",
+            "v2Fail": "Провал",
+            "v2RunsMeta": "{n} забег(ов) · {succ}% успех · {m} мин",
+            "v2WinLoss": "{ok} успех · {fail} провал",
+            "v2ConfirmClear": "Нажмите ещё раз для очистки",
+            "v2ClearBtn": "Очистить историю",
+            "v2Cleared": "История забегов очищена.",
+            "v2NoRunsExport": "Пока нет забегов для экспорта.",
+            "v2JailBtnReady": "Передать {rate}/ч в калькулятор срока →",
+            "v2JailBtnDefault": "Открыть калькулятор срока →",
+            "v2JailPace": "Ваш реальный темп: {rate} / ч ({yrs} лет/ч). Передайте эту скорость в калькулятор срока, чтобы увидеть точные часы и вайпы до следующей разблокировки или 500 лет.",
+            "v2JailEmpty": "Запишите хотя бы один прибыльный забег, чтобы передать реальный доход/час в калькулятор срока ($500 000 = +1 год).",
+            "v2DemoRuns": [
+                {"route": "Ограбление банка", "mins": 32, "ok": True, "net": 256000, "costs": 35000, "items": 9, "split": 1, "demo": True},
+                {"route": "Ювелирный магазин", "mins": 18, "ok": True, "net": 105000, "costs": 15000, "items": 6, "split": 1, "demo": True},
+                {"route": "Перевозка груза", "mins": 25, "ok": True, "net": 100000, "costs": 12000, "items": 4, "split": 1, "demo": True},
+                {"route": "Ограбление банка", "mins": 15, "ok": False, "net": -35000, "costs": 35000, "items": 0, "split": 1, "demo": True},
+            ],
+        })
+    v2_rep["__V2_ROUTE_OPTS__"] = "".join('<option value="%s">%s</option>' % (v, lbl) for v, lbl in v2_routes)
+    for k, v in v2_rep.items():
+        body = body.replace(k, v)
     js = PROFIT_JS.replace("__STR__", json.dumps(strings, ensure_ascii=False))
     js = js.replace("__OFFLINE__", json.dumps(_profit_offline(), ensure_ascii=False))
-    return tool_page(lang, "loot-profit-calculator", c["title"], c["desc"], body + js, c["h1"])
+    return tool_page(lang, "loot-profit-calculator", c["title"], c["desc"], v2_css + body + js, c["h1"])
 
 # ---------------------------------------------------------------- squad split
 SPLIT = {

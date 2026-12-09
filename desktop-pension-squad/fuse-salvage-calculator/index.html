@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DPS fusion calculator: fuse vs salvage odds — BuffForge</title>
-<meta name="description" content="Free Desktop Pension Squad fusion calculator. The odds table is a pre-v1.0.8 extract. Official v1.0.8 raised two brackets and did not publish a new table. Current notes are v1.0.9. Soul prices stay unknown.">
+<title>DPS Fusion Calculator v1.0.9: Fuse Odds, Upgrade Planner &amp; Salvage — BuffForge</title>
+<meta name="description" content="Updated Desktop Pension Squad fusion calculator (v1.0.9, build 27112704). Check all 10 level brackets, compare pre-v1.0.8 vs v1.0.9 odds (80% Epic→Legendary, 50% Legendary→Immortal), plan items needed for 90%/95%/99% success, and compare Soul salvage.">
 <link rel="canonical" href="https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/">
-<meta property="og:title" content="DPS fusion calculator: fuse vs salvage odds — BuffForge">
-<meta property="og:description" content="Free Desktop Pension Squad fusion calculator. The odds table is a pre-v1.0.8 extract. Official v1.0.8 raised two brackets and did not publish a new table. Current notes are v1.0.9. Soul prices stay unknown.">
+<meta property="og:title" content="DPS Fusion Calculator v1.0.9: Fuse Odds, Upgrade Planner &amp; Salvage — BuffForge">
+<meta property="og:description" content="Updated Desktop Pension Squad fusion calculator (v1.0.9, build 27112704). Check all 10 level brackets, compare pre-v1.0.8 vs v1.0.9 odds (80% Epic→Legendary, 50% Legendary→Immortal), plan items needed for 90%/95%/99% success, and compare Soul salvage.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuffForge">
 <meta property="og:url" content="https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/">
@@ -18,8 +18,8 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DPS fusion calculator: fuse vs salvage odds — BuffForge">
-<meta name="twitter:description" content="Free Desktop Pension Squad fusion calculator. The odds table is a pre-v1.0.8 extract. Official v1.0.8 raised two brackets and did not publish a new table. Current notes are v1.0.9. Soul prices stay unknown.">
+<meta name="twitter:title" content="DPS Fusion Calculator v1.0.9: Fuse Odds, Upgrade Planner &amp; Salvage — BuffForge">
+<meta name="twitter:description" content="Updated Desktop Pension Squad fusion calculator (v1.0.9, build 27112704). Check all 10 level brackets, compare pre-v1.0.8 vs v1.0.9 odds (80% Epic→Legendary, 50% Legendary→Immortal), plan items needed for 90%/95%/99% success, and compare Soul salvage.">
 <meta name="twitter:image" content="https://buffforge.com/assets/og.png">
 <meta name="twitter:image:alt" content="BuffForge">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -30,7 +30,7 @@
 <link rel="alternate" hreflang="en" href="https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/">
 <link rel="alternate" hreflang="ru" href="https://buffforge.com/ru/desktop-pension-squad/fuse-salvage-calculator/">
 <link rel="alternate" hreflang="x-default" href="https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "DPS fusion calculator: fuse vs salvage odds — BuffForge", "url": "https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/", "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://buffforge.com/"}, {"@type": "ListItem", "position": 2, "name": "Desktop Pension Squad", "item": "https://buffforge.com/desktop-pension-squad/"}, {"@type": "ListItem", "position": 3, "name": "Fuse or Salvage Calculator", "item": "https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "DPS Fusion Calculator v1.0.9: Fuse Odds, Upgrade Planner & Salvage — BuffForge", "url": "https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/", "inLanguage": "en", "description": "Updated Desktop Pension Squad fusion calculator (v1.0.9, build 27112704). Check all 10 level brackets, compare pre-v1.0.8 vs v1.0.9 odds (80% Epic→Legendary, 50% Legendary→Immortal), plan items needed for 90%/95%/99% success, and compare Soul salvage.", "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://buffforge.com/"}, {"@type": "ListItem", "position": 2, "name": "Desktop Pension Squad", "item": "https://buffforge.com/desktop-pension-squad/"}, {"@type": "ListItem", "position": 3, "name": "Fuse or Salvage Calculator", "item": "https://buffforge.com/desktop-pension-squad/fuse-salvage-calculator/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What changed in the v1.0.9 fusion odds?", "acceptedAnswer": {"@type": "Answer", "text": "Compared to the pre-v1.0.8 table (build 26611958), Epic→Legendary fusion odds jumped from 49.88% to 80.00% (or 80.25% in Lv. 10–20 where Immortal cannot roll), and Legendary→Immortal jumped from 33.28% to 50.00% (50.17% in Lv. 20–30). Great Success chances (0.25% Immortal, 0.17% Ascendant, etc.) and all other rarities stayed unchanged in client build 27112704."}}, {"@type": "Question", "name": "How does the Upgrade Planner calculate items needed?", "acceptedAnswer": {"@type": "Answer", "text": "Given per-fusion probability p of hitting your target rarity or higher, the minimum number of independent fusions to reach confidence C (such as 90%, 95%, or 99%) is ceil(ln(1 − C) / ln(1 − p)), requiring 9 items per fusion. It does not recycle failed/returned items and assumes no pity."}}, {"@type": "Question", "name": "How does fusion work in Desktop Pension Squad?", "acceptedAnswer": {"@type": "Answer", "text": "Fill nine Workshop cube slots with unequipped items of one category, one rarity, and a required level inside the chosen bracket. All nine are consumed and one item comes out from the recipe’s list. Each bracket unlocks based on your highest-level hero (the Workshop has no separate level of its own). Source: DPSquad Wiki / Workshop."}}, {"@type": "Question", "name": "Where do these odds come from?", "acceptedAnswer": {"@type": "Answer", "text": "All 10 level brackets were transcribed directly from the DPSquad Wiki Workshop page for game client v1.0.9, Steam build 27112704 (read 9 Dec 2026). Historical pre-v1.0.8 comparison values come from client v1.0.2, build 26611958. Listed rounded percentages are normalized so one roll sums to 100%."}}, {"@type": "Question", "name": "When does salvaging make sense?", "acceptedAnswer": {"@type": "Answer", "text": "Salvaging converts 1–9 unequipped items into Soul equal to their sell prices. Fusing only wins on raw Soul if expected output sell value exceeds 9× the input sell price. Even when direct salvage pays more Soul, fusing can still be worthwhile when you need the higher-rarity item itself."}}]}]</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   (function () {
@@ -46,213 +46,54 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav"><a class="logo" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bfg)"/><path d="M16 6.2 21.6 11.4h-3.4v2.4H24v2.6h-4.4l-.8 7.4h-5.6l-.8-7.4H8v-2.6h5.8v-2.4h-3.4L16 6.2z" fill="#FFFFFF"/></svg><span class="word">BuffForge</span></a><nav class="site-nav" aria-label="Primary"><details class="navdrop"><summary>Games<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><div class="drop"><a href="/desktop-pension-squad/"><span class="dot dot-dps"></span>Desktop Pension Squad</a><a href="/aion-2/"><span class="dot dot-aion"></span>AION 2</a><a href="/gta-6/"><span class="dot dot-gta"></span>GTA 6</a><a href="/rob-run/"><span class="dot dot-rob"></span>ROB RUN</a><a href="/path-of-exile-2/"><span class="dot dot-poe"></span>Path of Exile 2</a><a href="/dawn-of-war-4/"><span class="dot dot-poe"></span>Dawn of War IV</a></div></details><a href="/about/">About</a><span class="lang"><a href="/desktop-pension-squad/fuse-salvage-calculator/" class="current" aria-current="true">English</a><a href="/ru/desktop-pension-squad/fuse-salvage-calculator/" >Русский</a></span></nav></div></header>
-<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/desktop-pension-squad/">Desktop Pension Squad</a><span class="sep">›</span><span aria-current="page">Fuse or Salvage Calculator</span></nav>
-
-    <header class="tool-hero">
-      <p class="kicker">Desktop Pension Squad</p>
-      <h1>DPS fusion calculator: fuse odds vs salvage</h1>
-      <p class="lede">Nine items of the same category and rarity go into the Workshop cube and one comes out. This calculator uses the listed fuse odds for every level bracket, and — if you enter sell prices — compares expected Soul from fusing versus salvaging everything.</p>
-      <div class="data-banner">
-        <span class="source-pill">pre-v1.0.8 · build 26611958</span>
-        <span>Odds from <a href="https://dpsquad.wiki/workshop" rel="noopener noreferrer">DPSquad Wiki</a>. Historical table only, pre-v1.0.8: client v1.0.2, build 26611958, wiki read 12 Nov 2026. The same rows were still on the wiki’s v1.0.6 page, build 26804378, on 22 Nov 2026. Not a new extract, and not current official odds. Official notes are v1.0.9. v1.0.8 (3 Dec 2026) raised 9× Hero→Legendary by about 30 percentage points (around 60% higher) and 9× Legendary→Immortal by about 17 percentage points (around 50% higher). Great Success is unchanged. No full new table was published, so none is reconstructed here. Brackets the patch did not restate, including Epic Lv. 10–15, may be outdated. Soul prices are still unknown. Listed percentages are rounded, then scaled so one roll sums to 100%. <a href="#faq">Source notes</a>.</span>
-      </div>
-    </header>
-
-    <div class="calc" id="calc">
-      <form class="panel" id="calc-form" action="#" onsubmit="return false;">
-        <div class="panel-title">
-          <h2>Your batch</h2>
-        </div>
-        <div class="fields">
-          <div class="field">
-            <label for="bracket">Level bracket</label>
-            <div class="select-wrap">
-              <select id="bracket" name="bracket"></select>
-            </div>
-            <p class="field-help" id="cube-level"></p>
-          </div>
-          <div class="field">
-            <label for="rarity">Input rarity</label>
-            <div class="select-wrap">
-              <select id="rarity" name="rarity"></select>
-            </div>
-            <p class="field-help">All nine items must share this rarity, one category, and this bracket. Unequip them first.</p>
-          </div>
-          <div class="field">
-            <label for="stock">How many items you have</label>
-            <input type="number" id="stock" name="stock" min="0" max="900000000" step="1" inputmode="numeric" value="90">
-            <div class="presets" role="group" aria-label="Quick counts">
-              <button type="button" class="preset-btn" data-stock="9">9 · one fuse</button>
-              <button type="button" class="preset-btn" data-stock="27">27</button>
-              <button type="button" class="preset-btn" data-stock="90">90</button>
-              <button type="button" class="preset-btn" data-stock="180">180</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="target">Target rarity</label>
-            <div class="select-wrap">
-              <select id="target" name="target"></select>
-            </div>
-            <p class="field-help">Chance of this rarity or higher, in the fusions your stock allows.</p>
-          </div>
-        </div>
-        <p class="caveat" id="recipe-caveat" hidden></p>
-        <div class="actions">
-          <button type="button" class="btn btn-secondary" id="reset" style="height:40px;padding:0 16px;font-size:var(--fs-small)">Reset</button>
-          <button type="button" class="btn btn-ghost" id="copy-summary">Copy results</button>
-        </div>
-        <p class="sr-status" id="action-status" role="status" aria-live="polite"></p>
-      </form>
-
-      <div class="panel" aria-live="polite">
-        <div class="panel-title">
-          <h2>Results</h2>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <em>Complete fusions</em>
-            <strong id="fusion-count">—</strong>
-            <span><span id="leftover-count">0</span> leftover items</span>
-          </div>
-          <div class="stat">
-            <em>Expected hits</em>
-            <strong id="expected-count">—</strong>
-            <span>Average target-or-better items</span>
-          </div>
-        </div>
-        <div class="chance-block">
-          <div class="chance-ring" id="chance-circle" aria-hidden="true"><b id="target-chance">—</b></div>
-          <div class="chance-copy">
-            <strong>At least one target hit</strong>
-            <p id="target-caption">Set a batch to see the chance.</p>
-          </div>
-        </div>
-        <h3 class="sec-label" style="margin-bottom:10px">Possible outcomes</h3>
-        <div class="outcomes" id="outcomes"></div>
-        <p class="field-help" id="probability-footnote" style="margin:10px 0 16px"></p>
-        <h3 class="sec-label" style="margin-bottom:8px">Chance over more fusions</h3>
-        <div class="curve" id="chance-curve"></div>
-
-        <details class="soul-box">
-          <summary>Optional: compare Soul (enter sell prices)</summary>
-          <p class="field-help" style="margin-bottom:10px">Salvage pays the item’s sell price in Soul. There is no single official “Soul table” — leave fields blank if you don’t know. Blank is unknown, not zero.</p>
-          <div class="field" style="margin-bottom:10px">
-            <label for="input-soul">Soul per input item</label>
-            <input type="number" id="input-soul" min="0" step="any" inputmode="decimal" placeholder="Sell price">
-          </div>
-          <div class="value-grid" id="outcome-values"></div>
-          <div class="comparison">
-            <div class="comparison-box">
-              <em>Salvage all</em>
-              <strong id="salvage-total">Enter input value</strong>
-            </div>
-            <div class="comparison-box">
-              <em>Fuse, then salvage</em>
-              <strong id="fuse-total">Enter output values</strong>
-            </div>
-            <div class="comparison-box">
-              <em>Difference</em>
-              <strong id="value-diff">—</strong>
-            </div>
-          </div>
-          <div class="decision" id="decision">
-            <span class="decision-icon" aria-hidden="true">i</span>
-            <div>Enter the input Soul value and every outcome’s Soul value for a comparison. Usefulness and Steam market prices are not included.</div>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <section class="faq" id="faq" style="padding-top:0">
-      <p class="sec-label">Questions</p>
-      <h2>FAQ</h2>
-      <details>
-        <summary><h3>How does fusion work?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary>
-        <p>Fill nine cube slots with unequipped items of one category, one rarity, and a required level inside the chosen bracket. They are consumed; one item comes out, drawn from the recipe’s list. Only category, rarity and bracket matter — not the items’ own tier or stats. Higher brackets need a higher Cube level. Source: DPSquad Wiki / Workshop.</p>
-      </details>
-      <details>
-        <summary><h3>Where do these odds come from?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary>
-        <p>They were transcribed from the DPSquad Wiki Workshop table for game client build 26611958 (v1.0.2), read 12 Nov 2026. On 22 Nov 2026 the same rows were still on that page, which cites build 26804378 (v1.0.6). This calculator was not re-extracted. The figures are the game’s own rounded percentages from before v1.0.8; we normalize them so a roll sums to 100%. We never invent a row the source does not list. Official v1.0.8 notes (3 Dec 2026) raise 9× Hero→Legendary by about 30 percentage points and 9× Legendary→Immortal by about 17 percentage points, and leave Great Success unchanged. They do not publish a full table. Brackets they do not restate may be outdated. Current official notes are v1.0.9. Soul prices are still unknown.</p>
-      </details>
-      <details>
-        <summary><h3>When does salvaging make sense?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary>
-        <p>Salvage converts 1–9 unequipped items with a sell price into Soul equal to the sum of those prices. Fuse then salvage only “wins” on Soul if the expected output sell value beats nine times the input. Even when it does not, fusing can still be worth it if you want the higher-grade item itself. Soul comparison here is optional and uses only the prices you type.</p>
-      </details>
-      <details>
-        <summary><h3>How is the “at least one” chance calculated?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary>
-        <p>If each fusion has probability p of hitting the target or better, n complete fusions have chance 1 − (1 − p)<sup>n</sup> of at least one hit, assuming independent rolls and no pity. The wiki and a third-party demo-era write-up both say there is no pity. Expected hits are n × p.</p>
-      </details>
-    </section>
-
-    <section class="related">
-      <h2>More Desktop Pension Squad tools</h2>
-      <div class="related-grid">
-        <div class="rel">
-          <b>Craft (produce) odds calculator</b>
-          <span>Forgestone recipes and their grade distributions. Planned — the wiki already lists these tables.</span>
-          <div class="soon">PLANNED</div>
-        </div>
-        <a class="rel" href="/desktop-pension-squad/wiki/">
-          <b>Wiki search</b>
-          <span>Characters, skills, stages and which notes changed after v1.0.3. Fan wiki, not an official database. There is no engraving planner on this site.</span>
-        </a>
-        <div class="rel">
-          <b>Drop finder</b>
-          <span>Which stage chests can drop a given piece, by difficulty.</span>
-          <div class="soon">PLANNED</div>
-        </div>
-      </div>
-    </section>
-  </div></main><script>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/desktop-pension-squad/">Desktop Pension Squad</a><span class="sep">›</span><span aria-current="page">Fuse or Salvage Calculator</span></nav><style>.dps-diff{margin:16px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper-2)}.dps-diff.changed{border-color:#FECDD3;background:#FFF5F6}.dps-diff-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.dps-diff-hd strong{font-size:14px;color:var(--ink)}.dps-diff-pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FFE4E6;color:#BE123C}.dps-diff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dps-diff-card{background:#FFF;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.dps-diff-card em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-bottom:4px}.dps-diff-vals{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.dps-diff-old{font-size:14px;color:var(--muted);text-decoration:line-through}.dps-diff-new{font-size:18px;font-weight:800;color:#E11D48}.dps-diff-delta{font-size:12.5px;font-weight:700;color:#0F766E;background:#CCFBF1;padding:1px 6px;border-radius:6px}.dps-planner{margin:18px 0;padding:18px;border-radius:14px;border:1px solid #CBD5E1;background:linear-gradient(135deg,#FFFFFF 0%,#F8FAFC 100%)}.dps-pl-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E11D48;margin:0 0 4px}.dps-planner h3{margin:0 0 6px;font-size:18px;color:var(--ink)}.dps-pl-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.dps-pl-btn{border:1px solid var(--line-strong);background:#FFF;color:var(--body);font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer}.dps-pl-btn.active{background:#E11D48;border-color:#E11D48;color:#FFF}.dps-pl-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.dps-pl-kpi{background:#FFF;border:1px solid var(--line);border-radius:11px;padding:12px}.dps-pl-kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}.dps-pl-kpi strong{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:800;color:var(--ink);margin:2px 0;font-variant-numeric:tabular-nums}.dps-pl-kpi strong.accent{color:#E11D48}.dps-pl-kpi strong.teal{color:#0D9488}.dps-pl-kpi span{display:block;font-size:12px;color:var(--muted)}.dps-pl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}@media(max-width:600px){.dps-diff-grid,.dps-pl-kpis{grid-template-columns:1fr}}</style><header class="tool-hero"><p class="kicker">Desktop Pension Squad · Workshop v1.0.9</p><h1>DPS Fusion Calculator: v1.0.9 Odds, Upgrade Planner & Salvage</h1><p class="lede">Nine unequipped items of the same category, rarity, and level bracket fuse into one. Check verified v1.0.9 client odds across all 10 brackets, compare old vs. new patch rates, plan how many items you need for 90%/95%/99% confidence, or compare expected Soul.</p><div class="data-banner"><span class="source-pill">v1.0.9 · build 27112704</span><span>Verified against <a href="https://dpsquad.wiki/workshop" target="_blank" rel="noopener noreferrer">DPSquad Wiki</a> (game client <strong>v1.0.9, Steam build 27112704</strong>, read 9 Dec 2026). Includes the v1.0.8/v1.0.9 fusion buffs (Epic→Legendary raised to 80.00%/80.25%, Legendary→Immortal raised to 50.00%/50.17%) with live comparison against the pre-v1.0.8 table (build 26611958). Listed percentages are normalized so each roll sums to 100%. Soul salvage prices remain user-entered. <a href="#faq">Source notes</a>.</span></div></header><div class="calc" id="calc"><form class="panel" id="calc-form" action="#" onsubmit="return false;"><div class="panel-title"><h2>Your batch</h2></div><div class="fields"><div class="field"><label for="bracket">Level bracket</label><div class="select-wrap"><select id="bracket" name="bracket"></select></div><p class="field-help" id="cube-level"></p></div><div class="field"><label for="rarity">Input rarity</label><div class="select-wrap"><select id="rarity" name="rarity"></select></div><p class="field-help">All nine items must share this rarity, one category, and this bracket. Unequip them first.</p></div><div class="field"><label for="stock">How many items you have</label><input type="number" id="stock" name="stock" min="0" max="900000000" step="1" inputmode="numeric" value="90"><div class="presets" role="group" aria-label="Quick counts"><button type="button" class="preset-btn" data-stock="9">9 · one fuse</button><button type="button" class="preset-btn" data-stock="27">27</button><button type="button" class="preset-btn" data-stock="90">90</button><button type="button" class="preset-btn" data-stock="180">180</button></div></div><div class="field"><label for="target">Target rarity</label><div class="select-wrap"><select id="target" name="target"></select></div><p class="field-help">Chance of this rarity or higher across the fusions your stock allows.</p></div></div><p class="caveat" id="recipe-caveat" hidden></p><div class="actions"><button type="button" class="btn btn-secondary" id="reset" style="height:40px;padding:0 16px;font-size:var(--fs-small)">Reset</button><button type="button" class="btn btn-ghost" id="copy-summary">Copy results</button></div><p class="sr-status" id="action-status" role="status" aria-live="polite"></p></form><div class="panel" aria-live="polite"><div class="panel-title"><h2>Results</h2></div><div class="stats"><div class="stat"><em>Complete fusions</em><strong id="fusion-count">—</strong><span><span id="leftover-count">0</span> leftover items</span></div><div class="stat"><em>Expected hits</em><strong id="expected-count">—</strong><span>Average target-or-better items</span></div></div><div class="chance-block"><div class="chance-ring" id="chance-circle" aria-hidden="true"><b id="target-chance">—</b></div><div class="chance-copy"><strong>At least one target hit</strong><p id="target-caption">Set a batch to see the chance.</p></div></div><div id="version-diff" class="dps-diff" aria-label="v1.0.9 vs. pre-v1.0.8 odds"></div><div class="dps-planner" id="upgrade-planner"><p class="dps-pl-eyebrow">UPGRADE PLANNER</p><h3>How many items do I need?</h3><p class="field-help" style="margin:0">Pick your desired success probability for hitting your target rarity (or higher):</p><div class="dps-pl-pills" role="group" aria-label="How many items do I need?"><button type="button" class="dps-pl-btn" data-goal="0.5">50%</button><button type="button" class="dps-pl-btn" data-goal="0.8">80%</button><button type="button" class="dps-pl-btn" data-goal="0.9">90%</button><button type="button" class="dps-pl-btn active" data-goal="0.95">95%</button><button type="button" class="dps-pl-btn" data-goal="0.99">99%</button></div><div class="dps-pl-kpis"><div class="dps-pl-kpi"><em>Items needed</em><strong id="plan-items" class="accent">18</strong><span id="plan-items-sub"></span></div><div class="dps-pl-kpi"><em>Fusions</em><strong id="plan-fusions">2</strong><span id="plan-fusions-sub"></span></div><div class="dps-pl-kpi"><em>Actual chance</em><strong id="plan-actual" class="teal">96.10%</strong><span id="plan-actual-sub"></span></div></div><div class="dps-pl-foot"><p class="field-help" style="margin:0;flex:1;min-width:200px">Calculated for independent 9-item fusions without recycling outputs; no pity is modeled. High probability is not a guarantee.</p><button type="button" class="btn btn-secondary" id="plan-apply" style="height:36px;padding:0 14px;font-size:13.5px">Use this stock</button></div></div><h3 class="sec-label" style="margin-bottom:10px">Possible outcomes (v1.0.9)</h3><div class="outcomes" id="outcomes"></div><p class="field-help" id="probability-footnote" style="margin:10px 0 16px"></p><h3 class="sec-label" style="margin-bottom:8px">Chance over more fusions</h3><div class="curve" id="chance-curve"></div><details class="soul-box"><summary>Optional: compare Soul (enter sell prices)</summary><p class="field-help" style="margin-bottom:10px">Salvage pays the item’s sell price in Soul. There is no single official “Soul table” — leave fields blank if you don’t know. Blank is unknown, not zero.</p><div class="field" style="margin-bottom:10px"><label for="input-soul">Soul per input item</label><input type="number" id="input-soul" min="0" step="any" inputmode="decimal" placeholder="Sell price"></div><div class="value-grid" id="outcome-values"></div><div class="comparison"><div class="comparison-box"><em>Salvage all</em><strong id="salvage-total">Enter input value</strong></div><div class="comparison-box"><em>Fuse, then salvage</em><strong id="fuse-total">Enter output values</strong></div><div class="comparison-box"><em>Difference</em><strong id="value-diff">—</strong></div></div><div class="decision" id="decision"><span class="decision-icon" aria-hidden="true">i</span><div>Enter the input Soul value and every outcome’s Soul value for a comparison. Usefulness and Steam market prices are not included.</div></div></details></div></div><section class="faq" id="faq" style="padding-top:0"><p class="sec-label">Questions</p><h2>FAQ</h2><details open><summary><h3>What changed in the v1.0.9 fusion odds?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary><p>Compared to the pre-v1.0.8 table (build 26611958), Epic→Legendary fusion odds jumped from 49.88% to 80.00% (or 80.25% in Lv. 10–20 where Immortal cannot roll), and Legendary→Immortal jumped from 33.28% to 50.00% (50.17% in Lv. 20–30). Great Success chances (0.25% Immortal, 0.17% Ascendant, etc.) and all other rarities stayed unchanged in client build 27112704.</p></details><details><summary><h3>How does the Upgrade Planner calculate items needed?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary><p>Given per-fusion probability p of hitting your target rarity or higher, the minimum number of independent fusions to reach confidence C (such as 90%, 95%, or 99%) is ceil(ln(1 − C) / ln(1 − p)), requiring 9 items per fusion. It does not recycle failed/returned items and assumes no pity.</p></details><details><summary><h3>How does fusion work in Desktop Pension Squad?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary><p>Fill nine Workshop cube slots with unequipped items of one category, one rarity, and a required level inside the chosen bracket. All nine are consumed and one item comes out from the recipe’s list. Each bracket unlocks based on your highest-level hero (the Workshop has no separate level of its own). Source: DPSquad Wiki / Workshop.</p></details><details><summary><h3>Where do these odds come from?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary><p>All 10 level brackets were transcribed directly from the DPSquad Wiki Workshop page for game client v1.0.9, Steam build 27112704 (read 9 Dec 2026). Historical pre-v1.0.8 comparison values come from client v1.0.2, build 26611958. Listed rounded percentages are normalized so one roll sums to 100%.</p></details><details><summary><h3>When does salvaging make sense?</h3><span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1 6h10"/></svg></span></summary><p>Salvaging converts 1–9 unequipped items into Soul equal to their sell prices. Fusing only wins on raw Soul if expected output sell value exceeds 9× the input sell price. Even when direct salvage pays more Soul, fusing can still be worthwhile when you need the higher-rarity item itself.</p></details></section><section class="related"><h2>More Desktop Pension Squad tools</h2><div class="related-grid"><a class="rel" href="/desktop-pension-squad/wiki/"><b>Wiki search</b><span>Search characters, skills, gear, and stages across the DPSquad fan wiki extract.</span></a><a class="rel" href="/desktop-pension-squad/"><b>Desktop Pension Squad Hub</b><span>All DPS tools, version notes, and quick links in one place.</span></a></div></section></div></main>
+<script>
 (() => {
   'use strict';
-  /* Fusion recipes transcribed from https://dpsquad.wiki/workshop
-     Original source: "Game client, full game build 26611958 (read 2026-11-12)".
-     Cross-check 2026-11-22: dpsquad.wiki/workshop cites build 26804378 and the same Epic rows.
-     Not a new extract of build 26804378.
-     Values are the game's rounded listed percentages. Do not invent rows. */
-
+  const STR = {"locale": "en-US", "noCube": "No unlock level required for this first bracket.", "unlockHero": "Unlocks at Hero Lv. {lv}. Output tier: {tier}.", "note15": "This recipe is for Lv. 15 Legendary gear only, not every item in the Lv. 10–15 bracket.", "note30": "This recipe is for Lv. 30 Immortal gear only, not every item in the Lv. 20–30 bracket.", "note40": "This recipe is for Lv. 40 Ascendant gear only, not every item in the Lv. 30–40 bracket.", "note50": "This recipe is for Lv. 50 Primordial gear only, not every item in the Lv. 40–50 bracket.", "orHigher": "{g} or higher", "caption": "Chance of {target} or better in {n} {fw}. Per-roll chance: {p}.", "fuse1": "fusion", "fuseN": "fusions", "fuseShort1": "fuse", "fuseShortN": "fuses", "footnote": "{stock} input items → {n} complete nine-piece {fw}. Independent draws assumed; v1.0.9 odds normalized. No pity is modeled.", "expectedBatch": "Expected in this batch: {n}", "normalized": "normalized {p}", "diffChanged": "Updated in v1.0.8 / verified v1.0.9", "diffSame": "Unchanged from pre-v1.0.8 (verified identical in v1.0.9, build 27112704).", "diffOld": "Pre-v1.0.8", "diffNew": "v1.0.9", "diffSingle": "{from} → {to} (exact)", "diffTarget": "{target} or higher", "planItemsSub": "{n} × 9 items", "planFusionsSub": "independent rolls", "planActualSub": "at {goal}% target", "planApply": "Use {items} items in batch", "planImpossible": "Target cannot roll in this recipe.", "soulPer": "Soul per {g} output", "soulAria": "Soul salvage value of one {g} output item", "soulPh": "Sell price", "enterIn": "Enter input value", "enterOut": "Enter output values", "soulInit": "Enter the input Soul value and every outcome’s Soul value for a comparison. Blank fields are unknown, not zero. Item usefulness and Steam prices are excluded.", "soulFew": "Fewer than nine items: a fusion is not possible yet, so only salvage is modeled.", "soulEqual": "<strong>Equal expected Soul.</strong> Usefulness is not included — fuse if you want the higher-grade item.", "soulFuse": "<strong>Fusion leads by {d} expected Soul.</strong> This is an average, not a guarantee. Usefulness and Steam prices are excluded.", "soulSalvage": "<strong>Direct salvage leads by {d} Soul on average.</strong> Fusing may still be worthwhile if you want the higher-grade gear, not just Soul.", "resetDone": "Calculator reset.", "copied": "Results copied.", "copyFail": "Copy is blocked in this browser; select and copy the results manually.", "copyTitle": "DPS: Desktop Pension Squad — Fusion Calculator v1.0.9 (BuffForge)", "copySrc": "Source: dpsquad.wiki/workshop (game client v1.0.9, Steam build 27112704, read 9 Dec 2026). Independent rolls, no pity.", "listed": "{g}: {p} listed", "appliedPlan": "Set batch stock to {items} items ({n} fusions)."};
+  /* Verified fusion recipes from https://dpsquad.wiki/workshop
+     Client v1.0.9, Steam build 27112704 (read 2026-12-09).
+     Pre-v1.0.8 historical comparison table: client v1.0.2, build 26611958. */
   const grades = ['Common','Uncommon','Rare','Unique','Epic','Legendary','Immortal','Ascendant','Primordial','Mythic'];
   const colors = {
     Common:'#AEB8C9', Uncommon:'#83D59B', Rare:'#72A7FF', Unique:'#AE8DFF', Epic:'#D18DFF',
     Legendary:'#FFCD7B', Immortal:'#FF9279', Ascendant:'#90EBE2', Primordial:'#F9A5E8', Mythic:'#FAE8A3'
   };
   const brackets = [
-    {min:1,  label:'Lv. 1–5',   tier:'T1–2',  cube:null},
-    {min:5,  label:'Lv. 5–10',  tier:'T2–3',  cube:5},
-    {min:10, label:'Lv. 10–15', tier:'T3–4',  cube:10},
-    {min:15, label:'Lv. 15–20', tier:'T4–5',  cube:15},
-    {min:20, label:'Lv. 20–30', tier:'T5–6',  cube:20},
-    {min:30, label:'Lv. 30–40', tier:'T6–7',  cube:30},
-    {min:40, label:'Lv. 40–50', tier:'T7–8',  cube:40},
-    {min:50, label:'Lv. 50–65', tier:'T8–9',  cube:50},
-    {min:65, label:'Lv. 65–80', tier:'T9–10', cube:65},
-    {min:80, label:'Lv. 80+',   tier:'T10',   cube:80}
+    {min:1,  label:'Lv. 1–5',   tier:'T1–2',  hero:null},
+    {min:5,  label:'Lv. 5–10',  tier:'T2–3',  hero:5},
+    {min:10, label:'Lv. 10–15', tier:'T3–4',  hero:10},
+    {min:15, label:'Lv. 15–20', tier:'T4–5',  hero:15},
+    {min:20, label:'Lv. 20–30', tier:'T5–6',  hero:20},
+    {min:30, label:'Lv. 30–40', tier:'T6–7',  hero:30},
+    {min:40, label:'Lv. 40–50', tier:'T7–8',  hero:40},
+    {min:50, label:'Lv. 50–65', tier:'T8–9',  hero:50},
+    {min:65, label:'Lv. 65–80', tier:'T9–10', hero:65},
+    {min:80, label:'Lv. 80+',   tier:'T10',   hero:80}
   ];
 
-  /* Shared low-rarity rows (identical across every bracket on the wiki). */
   const LOW = {
     Common:   [['Uncommon',95.24],['Rare',4.76]],
     Uncommon: [['Rare',96.15],['Unique',3.85]],
     Rare:     [['Unique',97.56],['Epic',2.44]]
   };
 
-  function recipe(index, rarity) {
+  /* v1.0.9 (Steam build 27112704) verified table */
+  function recipeV109(index, rarity) {
     if (LOW[rarity]) return LOW[rarity];
     if (rarity === 'Unique') {
       return index < 2 ? [['Epic',100]] : [['Epic',99.01],['Legendary',0.99]];
     }
     if (rarity === 'Epic') {
-      if (index < 2)  return [['Epic',100]];
-      if (index === 2) return [['Epic',49.88],['Legendary',50.12]];
-      if (index === 3) return [['Epic',49.88],['Legendary',50.13]];
-      return [['Epic',49.88],['Legendary',49.88],['Immortal',0.25]];
+      if (index < 2) return [['Epic',100]];
+      if (index <= 3) return [['Epic',19.75],['Legendary',80.25]];
+      return [['Epic',19.75],['Legendary',80.00],['Immortal',0.25]];
     }
     if (rarity === 'Legendary') {
       if (index < 2) return [];
       if (index <= 3) return [['Legendary',100]];
-      if (index === 4) return [['Legendary',66.56],['Immortal',33.44]];
-      return [['Legendary',66.56],['Immortal',33.28],['Ascendant',0.17]];
+      if (index === 4) return [['Legendary',49.83],['Immortal',50.17]];
+      return [['Legendary',49.83],['Immortal',50.00],['Ascendant',0.17]];
     }
     if (rarity === 'Immortal') {
       if (index < 4) return [];
@@ -274,34 +115,46 @@
     return [];
   }
 
+  /* Pre-v1.0.8 (client v1.0.2, build 26611958) historical table for diff */
+  function recipeOld(index, rarity) {
+    if (rarity === 'Epic') {
+      if (index < 2) return [['Epic',100]];
+      if (index === 2) return [['Epic',49.88],['Legendary',50.12]];
+      if (index === 3) return [['Epic',49.88],['Legendary',50.13]];
+      return [['Epic',49.88],['Legendary',49.88],['Immortal',0.25]];
+    }
+    if (rarity === 'Legendary') {
+      if (index < 2) return [];
+      if (index <= 3) return [['Legendary',100]];
+      if (index === 4) return [['Legendary',66.56],['Immortal',33.44]];
+      return [['Legendary',66.56],['Immortal',33.28],['Ascendant',0.17]];
+    }
+    return recipeV109(index, rarity);
+  }
+
   function fixedLevelNote(index, rarity) {
-    if (index === 2 && rarity === 'Legendary')
-      return 'This recipe is for Lv. 15 Legendary gear only, not every item in the Lv. 10–15 bracket.';
-    if (index === 4 && rarity === 'Immortal')
-      return 'This recipe is for Lv. 30 Immortal gear only, not every item in the Lv. 20–30 bracket.';
-    if (index === 5 && rarity === 'Ascendant')
-      return 'This recipe is for Lv. 40 Ascendant gear only, not every item in the Lv. 30–40 bracket.';
-    if (index === 6 && rarity === 'Primordial')
-      return 'This recipe is for Lv. 50 Primordial gear only, not every item in the Lv. 40–50 bracket.';
+    if (index === 2 && rarity === 'Legendary') return STR.note15;
+    if (index === 4 && rarity === 'Immortal') return STR.note30;
+    if (index === 5 && rarity === 'Ascendant') return STR.note40;
+    if (index === 6 && rarity === 'Primordial') return STR.note50;
     return '';
   }
 
   const $ = id => document.getElementById(id);
-  const state = {values:{}};
+  const state = {values:{}, planGoal:0.95, lastPlanItems:18, lastPlanFusions:2};
   const defaultParams = {bracket:4, rarity:'Epic', stock:90, target:'Legendary'};
   const bracketEl = $('bracket'), rarityEl = $('rarity'), stockEl = $('stock'), targetEl = $('target');
 
-  const format = num => new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(num);
+  const format = num => new Intl.NumberFormat(STR.locale,{maximumFractionDigits:2}).format(num);
   const percent = num => num >= 99.995 ? '100%' : (num > 0 && num < .01 ? num.toFixed(3) + '%' : num.toFixed(2) + '%');
   const isNum = value => value !== '' && value !== null && Number.isFinite(Number(value)) && Number(value) >= 0;
   const clamp = (num,min,max) => Math.min(max, Math.max(min, num));
   const safeNum = value => clamp(Number(value) || 0, 0, 9e8);
 
   function raritiesFor(index) {
-    return grades.filter(g => recipe(index, g).length > 0);
+    return grades.filter(g => recipeV109(index, g).length > 0);
   }
 
-  /* Fill bracket select once. */
   bracketEl.replaceChildren(...brackets.map((b, i) => new Option(b.label + ' · ' + b.tier, String(i), false, i === defaultParams.bracket)));
 
   function refreshRarities(prefer) {
@@ -311,34 +164,94 @@
     refreshTargets();
   }
   function refreshTargets() {
-    const raw = recipe(+bracketEl.value, rarityEl.value);
+    const raw = recipeV109(+bracketEl.value, rarityEl.value);
     const current = targetEl.value;
     const names = raw.map(([g]) => g);
-    const selected = names.includes(current) ? current : (names.includes('Legendary') ? 'Legendary' : names[names.length - 1]);
-    targetEl.replaceChildren(...names.map(g => new Option(g + ' or higher', g, false, g === selected)));
+    const nextGrade = grades[grades.indexOf(rarityEl.value) + 1];
+    const selected = names.includes(current) ? current : (names.includes(nextGrade) ? nextGrade : names[names.length - 1]);
+    targetEl.replaceChildren(...names.map(g => new Option(STR.orHigher.replace('{g}', g), g, false, g === selected)));
     refreshValueFields();
   }
   function refreshValueFields() {
-    const entries = recipe(+bracketEl.value, rarityEl.value);
+    const entries = recipeV109(+bracketEl.value, rarityEl.value);
     const host = $('outcome-values');
     host.replaceChildren(...entries.map(([g]) => {
       const row = document.createElement('div');
       row.className = 'value-item';
       const text = document.createElement('span');
-      text.textContent = 'Soul per ' + g + ' output';
+      text.textContent = STR.soulPer.replace('{g}', g);
       const input = document.createElement('input');
       input.type = 'number'; input.min = '0'; input.step = 'any'; input.inputMode = 'decimal';
-      input.placeholder = 'Sell price'; input.id = 'value-' + g; input.dataset.grade = g;
-      input.setAttribute('aria-label', 'Soul salvage value of one ' + g + ' output item');
+      input.placeholder = STR.soulPh; input.id = 'value-' + g; input.dataset.grade = g;
+      input.setAttribute('aria-label', STR.soulAria.replace('{g}', g));
       if (state.values[g] !== undefined) input.value = state.values[g];
       row.append(text, input);
       return row;
     }));
   }
 
+  function renderVersionDiff(index, rarity, target, distNew) {
+    const box = $('version-diff');
+    const rawOld = recipeOld(index, rarity);
+    const sumOld = rawOld.reduce((a, v) => a + v[1], 0);
+    const distOld = rawOld.map(([grade, weight]) => ({grade, display: weight, prob: weight / sumOld}));
+    const changed = JSON.stringify(recipeV109(index, rarity)) !== JSON.stringify(rawOld);
+    if (!changed) {
+      box.className = 'dps-diff';
+      box.innerHTML = '<div class="dps-diff-hd" style="margin:0"><strong>' + STR.diffNew + ' vs ' + STR.diffOld + '</strong><span class="field-help" style="margin:0">' + STR.diffSame + '</span></div>';
+      return;
+    }
+    const targetIdx = grades.indexOf(target);
+    const pNew = distNew.reduce((acc, o) => acc + (grades.indexOf(o.grade) >= targetIdx ? o.prob : 0), 0) * 100;
+    const pOld = distOld.reduce((acc, o) => acc + (grades.indexOf(o.grade) >= targetIdx ? o.prob : 0), 0) * 100;
+    const exactNewRow = distNew.find(o => o.grade === target);
+    const exactOldRow = distOld.find(o => o.grade === target);
+    const exNew = exactNewRow ? exactNewRow.display : 0;
+    const exOld = exactOldRow ? exactOldRow.display : 0;
+    const dEx = exNew - exOld;
+    const dTgt = pNew - pOld;
+    box.className = 'dps-diff changed';
+    box.innerHTML =
+      '<div class="dps-diff-hd"><strong>' + STR.diffNew + ' vs ' + STR.diffOld + '</strong><span class="dps-diff-pill">' + STR.diffChanged + '</span></div>' +
+      '<div class="dps-diff-grid">' +
+        '<div class="dps-diff-card"><em>' + STR.diffSingle.replace('{from}', rarity).replace('{to}', target) + '</em>' +
+          '<div class="dps-diff-vals"><span class="dps-diff-old">' + percent(exOld) + '</span><span>→</span><span class="dps-diff-new">' + percent(exNew) + '</span>' +
+          (Math.abs(dEx) >= 0.01 ? '<span class="dps-diff-delta">' + (dEx > 0 ? '+' : '') + dEx.toFixed(2) + ' pp</span>' : '') + '</div></div>' +
+        '<div class="dps-diff-card"><em>' + STR.diffTarget.replace('{target}', target) + '</em>' +
+          '<div class="dps-diff-vals"><span class="dps-diff-old">' + percent(pOld) + '</span><span>→</span><span class="dps-diff-new">' + percent(pNew) + '</span>' +
+          (Math.abs(dTgt) >= 0.01 ? '<span class="dps-diff-delta">' + (dTgt > 0 ? '+' : '') + dTgt.toFixed(2) + ' pp</span>' : '') + '</div></div>' +
+      '</div>';
+  }
+
+  function renderPlanner(p) {
+    const goal = state.planGoal;
+    const itemsEl = $('plan-items'), fusEl = $('plan-fusions'), actEl = $('plan-actual');
+    const itemsSub = $('plan-items-sub'), fusSub = $('plan-fusions-sub'), actSub = $('plan-actual-sub');
+    const applyBtn = $('plan-apply');
+    if (p <= 0) {
+      itemsEl.textContent = '—'; fusEl.textContent = '—'; actEl.textContent = '0%';
+      itemsSub.textContent = STR.planImpossible; fusSub.textContent = ''; actSub.textContent = '';
+      applyBtn.hidden = true;
+      return;
+    }
+    const n = p >= 1 ? 1 : Math.max(1, Math.ceil(Math.log(1 - goal) / Math.log(1 - p)));
+    const items = n * 9;
+    const actual = p >= 1 ? 1 : -Math.expm1(n * Math.log1p(-p));
+    state.lastPlanItems = items;
+    state.lastPlanFusions = n;
+    itemsEl.textContent = format(items);
+    fusEl.textContent = format(n);
+    actEl.textContent = percent(actual * 100);
+    itemsSub.textContent = STR.planItemsSub.replace('{n}', format(n));
+    fusSub.textContent = STR.planFusionsSub;
+    actSub.textContent = STR.planActualSub.replace('{goal}', Math.round(goal * 100));
+    applyBtn.hidden = false;
+    applyBtn.textContent = STR.planApply.replace('{items}', format(items));
+  }
+
   function calculate() {
     const index = +bracketEl.value, rarity = rarityEl.value;
-    const raw = recipe(index, rarity);
+    const raw = recipeV109(index, rarity);
     const sum = raw.reduce((a, v) => a + v[1], 0);
     const dist = raw.map(([grade, weight]) => ({grade, display: weight, prob: weight / sum}));
     const stock = Math.floor(safeNum(stockEl.value));
@@ -349,7 +262,7 @@
     const totalChance = p === 1 && attempts > 0 ? 1 : (attempts === 0 ? 0 : -Math.expm1(attempts * Math.log1p(-p)));
     const expected = attempts * p;
     const b = brackets[index];
-    $('cube-level').textContent = b.cube == null ? 'No Cube level required for this first bracket.' : ('Requires Cube Lv. ' + b.cube + '. Output tier: ' + b.tier + '.');
+    $('cube-level').textContent = b.hero == null ? STR.noCube : STR.unlockHero.replace('{lv}', b.hero).replace('{tier}', b.tier);
     const note = fixedLevelNote(index, rarity);
     const cave = $('recipe-caveat');
     if (note) { cave.hidden = false; cave.textContent = note; }
@@ -358,19 +271,23 @@
     $('leftover-count').textContent = format(leftover);
     $('expected-count').textContent = format(expected);
     $('target-chance').textContent = percent(totalChance * 100);
-    $('target-caption').textContent = 'Chance of ' + target + ' or better in ' + format(attempts) + ' fusion' + (attempts === 1 ? '' : 's') + '. Per-roll chance: ' + percent(p * 100) + '.';
+    const fw = attempts === 1 ? STR.fuse1 : STR.fuseN;
+    $('target-caption').textContent = STR.caption.replace('{target}', target).replace('{n}', format(attempts)).replace('{fw}', fw).replace('{p}', percent(p * 100));
     $('chance-circle').style.background = 'conic-gradient(var(--teal) 0 ' + (totalChance * 100) + '%, #DDE3EA ' + (totalChance * 100) + '% 100%)';
-    $('probability-footnote').textContent = format(stock) + ' input items → ' + format(attempts) + ' complete nine-piece fusion' + (attempts === 1 ? '' : 's') + '. Independent draws assumed; listed odds normalized. No pity is modeled.';
+    $('probability-footnote').textContent = STR.footnote.replace('{stock}', format(stock)).replace('{n}', format(attempts)).replace('{fw}', fw);
+    renderVersionDiff(index, rarity, target, dist);
+    renderPlanner(p);
     $('outcomes').innerHTML = dist.map(o => {
       const listed = percent(o.display);
       const norm = percent(o.prob * 100);
       const showNorm = listed !== norm;
-      return '<div class="outcome-row"><div class="outcome-meta"><span class="rarity-label"><i class="rarity-dot" style="--swatch:' + colors[o.grade] + '"></i>' + o.grade + '</span><strong>' + listed + (showNorm ? ' <small>normalized ' + norm + '</small>' : '') + '</strong></div><div class="meter"><div class="meter-inner" style="--swatch:' + colors[o.grade] + ';--pct:' + (o.prob * 100) + '%"></div></div><div class="outcome-detail">Expected in this batch: ' + format(attempts * o.prob) + '</div></div>';
+      return '<div class="outcome-row"><div class="outcome-meta"><span class="rarity-label"><i class="rarity-dot" style="--swatch:' + colors[o.grade] + '"></i>' + o.grade + '</span><strong>' + listed + (showNorm ? ' <small>' + STR.normalized.replace('{p}', norm) + '</small>' : '') + '</strong></div><div class="meter"><div class="meter-inner" style="--swatch:' + colors[o.grade] + ';--pct:' + (o.prob * 100) + '%"></div></div><div class="outcome-detail">' + STR.expectedBatch.replace('{n}', format(attempts * o.prob)) + '</div></div>';
     }).join('');
-    const counts = [...new Set([1, 5, 10, Math.max(1, attempts), 50])].sort((a,b) => a - b).slice(0, 5);
+    const counts = [...new Set([1, 2, 5, 10, Math.max(1, attempts)])].sort((a,b) => a - b).slice(0, 5);
     $('chance-curve').innerHTML = counts.map(n => {
       const ch = p === 1 ? 1 : -Math.expm1(n * Math.log1p(-p));
-      return '<div class="curve-item"><div class="curve-height"><div class="curve-fill" style="height:' + (ch * 100) + '%"></div></div><strong>' + percent(ch * 100) + '</strong><span>' + format(n) + ' fuse' + (n === 1 ? '' : 's') + '</span></div>';
+      const fsw = n === 1 ? STR.fuseShort1 : STR.fuseShortN;
+      return '<div class="curve-item"><div class="curve-height"><div class="curve-fill" style="height:' + (ch * 100) + '%"></div></div><strong>' + percent(ch * 100) + '</strong><span>' + format(n) + ' ' + fsw + '</span></div>';
     }).join('');
     computeValues(dist, stock, attempts, leftover);
     return {index, rarity, stock, attempts, leftover, target, p, totalChance, expected, dist};
@@ -384,44 +301,45 @@
     const totalSalvage = hasInput ? stock * inputValue : null;
     const totalFuse = readyOutputs && (hasInput || leftover === 0)
       ? attempts * dist.reduce((a, o) => a + o.prob * Number(state.values[o.grade]), 0) + leftover * inputValue
-      : (readyOutputs && leftover > 0 && !hasInput ? null : (readyOutputs && leftover === 0 ? attempts * dist.reduce((a, o) => a + o.prob * Number(state.values[o.grade]), 0) : null));
+      : null;
     const delta = totalSalvage !== null && totalFuse !== null ? totalFuse - totalSalvage : null;
-    $('salvage-total').textContent = totalSalvage === null ? 'Enter input value' : format(totalSalvage) + ' Soul';
-    $('fuse-total').textContent = totalFuse === null ? 'Enter output values' : format(totalFuse) + ' Soul';
+    $('salvage-total').textContent = totalSalvage === null ? STR.enterIn : format(totalSalvage) + ' Soul';
+    $('fuse-total').textContent = totalFuse === null ? STR.enterOut : format(totalFuse) + ' Soul';
     $('value-diff').textContent = delta === null ? '—' : ((delta > 0 ? '+' : '') + format(delta) + ' Soul');
     const decision = $('decision');
-    let msg = 'Enter the input Soul value and every outcome’s Soul value for a comparison. Blank fields are unknown, not zero. Item usefulness and Steam prices are excluded.';
+    let msg = STR.soulInit;
     if (delta !== null) {
-      if (attempts === 0) msg = 'Fewer than nine items: a fusion is not possible yet, so only salvage is modeled.';
-      else if (Math.abs(delta) < 1e-9) msg = '<strong>Equal expected Soul.</strong> Usefulness is not included — fuse if you want the higher-grade item.';
-      else if (delta > 0) msg = '<strong>Fusion leads by ' + format(delta) + ' expected Soul.</strong> This is an average, not a guarantee. Usefulness and Steam prices are excluded.';
-      else msg = '<strong>Direct salvage leads by ' + format(Math.abs(delta)) + ' Soul on average.</strong> Fusing may still be worthwhile if you want the higher-grade gear, not just Soul.';
+      if (attempts === 0) msg = STR.soulFew;
+      else if (Math.abs(delta) < 1e-9) msg = STR.soulEqual;
+      else if (delta > 0) msg = STR.soulFuse.replace('{d}', format(delta));
+      else msg = STR.soulSalvage.replace('{d}', format(Math.abs(delta)));
     }
     decision.innerHTML = '<span class="decision-icon" aria-hidden="true">i</span><div>' + msg + '</div>';
   }
 
   function reset() {
     state.values = {};
+    state.planGoal = 0.95;
+    document.querySelectorAll('[data-goal]').forEach(b => b.classList.toggle('active', Number(b.dataset.goal) === 0.95));
     bracketEl.value = defaultParams.bracket;
     stockEl.value = defaultParams.stock;
     $('input-soul').value = '';
     refreshRarities(defaultParams.rarity);
     targetEl.value = defaultParams.target;
     calculate();
-    $('action-status').textContent = 'Calculator reset.';
+    $('action-status').textContent = STR.resetDone;
   }
 
   async function copyResults() {
     const r = calculate();
     const lines = [
-      'DPS: Desktop Pension Squad — Fuse or Salvage Calculator (BuffForge)',
-      'Bracket: ' + brackets[r.index].label + ' | Input rarity: ' + r.rarity + ' | Items: ' + r.stock,
+      STR.copyTitle,
+      brackets[r.index].label + ' | ' + r.rarity + ' | ' + r.stock,
       'Fusions: ' + r.attempts + ' | Leftover: ' + r.leftover,
-      'Target: ' + r.target + ' or better',
-      'Per fusion: ' + percent(r.p * 100) + ' | At least once: ' + percent(r.totalChance * 100) + ' | Expected hits: ' + format(r.expected),
-      ...r.dist.map(o => o.grade + ': ' + percent(o.display) + ' listed'),
-      'Salvage all: ' + $('salvage-total').textContent + ' | Fuse then salvage: ' + $('fuse-total').textContent,
-      'Source: dpsquad.wiki/workshop. Pre-v1.0.8 extract from client v1.0.2, build 26611958. Same rows on the v1.0.6 page (build 26804378), checked 22 Nov 2026. Not current official odds. v1.0.8 did not publish a full table. Current notes are v1.0.9. Independent rolls, no pity.'
+      STR.orHigher.replace('{g}', r.target) + ' | ' + percent(r.p * 100) + ' / roll | ' + percent(r.totalChance * 100) + ' total',
+      ...r.dist.map(o => STR.listed.replace('{g}', o.grade).replace('{p}', percent(o.display))),
+      'Salvage: ' + $('salvage-total').textContent + ' | Fuse: ' + $('fuse-total').textContent,
+      STR.copySrc
     ];
     const text = lines.join('\n');
     try {
@@ -433,9 +351,9 @@
         if (!document.execCommand('copy')) throw Error('Copy unavailable');
         ta.remove();
       }
-      $('action-status').textContent = 'Results copied.';
+      $('action-status').textContent = STR.copied;
     } catch (err) {
-      $('action-status').textContent = 'Copy is blocked in this browser; select and copy the results manually.';
+      $('action-status').textContent = STR.copyFail;
     }
   }
 
@@ -448,15 +366,28 @@
     if (e.target.dataset.grade) { state.values[e.target.dataset.grade] = e.target.value; calculate(); }
   });
   document.querySelectorAll('[data-stock]').forEach(btn => btn.addEventListener('click', () => {
-    stockEl.value = btn.dataset.stock; calculate();
+    stockEl.value = btn.dataset.stock;
+    calculate();
   }));
+  document.querySelectorAll('[data-goal]').forEach(btn => btn.addEventListener('click', () => {
+    state.planGoal = Number(btn.dataset.goal) || 0.95;
+    document.querySelectorAll('[data-goal]').forEach(b => b.classList.toggle('active', b === btn));
+    calculate();
+  }));
+  $('plan-apply').addEventListener('click', () => {
+    stockEl.value = state.lastPlanItems;
+    calculate();
+    $('action-status').textContent = STR.appliedPlan.replace('{items}', format(state.lastPlanItems)).replace('{n}', format(state.lastPlanFusions));
+  });
   $('reset').addEventListener('click', reset);
   $('copy-summary').addEventListener('click', copyResults);
+
   refreshRarities(defaultParams.rarity);
   targetEl.value = defaultParams.target;
   calculate();
 })();
 </script>
+
 <footer class="site-footer"><div class="wrap"><div class="foot-grid"><div class="foot-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bfg)"/><path d="M16 6.2 21.6 11.4h-3.4v2.4H24v2.6h-4.4l-.8 7.4h-5.6l-.8-7.4H8v-2.6h5.8v-2.4h-3.4L16 6.2z" fill="#FFFFFF"/></svg><div class="word">Buff<em class="bf-accent">Forge</em></div><p>Game tools, trackers and calculators. Every number cites a public source.</p></div><div><h2>Site</h2><div class="links"><a href="/">Home</a><a href="/about/">About</a><a href="mailto:feedback@buffforge.com">Report a mistake</a></div></div><div><h2>Games</h2><div class="links"><a href="/desktop-pension-squad/">Desktop Pension Squad</a><a href="/aion-2/">AION 2</a><a href="/gta-6/">GTA 6</a><a href="/rob-run/">ROB RUN</a><a href="/path-of-exile-2/">Path of Exile 2</a><a href="/dawn-of-war-4/">Dawn of War IV</a></div></div><div><h2>Language</h2><div class="links"><a href="/desktop-pension-squad/fuse-salvage-calculator/" class="current" aria-current="true">English</a><a href="/ru/desktop-pension-squad/fuse-salvage-calculator/">Русская версия</a></div></div></div><p class="legal">BuffForge is an independent fan project, not affiliated with, endorsed by, or sponsored by detailgames, storytaco, NCSOFT, Rockstar Games, Take-Two Interactive, Kefir, or Grinding Gear Games.</p></div></footer>
 <script>document.querySelectorAll(".navdrop summary").forEach(function(s){s.addEventListener("click",function(){document.querySelectorAll(".navdrop").forEach(function(d){if(d!==s.parentElement){d.removeAttribute("open");}});});});</script>
 </body>

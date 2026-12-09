@@ -139,7 +139,7 @@ HOME_COPY = {
         "faq_label": "Questions",
         "faq": [
             ("I play MMOs — which tools are actually useful?", "The ones that track what resets. In AION 2, daily duties reset at 07:00 UTC and weekly duties every Wednesday — miss a reset and that day is gone. The AION 2 tracker on this site lists your duties and counts down to each reset, so you can see what is still open before you log off."),
-            ("I play idle games — how do I stop wasting items?", "Check the odds before you commit. In Desktop Pension Squad, nine items go into one fusion and the game never shows the odds. The calculator still shows a pre-v1.0.8 extract. Official v1.0.8 raised two brackets and did not publish a new table. Current notes are v1.0.9. Soul prices stay blank until you type them."),
+            ("I play idle games — how do I stop wasting items?", "Check the odds and plan your stock before you commit. In Desktop Pension Squad, nine items go into one fusion and the game never shows the odds. The calculator uses verified v1.0.9 client odds (build 27112704) across all 10 level brackets, shows the pre-v1.0.8 diff (Epic→Legendary jumped to 80.00%, Legendary→Immortal to 50.00%), and includes an Upgrade Planner. Soul prices stay blank until you type them."),
             ("I play single-player games — what should I check?", "Four things: disk space, unlock time, edition, and console. GTA 6 has been out since 19 Nov 2026. This site has a 212 GB free-space check, the unlock time by store region, Standard vs Ultimate at US prices, and a console check — official figures only."),
             ("What about FPS games?", "The tools FPS players ask for most are a sensitivity converter, a crosshair overlay, and an FPS/ping monitor — they keep your aim consistent and tell you whether a bad round is you or your connection. BuffForge does not list one yet: we only add tools whose numbers can be sourced and checked."),
             ("How do you check numbers?", "Public sources only. Every tool shows its data version, sources, and review date. Corrections are welcome — see About."),
@@ -173,7 +173,7 @@ HOME_COPY = {
         "faq_label": "Вопросы",
         "faq": [
             ("Играю в MMO — какие инструменты правда полезны?", "Те, что следят за сбросами. В AION 2 ежедневные задания сбрасываются в 10:00 по Москве, еженедельные — в среду в 10:00: пропустил сброс — и день потерян. Трекер на этом сайте показывает ваши задания и считает время до каждого сброса, так что перед выходом из игры видно, что ещё не сделано."),
-            ("Играю в idle-игры — как не тратить предметы зря?", "Проверяйте шансы до того, как потратить предметы. В Desktop Pension Squad девять предметов уходят в одно слияние, а шансы игра не показывает. Калькулятор по-прежнему показывает выгрузку до v1.0.8. В официальных заметках v1.0.8 подняты два диапазона, новой таблицы нет. Сейчас заметки v1.0.9. Цена Soul пустая, пока вы её не введёте."),
+            ("Играю в idle-игры — как не тратить предметы зря?", "Проверяйте шансы и планируйте запас до слияния. В Desktop Pension Squad девять предметов уходят в одно слияние, а игра шансы не показывает. Калькулятор использует проверенные данные клиента v1.0.9 (сборка 27112704) по всем 10 диапазонам, показывает разницу с версией до v1.0.8 (Epic→Legendary теперь 80.00%, Legendary→Immortal — 50.00%) и включает планировщик цели. Цена Soul пустая, пока вы её не введёте."),
             ("Играю в одиночные игры — что проверить?", "Четыре вещи: место на диске, время открытия, издание и консоль. GTA 6 вышла 19 ноября 2026 года. На сайте есть проверка минимума 212 ГБ, время открытия по региону магазина, Standard и Ultimate по ценам США и проверка консоли — только официальные цифры."),
             ("А что с FPS-играми?", "Чаще всего игроки в FPS просят конвертер чувствительности, прицел-оверлей и монитор FPS и пинга: они держат прицеливание стабильным и показывают, виноваты ли вы или соединение. На BuffForge такого инструмента пока нет: мы добавляем только то, чьи цифры можно подтвердить и проверить."),
             ("Как вы проверяете цифры?", "Только открытые источники. У каждого инструмента видны версия, источники и дата проверки. Исправления приветствуются — см. «О проекте»."),
@@ -263,10 +263,10 @@ HERO_VISUAL = {
         '<div class="hero-visual" aria-hidden="true"><div class="device">'
         '<div class="device-bar"><i></i><i></i><i></i><span>buffforge.com — fuse calculator</span></div>'
         '<div class="mini"><div class="lab">Desktop Pension Squad <b>LIVE</b></div>'
-        '<div class="big">v1.0.9 <small>client notes</small></div>'
-        '<p class="note">v1.0.8 raised two fusion brackets and did not publish a new odds table. The old Epic row is not current official.</p>'
-        '<div class="odds-row"><div class="odds-pill"><em>Hero → Leg.</em><strong>+30 pp</strong></div>'
-        '<div class="odds-pill"><em>Leg. → Imm.</em><strong>+17 pp</strong></div>'
+        '<div class="big">v1.0.9 <small>build 27112704</small></div>'
+        '<p class="note">Verified v1.0.9 Workshop odds across all 10 brackets, plus pre-v1.0.8 diff and Upgrade Planner.</p>'
+        '<div class="odds-row"><div class="odds-pill"><em>Epic → Leg.</em><strong>80.00%</strong></div>'
+        '<div class="odds-pill"><em>Leg. → Imm.</em><strong>50.00%</strong></div>'
         '<div class="odds-pill"><em>9 items →</em><strong>1 fuse</strong></div></div></div>'
         '<div class="mini"><div class="lab">AION 2 daily reset <b>07:00 UTC</b></div>'
         '<div class="big">Live <small>countdown · local ticks</small></div>'
@@ -281,10 +281,10 @@ HERO_VISUAL = {
         '<div class="hero-visual" aria-hidden="true"><div class="device">'
         '<div class="device-bar"><i></i><i></i><i></i><span>buffforge.com — калькулятор слияния</span></div>'
         '<div class="mini"><div class="lab">Desktop Pension Squad <b>LIVE</b></div>'
-        '<div class="big">v1.0.9 <small>заметки клиента</small></div>'
-        '<p class="note">v1.0.8 подняла два диапазона слияния и не опубликовала новую таблицу. Старая строка Epic — не текущий официальный шанс.</p>'
-        '<div class="odds-row"><div class="odds-pill"><em>Hero → Leg.</em><strong>+30 п.п.</strong></div>'
-        '<div class="odds-pill"><em>Leg. → Imm.</em><strong>+17 п.п.</strong></div>'
+        '<div class="big">v1.0.9 <small>сборка 27112704</small></div>'
+        '<p class="note">Проверенные шансы мастерской v1.0.9 по всем 10 диапазонам, сравнение с до v1.0.8 и планировщик цели.</p>'
+        '<div class="odds-row"><div class="odds-pill"><em>Epic → Leg.</em><strong>80.00%</strong></div>'
+        '<div class="odds-pill"><em>Leg. → Imm.</em><strong>50.00%</strong></div>'
         '<div class="odds-pill"><em>9 шт. →</em><strong>1 слияние</strong></div></div></div>'
         '<div class="mini"><div class="lab">AION 2, ежедневный сброс <b>07:00 UTC</b></div>'
         '<div class="big">Live <small>таймер · локальные отметки</small></div>'
@@ -552,7 +552,7 @@ def home_page(lang):
 
     lb_items = [
         ("#1", "/assets/games/path-of-exile-2-cover.jpg", "PoE 2 1.0 Full Guide" if not is_ru else "Гайд PoE 2 1.0", "Path of Exile 2", "NEW", "%s/path-of-exile-2/1-0-full-release-guide/" % prefix),
-        ("#2", "/assets/games/desktop-pension-squad-cover.jpg", "DPS Fuse Calculator" if not is_ru else "Калькулятор слияния DPS", "Client notes v1.0.9" if not is_ru else "Заметки клиента v1.0.9", "v1.0.9", "%s/desktop-pension-squad/fuse-salvage-calculator/" % prefix),
+        ("#2", "/assets/games/desktop-pension-squad-cover.jpg", "DPS Fuse Calculator V2" if not is_ru else "Калькулятор слияния DPS V2", "Verified v1.0.9 odds + Planner" if not is_ru else "Шансы v1.0.9 + планировщик", "v1.0.9", "%s/desktop-pension-squad/fuse-salvage-calculator/" % prefix),
         ("#3", "/assets/games/rob-run-cover.jpg", "ROB RUN Wipe Planner" if not is_ru else "Планировщик вайпа ROB RUN", "7-day Federal Raid" if not is_ru else "Облава раз в 7 дней", "7D", "%s/rob-run/wipe-planner/" % prefix),
         ("#4", "/assets/games/gta-6-cover.jpg", "GTA 6 Storage Check" if not is_ru else "Проверка места GTA 6", "PS5 & Xbox Series X|S", "212 GB", "%s/gta-6/storage-check/" % prefix),
     ]
@@ -1133,16 +1133,16 @@ HUB_COPY = {
     "desktop-pension-squad": {
         "en": {
             "title": "Desktop Pension Squad tools and guides (client v1.0.9) — BuffForge",
-            "desc": "Desktop Pension Squad tools: fuse or salvage calculator and a fan wiki search. Official notes are v1.0.9. v1.0.8 raised two fusion brackets and did not publish a new odds table. Soul prices stay unknown.",
+            "desc": "Desktop Pension Squad tools: v1.0.9 (build 27112704) fusion calculator with Upgrade Planner, pre-v1.0.8 odds diff, Soul comparison, and fan wiki search.",
             "h1": "Desktop Pension Squad tools and guides",
-            "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. Official client notes are v1.0.9. v1.0.8 (3 Dec 2026) raised the chance of Legendary gear from nine Hero-grade items by about 30 percentage points (around 60% higher than before), and Immortal gear from nine Legendary-grade items by about 17 percentage points (around 50% higher). Great Success is unchanged. Those notes do not publish a full odds table, so this site does not reconstruct one. The calculator still shows the pre-v1.0.8 extract (client v1.0.2, build 26611958, last matched to the v1.0.6 wiki page on 22 Nov 2026). Brackets the patch did not restate, including Epic Lv. 10–15, may be outdated. Soul prices stay unknown. Event Stages are previewed for 10 Dec; no stage table was published.",
+            "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. The Fusion Calculator is updated to verified v1.0.9 client data (Steam build 27112704, DPSquad Wiki Workshop table read 9 Dec 2026) across all 10 level brackets: Epic → Legendary (Lv. 20–30+) jumped from 49.88% to 80.00%, and Legendary → Immortal (Lv. 30–40+) jumped from 33.28% to 50.00%, with Great Success unchanged. It also adds an Upgrade Planner (items needed for 90%–99% odds) and a live pre-v1.0.8 comparison. Soul salvage values remain user-entered (never fabricated).",
             "tools_h": "Tools", "guides_h": "Guides",
         },
         "ru": {
             "title": "Desktop Pension Squad: инструменты и гайды (клиент v1.0.9) — BuffForge",
-            "desc": "Инструменты Desktop Pension Squad: калькулятор слияния и поиск по фанатской вики. Официальные заметки — v1.0.9. В v1.0.8 подняты два диапазона слияния, новой таблицы шансов нет. Цена Soul неизвестна.",
+            "desc": "Инструменты Desktop Pension Squad: калькулятор слияния v1.0.9 (сборка 27112704) с планировщиком цели, сравнением с версией до v1.0.8, разбором на Soul и поиском по вики.",
             "h1": "Инструменты и гайды по Desktop Pension Squad",
-            "lede": "Desktop Pension Squad — бесплатная idle-RPG в раннем доступе Steam. Девять предметов уходят в одно слияние, и игра шансы не показывает. Официальные заметки клиента — v1.0.9. В v1.0.8 (3 декабря 2026) шанс Legendary из девяти предметов Hero вырос примерно на 30 процентных пунктов (около 60% выше прежнего), а шанс Immortal из девяти Legendary — примерно на 17 процентных пунктов (около 50% выше). Great Success не менялся. Полной таблицы в заметках нет, и сайт её не восстанавливает. Калькулятор по-прежнему показывает выгрузку до v1.0.8 (клиент v1.0.2, сборка 26611958, сверка со страницей вики v1.0.6 22 ноября 2026). Диапазоны, которые патч не пересказал, включая Epic ур. 10–15, могут быть устаревшими. Цена Soul неизвестна. Event Stages анонсированы на 10 декабря; таблицы этапов нет.",
+            "lede": "Desktop Pension Squad — бесплатная idle-RPG в раннем доступе Steam. Девять предметов уходят в одно слияние, и игра шансы не показывает. Калькулятор слияния обновлён до проверенных данных клиента v1.0.9 (сборка Steam 27112704, таблица Workshop на DPSquad Wiki от 9 декабря 2026) по всем 10 диапазонам уровней: шанс Epic → Legendary (ур. 20–30+) вырос с 49.88% до 80.00%, а Legendary → Immortal (ур. 30–40+) — с 33.28% до 50.00% при неизменном Great Success. Добавлены планировщик цели (сколько предметов нужно для 90%–99%) и сравнение с версией до v1.0.8. Цены Soul по-прежнему вводятся игроком вручную.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
@@ -1249,7 +1249,7 @@ HUB_BODY = {
             "faq_h": "Frequently asked questions",
             "faq": [
                 ("How does fusion work in Desktop Pension Squad?", "Fusion combines nine items of the same rarity, category and level bracket into one item of a higher rarity. The result rarity is random; the odds are listed in the calculator. Unequip the items first — equipped items cannot be fused."),
-                ("Where do the fusion odds come from?", "The rows were transcribed from DPSquad Wiki’s reading of client v1.0.2, Steam build 26611958, reviewed 12 Nov 2026, and the same Epic rows were still on the v1.0.6 wiki page on 22 Nov 2026. That is a pre-v1.0.8 extract, not current official odds. v1.0.8 (3 Dec 2026) raised 9× Hero to Legendary by about 30 percentage points and 9× Legendary to Immortal by about 17 percentage points, and left Great Success unchanged. It did not publish a full table. Brackets it did not restate may be outdated. Current notes are v1.0.9. Soul prices are still unknown."),
+                ("Where do the fusion odds come from?", "All 10 level brackets are read from the DPSquad Wiki Workshop table for client v1.0.9, Steam build 27112704 (verified 9 Dec 2026). The calculator also keeps the pre-v1.0.8 baseline (client v1.0.2, build 26611958) side by side so you can see exact single-roll deltas: Epic → Legendary rose from 49.88% to 80.00% (Lv. 20–30+) and Legendary → Immortal rose from 33.28% to 50.00% (Lv. 30–40+), while Great Success stayed unchanged. Soul sell prices are still user-entered."),
                 ("Is Desktop Pension Squad free?", "Yes. It is free to play on Steam (Early Access since Nov 11, 2026). There is no official Russian server; the game has a Russian interface."),
             ],
             "other_h": "Other games on BuffForge",
@@ -1269,7 +1269,7 @@ HUB_BODY = {
             "faq_h": "Частые вопросы",
             "faq": [
                 ("Как работает слияние в Desktop Pension Squad?", "Слияние объединяет девять предметов одной редкости, категории и диапазона уровней в один предмет более высокой редкости. Итоговая редкость случайна, шансы указаны в калькуляторе. Сначала снимите предметы — экипированные предметы слить нельзя."),
-                ("Откуда берутся шансы слияния?", "Строки переписаны из чтения DPSquad Wiki клиента v1.0.2, сборка Steam 26611958, сверка 12 ноября 2026 года. 22 ноября 2026 те же строки Epic ещё были на странице вики v1.0.6. Это выгрузка до v1.0.8, не текущие официальные шансы. В v1.0.8 (3 декабря 2026) 9× Hero → Legendary выросли примерно на 30 процентных пунктов, 9× Legendary → Immortal — примерно на 17, Great Success не менялся. Полной таблицы нет. Диапазоны, которые патч не пересказал, могут быть устаревшими. Сейчас заметки v1.0.9. Цена Soul по-прежнему неизвестна."),
+                ("Откуда берутся шансы слияния?", "Все 10 диапазонов уровней взяты из таблицы Workshop на DPSquad Wiki для клиента v1.0.9, сборка Steam 27112704 (сверка 9 декабря 2026). Калькулятор также показывает базовые шансы до v1.0.8 (клиент v1.0.2, сборка 26611958) рядом, чтобы вы видели точную разницу: Epic → Legendary вырос с 49.88% до 80.00% (ур. 20–30+), а Legendary → Immortal — с 33.28% до 50.00% (ур. 30–40+) при неизменном Great Success. Цены Soul по-прежнему вводятся вручную."),
                 ("Desktop Pension Squad бесплатна?", "Да. Игра бесплатна в Steam (ранний доступ с 11 ноября 2026 года). Официального русского сервера нет; русский интерфейс в игре есть."),
             ],
             "other_h": "Другие игры на BuffForge",
@@ -1591,13 +1591,13 @@ HUB_HERO = {
         "en": {
             "pill": "GAME HUB · EARLY ACCESS",
             "h2": "Your DPS fusion workspace, all in one place.",
-            "para": "A fuse or salvage calculator for nine-item fusion, plus a Soul comparison when you enter sell prices. Official notes are v1.0.9. The odds on the calculator are a pre-v1.0.8 extract. v1.0.8 did not publish a new table.",
+            "para": "Verified v1.0.9 (build 27112704) nine-item fusion odds across all 10 level brackets, an Upgrade Planner for target odds, a pre-v1.0.8 diff, and a Soul comparison when you enter sell prices.",
             "wm": "wm-dps",
         },
         "ru": {
             "pill": "ИГРОВОЙ ХАБ · РАННИЙ ДОСТУП",
             "h2": "Ваш хаб слияний DPS — всё в одном месте.",
-            "para": "Калькулятор слияния и разбора для девяти предметов и сравнение Soul по введённым ценам. Официальные заметки — v1.0.9. Шансы в калькуляторе — выгрузка до v1.0.8. Новой таблицы v1.0.8 не публиковал.",
+            "para": "Проверенные шансы слияния 9 предметов для v1.0.9 (сборка 27112704) по всем 10 диапазонам, планировщик цели, сравнение с до v1.0.8 и разбор на Soul по введённым ценам.",
             "wm": "wm-dps",
         },
     },
@@ -1742,27 +1742,27 @@ HUB_PREVIEW = {
         "en": {
             "side_h": "One calculator. Every fusion answered.",
             "bullets": [
-                ("Official notes are v1.0.9",
-                 "v1.0.8 raised 9× Hero→Legendary by about +30 percentage points and 9× Legendary→Immortal by about +17. Great Success is unchanged. No new full table."),
-                ("The example below is pre-v1.0.8",
-                 "Epic Lv. 10–15 was not restated. Do not read 50.12% as current official odds."),
-                ("Soul prices stay unknown",
-                 "Blank is unknown, not zero. Geumeum DLC shipped with v1.0.7."),
+                ("Verified v1.0.9 odds (build 27112704)",
+                 "Epic → Legendary (Lv. 20–30+) jumped from 49.88% to 80.00%, and Legendary → Immortal (Lv. 30–40+) jumped from 33.28% to 50.00%."),
+                ("New Upgrade Planner inside",
+                 "Pick a target confidence (50%–99%) to see exact items and fusions needed — e.g., 18 Epic Lv. 20–30 items reach 96.10% for Legendary+."),
+                ("Soul prices stay user-entered",
+                 "Blank means unknown, never fabricated. Enter your own in-game sell values to compare EV."),
             ],
             "widget_title": "Fusion Preview",
-            "widget_small": "Historical example · pre-v1.0.8 · Epic Lv. 10–15",
+            "widget_small": "Verified v1.0.9 (build 27112704) · Epic Lv. 20–30",
             "label_items": "How many Epic items do you have?",
             "stat_fusions": "Complete fusions",
             "leftover_init": "0 leftover items",
             "leftover_one": "1 leftover item",
             "leftover_many": "{n} leftover items",
             "stat_per": "Legendary+ per fuse",
-            "stat_per_sub": "Pre-v1.0.8 extract, not restated",
+            "stat_per_sub": "80.00% Leg. + 0.25% Imm. (was 50.13%)",
             "stat_atleast": "At least one Legendary+",
             "stat_atleast_sub": "across your fusions",
             "stat_expected": "Expected Legendary+ hits",
             "stat_expected_sub": "average, not a guarantee",
-            "source_note": "Historical Epic Lv. 10–15 row from client v1.0.2, build 26611958, still on the v1.0.6 wiki page on 22 Nov 2026. v1.0.8 did not restate this bracket. Not current official odds. Current notes are v1.0.9.",
+            "source_note": "Verified Epic Lv. 20–30 row from DPSquad Wiki Workshop table (client v1.0.9, Steam build 27112704, read 9 Dec 2026): 19.75% Epic, 80.00% Legendary, 0.25% Immortal. Independent rolls, no pity.",
             "cta": "Open the calculator",
             "cta_tool": "dps-fuse-salvage-calculator",
             "hint": "Try \u201cfuse\u201d, \u201csalvage\u201d or \u201codds\u201d.",
@@ -1770,27 +1770,27 @@ HUB_PREVIEW = {
         "ru": {
             "side_h": "Один калькулятор. Все слияния посчитаны.",
             "bullets": [
-                ("Официальные заметки — v1.0.9",
-                 "v1.0.8 подняла 9× Hero→Legendary примерно на +30 п.п. и 9× Legendary→Immortal примерно на +17. Great Success не менялся. Полной таблицы нет."),
-                ("Пример ниже — до v1.0.8",
-                 "Epic ур. 10–15 патч не пересказал. 50.12% — не текущий официальный шанс."),
-                ("Цена Soul неизвестна",
-                 "Пустое поле — неизвестно, не ноль. DLC Geumeum вышел с v1.0.7."),
+                ("Проверенные шансы v1.0.9 (сборка 27112704)",
+                 "Epic → Legendary (ур. 20–30+) вырос с 49.88% до 80.00%, а Legendary → Immortal (ур. 30–40+) — с 33.28% до 50.00%."),
+                ("Внутри — новый планировщик цели",
+                 "Выберите целевой шанс (50%–99%), чтобы узнать точное число предметов — например, 18 Epic ур. 20–30 дают 96.10% на Legendary+."),
+                ("Цены Soul вводятся вручную",
+                 "Пустое поле — неизвестно, без выдуманных цен. Введите свои цены продажи для сравнения EV."),
             ],
             "widget_title": "Предпросмотр слияния",
-            "widget_small": "Исторический пример · до v1.0.8 · Epic, ур. 10–15",
+            "widget_small": "Проверено v1.0.9 (сборка 27112704) · Epic, ур. 20–30",
             "label_items": "Сколько у вас предметов Epic?",
             "stat_fusions": "Полных слияний",
             "leftover_init": "Остаток: 0 шт.",
             "leftover_one": "Остаток: 1 шт.",
             "leftover_many": "Остаток: {n} шт.",
             "stat_per": "Legendary+ за одно слияние",
-            "stat_per_sub": "Выгрузка до v1.0.8, патч не пересказал",
+            "stat_per_sub": "80.00% Leg. + 0.25% Imm. (было 50.13%)",
             "stat_atleast": "Хотя бы один Legendary+",
             "stat_atleast_sub": "по вашим слияниям",
             "stat_expected": "Ожидаемо Legendary+",
             "stat_expected_sub": "в среднем, без гарантии",
-            "source_note": "Историческая строка Epic ур. 10–15 из клиента v1.0.2, сборка 26611958; 22 ноября 2026 она ещё была на странице вики v1.0.6. v1.0.8 этот диапазон не пересказал. Это не текущие официальные шансы. Сейчас заметки v1.0.9.",
+            "source_note": "Проверенная строка Epic ур. 20–30 из таблицы Workshop на DPSquad Wiki (клиент v1.0.9, сборка Steam 27112704, сверка 9 декабря 2026): 19.75% Epic, 80.00% Legendary, 0.25% Immortal. Независимые попытки, без гаранта.",
             "cta": "Открыть калькулятор",
             "cta_tool": "dps-fuse-salvage-calculator",
             "hint": "Попробуйте «слияние», «разбор» или «шансы».",
@@ -2007,32 +2007,34 @@ def preview_widget_aion(lang, ui, pv):
 
 def preview_widget_dps(lang, ui, pv):
     t = tool_by_id(pv["cta_tool"])
-    # Listed odds for Epic input, Lv. 10-15 (bracket index 2):
-    # Epic 49.88 / Legendary 50.12. Lv. 20-30 is 49.88 / 49.88 / 0.25.
-    # Transcribed from client v1.0.2; same row on the v1.0.6 wiki page.
-    # Listed odds sum to 100.00, so no normalization is needed here.
+    # Verified v1.0.9 (build 27112704) odds for Epic input, Lv. 20-30:
+    # Epic 19.75 / Legendary 80.00 / Immortal 0.25 (Legendary+ = 80.25%).
     rows = (
         '<div class="outcome-row"><div class="outcome-meta">'
         '<span class="rarity-label"><span class="rarity-dot" style="--swatch: var(--r-epic)"></span>Epic</span>'
-        '<strong>49.88%</strong></div>'
-        '<div class="meter"><div class="meter-inner" style="--pct: 49.88%; --swatch: var(--r-epic)"></div></div></div>'
+        '<strong>19.75%</strong></div>'
+        '<div class="meter"><div class="meter-inner" style="--pct: 19.75%; --swatch: var(--r-epic)"></div></div></div>'
         '<div class="outcome-row"><div class="outcome-meta">'
         '<span class="rarity-label"><span class="rarity-dot" style="--swatch: var(--r-legendary)"></span>Legendary</span>'
-        '<strong>50.12%</strong></div>'
-        '<div class="meter"><div class="meter-inner" style="--pct: 50.12%; --swatch: var(--r-legendary)"></div></div></div>'
+        '<strong>80.00%</strong></div>'
+        '<div class="meter"><div class="meter-inner" style="--pct: 80.00%; --swatch: var(--r-legendary)"></div></div></div>'
+        '<div class="outcome-row"><div class="outcome-meta">'
+        '<span class="rarity-label"><span class="rarity-dot" style="--swatch: var(--r-immortal)"></span>Immortal</span>'
+        '<strong>0.25%</strong></div>'
+        '<div class="meter"><div class="meter-inner" style="--pct: 0.25%; --swatch: var(--r-immortal)"></div></div></div>'
     )
     return (
         '<div class="hub-calc"><div class="hub-calc-head">'
         '<div class="hub-calc-icon" aria-hidden="true">%s</div>'
         '<div><h3>%s</h3><small>%s</small></div></div>'
         '<div class="hub-field"><label for="hub-items">%s</label>'
-        '<input id="hub-items" type="number" min="0" value="90"></div>'
+        '<input id="hub-items" type="number" min="0" value="18"></div>'
         '<div class="stats" style="margin-top:16px">'
-        '<div class="stat"><em>%s</em><strong id="hub-fusions">10</strong>'
+        '<div class="stat"><em>%s</em><strong id="hub-fusions">2</strong>'
         '<span id="hub-leftover">%s</span></div>'
-        '<div class="stat"><em>%s</em><strong>50.12%%</strong><span>%s</span></div>'
-        '<div class="stat"><em>%s</em><strong id="hub-atleast">99.90%%</strong><span>%s</span></div>'
-        '<div class="stat"><em>%s</em><strong id="hub-expected">5.01</strong><span>%s</span></div>'
+        '<div class="stat"><em>%s</em><strong>80.25%%</strong><span>%s</span></div>'
+        '<div class="stat"><em>%s</em><strong id="hub-atleast">96.10%%</strong><span>%s</span></div>'
+        '<div class="stat"><em>%s</em><strong id="hub-expected">1.61</strong><span>%s</span></div>'
         '</div>'
         '<div class="outcomes" style="margin-top:16px">%s</div>'
         '<p class="hub-note">%s</p>'
@@ -2228,17 +2230,15 @@ HUB_WIDGET_AION = """
 })();
 """
 
-# DPS widget: historical Epic, Lv. 10-15 (bracket index 2), pre-v1.0.8.
-# P = 0.5012 is the old listed row (49.88 Epic / 50.12 Legendary).
-# v1.0.8 did not restate this bracket. Not current official odds.
-# Lv. 20-30 is a different row and is not shown here.
+# DPS widget: verified v1.0.9 (build 27112704) Epic, Lv. 20-30.
+# P = 0.8025 is Legendary+ (80.00% Legendary + 0.25% Immortal; 19.75% Epic).
 # fusions = floor(items / 9);
 # at-least-one = 1 - (1 - p)^n; expected = n * p. Same math as the
 # calculator (independent rolls, no pity).
 HUB_WIDGET_DPS = """
 (function () {
   var STR = __WIDGET_STR__;
-  var P = 0.5012;
+  var P = 0.8025;
   var itemsEl = document.getElementById('hub-items');
   var fusionsEl = document.getElementById('hub-fusions');
   var leftoverEl = document.getElementById('hub-leftover');
