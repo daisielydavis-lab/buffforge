@@ -38,7 +38,7 @@ STEAM_SEARCH = ("https://store.steampowered.com/search/?term="
                 "Desktop%20Pension%20Squad")
 
 EN = {
-    "title": "Desktop Pension Squad Wiki - Characters, Skills, Gear & Stages | BuffForge",
+    "title": "Desktop Pension Squad Wiki: Heroes, Skills & Gear — BuffForge",
     "desc": ("Search the DPS: Desktop Pension Squad Wiki database on one page. "
              "Find characters, skills, equipment, pets, stage structure, and "
              "verified game mechanics."),
@@ -505,6 +505,36 @@ def wiki_page(lang, meta):
         '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (u, t)
         for t, u in c["sources"])
 
+    wiki_screens_html = (
+            '<style>.dps-wiki-screens{margin:28px 0 32px}.dps-wiki-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}'
+            '.dps-wfig{margin:0;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}'
+            '.dps-wfig img{display:block;width:100%%;height:auto;background:#0f172a}'
+            '.dps-wfig figcaption{padding:11px 13px;font-size:13px;line-height:1.5;color:var(--muted,#475569)}'
+            '.dps-wfig figcaption strong{display:block;color:var(--ink,#0f172a);margin-bottom:2px;font-size:13.5px}</style>'
+            '<section class="dps-wiki-screens" id="ingame-ui">'
+            '<p class="sec-label">%s</p><h2>%s</h2>'
+            '<div class="dps-wiki-grid">'
+            '<figure class="dps-wfig"><img src="/assets/dps/heroes-roster-ui.webp" alt="%s" width="943" height="519" loading="lazy">'
+            '<figcaption><strong>%s</strong>%s</figcaption></figure>'
+            '<figure class="dps-wfig"><img src="/assets/dps/skills-diana-ui.webp" alt="%s" width="943" height="551" loading="lazy">'
+            '<figcaption><strong>%s</strong>%s</figcaption></figure>'
+            '<figure class="dps-wfig"><img src="/assets/dps/stages-progress-ui.webp" alt="%s" width="943" height="501" loading="lazy">'
+            '<figcaption><strong>%s</strong>%s</figcaption></figure>'
+            '</div></section>'
+            % (
+                ("Скриншоты из игры" if lang == "ru" else "In-Game UI Reference"),
+                ("Герои, навыки и этапы в клиенте игры" if lang == "ru" else "Heroes, Skills & Stage Progression In-Game"),
+                ("Окно героев и питомцев в Desktop Pension Squad (Minos, ур. 25)" if lang == "ru" else "Desktop Pension Squad Heroes and Pet roster screen showing Minos Lv.25"),
+                ("Герои и слоты питомцев" if lang == "ru" else "Heroes & Pet Roster"),
+                ("Выбор активного отряда, уровень героев (открывающий диапазоны мастерской) и слоты питомцев." if lang == "ru" else "Active squad selection, hero level (which unlocks Workshop brackets), and Pet slots."),
+                ("Окно навыков Diana в Desktop Pension Squad: Piercing Shot 6/10" if lang == "ru" else "Desktop Pension Squad Skills screen for Diana showing Piercing Shot 6/10 and cooldown details"),
+                ("Активные и пассивные навыки" if lang == "ru" else "Active & Passive Skills"),
+                ("Дерево навыков по уровням (Lv.1–30), пресеты билдов и точные коэффициенты урона." if lang == "ru" else "Level-gated skill unlocks (Lv. 1–30), skill presets, and exact damage multipliers."),
+                ("Прогресс глав и склад в Desktop Pension Squad: глава 2, этапы 2-5 — 2-10" if lang == "ru" else "Desktop Pension Squad Chapter 2 Progress map (stages 2-5 through 2-10) alongside Storage and Heroes"),
+                ("Карта глав и этапов" if lang == "ru" else "Chapter & Stage Map"),
+                ("Переключение сложности, прохождение этапов главы и быстрый доступ к складу." if lang == "ru" else "Difficulty selector, chapter stage progression, and side-by-side Storage management."),
+            )
+        )
     body = (
         '<main id="main"><div class="wrap">%s'
         '<section class="tool-hero"><p class="kicker">%s</p><h1>%s</h1>'
@@ -549,6 +579,7 @@ def wiki_page(lang, meta):
     ]
     js = ("<script>\n" + JS.replace("__DATA__", json.dumps(DATA, ensure_ascii=False))
           .replace("__STR__", json.dumps(c, ensure_ascii=False)) + "\n</script>")
+    body = body.replace('<section class="wiki-copy">', wiki_screens_html + '<section class="wiki-copy">', 1)
     return page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl, tail=js)
 
 

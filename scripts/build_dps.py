@@ -735,6 +735,31 @@ def dps_page(lang):
         + '</div>'
         + '<div class="decision" id="decision"><span class="decision-icon" aria-hidden="true">i</span><div>%s</div></div>' % c["decision_init"]
         + '</details></div></div>'
+        + (
+            '<style>.dps-screens{margin:28px 0 34px}.dps-screens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:14px}'
+            '.dps-fig{margin:0;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}'
+            '.dps-fig img{display:block;width:100%%;height:auto;background:#0f172a}'
+            '.dps-fig figcaption{padding:12px 14px;font-size:13px;line-height:1.55;color:var(--muted,#475569)}'
+            '.dps-fig figcaption strong{display:block;color:var(--ink,#0f172a);margin-bottom:3px;font-size:14px}</style>'
+            '<section class="dps-screens" id="ingame-ui">'
+            '<p class="sec-label">%s</p><h2>%s</h2>'
+            '<div class="dps-screens-grid">'
+            '<figure class="dps-fig"><img src="/assets/dps/workshop-fuse-ui.webp" alt="%s" width="800" height="450" loading="lazy">'
+            '<figcaption><strong>%s</strong>%s</figcaption></figure>'
+            '<figure class="dps-fig"><img src="/assets/dps/primordial-gear-lv80.webp" alt="%s" width="943" height="567" loading="lazy">'
+            '<figcaption><strong>%s</strong>%s</figcaption></figure>'
+            '</div></section>'
+            % (
+                ("Скриншоты из игры" if lang == "ru" else "In-Game Reference"),
+                ("Как слияние и снаряжение выглядят в игре" if lang == "ru" else "How Workshop Fusion & Endgame Gear Look In-Game"),
+                ("Интерфейс мастерской Desktop Pension Squad: 9 слотов слияния, вкладки Fuse и Salvage" if lang == "ru" else "Desktop Pension Squad Workshop 9-slot Fuse and Salvage panel with Gear and Level dropdowns"),
+                ("Мастерская: сетка 9 слотов и выбор диапазона" if lang == "ru" else "Workshop 9-Slot Fuse Grid & Bracket Selector"),
+                ("Девять снятых предметов одной редкости и диапазона (Gear / Accessory) объединяются в один — точные проценты игра не показывает." if lang == "ru" else "Nine unequipped items of the same rarity and level bracket go into the anvil (Auto Fill / Fuse), while the game never displays exact upgrade odds."),
+                ("Сравнение снаряжения Primordial ур. 65 и ур. 80 в Desktop Pension Squad" if lang == "ru" else "Desktop Pension Squad Primordial Grade Tyrant Dragon Helm Lv.80 vs Celestial Helm Lv.65 with Marketplace values"),
+                ("Эндгейм-снаряжение Primordial и цена на рынке" if lang == "ru" else "Endgame Primordial Gear & Real Marketplace Values"),
+                ("На высоких диапазонах (ур. 65–80 и 80+) цена продажи сильно растёт — вводите реальную цену в поле Soul выше, чтобы сравнить выгоду слияния и разбора." if lang == "ru" else "High-bracket gear (Lv. 65–80 and 80+) carries steep Marketplace values — enter your live in-game prices in the Soul panel above to compare EV."),
+            )
+        )
         + '<section class="faq" id="faq" style="padding-top:0"><p class="sec-label">%s</p><h2>%s</h2>%s</section>' % (c["faq_kicker"], c["faq_h"], faq_html)
         + '<section class="related"><h2>%s</h2><div class="related-grid">' % c["more_h"]
         + '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (c["more_wiki_href"], c["more_wiki_t"], c["more_wiki_p"])
