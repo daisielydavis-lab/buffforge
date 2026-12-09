@@ -991,7 +991,7 @@ const DOLLARS_PER_YEAR=500000, SERVER_CAP_YEARS=40, OVERALL_CAP_YEARS=1200, LENN
 const MILESTONES=STR.milestones;
 const BASE_METHODS=STR.methods;
 const STORAGE_KEY=STR.storage_key;
-const state={currentJailTime:15,targetAuthority:60,serverAssets:2500000,planLenny:false,dailyHours:3,activeMethodId:'store_runs',activeTab:'calculator',methodFilter:'all',benchCount:1,growMode:'standard',goals:[],logs:[]};
+const state={currentJailTime:15,targetAuthority:60,serverAssets:2500000,planLenny:false,dailyHours:3,activeMethodId:'store_runs',activeTab:'calculator',methodFilter:'all',benchCount:1,growMode:'standard',personalRate:0,goals:[],logs:[]};
 let toastTimer=null;
 const el={kpiPercent:$('kpiPercent'),kpiYearsGap:$('kpiYearsGap'),kpiProgressBar:$('kpiProgressBar'),kpiWipeGain:$('kpiWipeGain'),kpiWipeSub:$('kpiWipeSub'),kpiCashNeeded:$('kpiCashNeeded'),kpiWipesNeeded:$('kpiWipesNeeded'),kpiHoursNeeded:$('kpiHoursNeeded'),kpiDaysSub:$('kpiDaysSub'),currentJailInput:$('currentJailInput'),targetAuthorityInput:$('targetAuthorityInput'),targetMilestoneHint:$('targetMilestoneHint'),serverAssetsInput:$('serverAssetsInput'),assetsCapNote:$('assetsCapNote'),planLennyToggle:$('planLennyToggle'),lennyStatusText:$('lennyStatusText'),dailyHoursRange:$('dailyHoursRange'),dailyHoursLabel:$('dailyHoursLabel'),activeMethodSelect:$('activeMethodSelect'),resetInputsBtn:$('resetInputsBtn'),wipeCapRatio:$('wipeCapRatio'),wipeCapBar:$('wipeCapBar'),nextYearHint:$('nextYearHint'),overCapWarning:$('overCapWarning'),detailPostWipeTotal:$('detailPostWipeTotal'),detailPostWipeGap:$('detailPostWipeGap'),detailMinWipes:$('detailMinWipes'),detailHoursPerYear:$('detailHoursPerYear'),detailNextUnlock:$('detailNextUnlock'),strategyAdviceBox:$('strategyAdviceBox'),methodsBars:$('methodsBars'),methodsTableBody:$('methodsTableBody'),milestonesList:$('milestonesList'),trackerBadge:$('trackerBadge'),addGoalFromCalcBtn:$('addGoalFromCalcBtn'),goalsEmpty:$('goalsEmpty'),goalsList:$('goalsList'),wipeLogForm:$('wipeLogForm'),logYearsInput:$('logYearsInput'),logAssetsInput:$('logAssetsInput'),logNoteInput:$('logNoteInput'),clearLogsBtn:$('clearLogsBtn'),logsEmpty:$('logsEmpty'),logsList:$('logsList'),toast:$('toast')};
 function plural(n,f1,f234,f5){if(n%10===1&&n%100!==11)return f1;if(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))return f234;return f5}
@@ -1000,7 +1000,7 @@ function fmt(x,d){return x.toFixed(d).replace('.',STR.dec)}
 function formatMoney(val){if(!Number.isFinite(val))return '$0';if(val>=1000000)return '$'+(val/1000000).toFixed(val%1000000===0?0:2).replace('.',STR.dec)+'M';if(val>=1000)return '$'+Math.round(val/1000).toLocaleString(STR.locale)+'K';return '$'+Math.round(val).toLocaleString(STR.locale)}
 function escapeText(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showToast(msg){el.toast.textContent=msg;el.toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.toast.classList.remove('show'),2500)}
-function getDynamicMethods(){return BASE_METHODS.map(function(m){const copy=Object.assign({},m);if(copy.id==='contraband'){copy.ratePerHour=m.rate*state.benchCount;copy.name=m.name+' ('+state.benchCount+'x)';}else if(copy.id==='grow_room'){if(state.growMode==='maxed'){copy.ratePerHour=m.maxRate;copy.name=m.maxName;copy.note=m.maxNote;copy.est=true;copy.disputed=false;}else{copy.ratePerHour=m.rate;copy.name=m.name;copy.note=m.note;copy.est=false;copy.disputed=true;}}else{copy.ratePerHour=m.rate;}return copy;});}
+function getDynamicMethods(){const list=BASE_METHODS.map(function(m){const copy=Object.assign({},m);if(copy.id==='contraband'){copy.ratePerHour=m.rate*state.benchCount;copy.name=m.name+' ('+state.benchCount+'x)';}else if(copy.id==='grow_room'){if(state.growMode==='maxed'){copy.ratePerHour=m.maxRate;copy.name=m.maxName;copy.note=m.maxNote;copy.est=true;copy.disputed=false;}else{copy.ratePerHour=m.rate;copy.name=m.name;copy.note=m.note;copy.est=false;copy.disputed=true;}}else{copy.ratePerHour=m.rate;}return copy;});if(state.personalRate>0){list.unshift({id:'personal_loot',name:STR.personal_route_name,rate:state.personalRate,ratePerHour:state.personalRate,note:STR.personal_route_note,setup:STR.personal_route_setup,risk:STR.personal_route_risk,riskClass:'jt-risk-low',tags:['noplot','solo','squad'],est:false,disputed:false});}return list;}
 function getActiveMethod(){const list=getDynamicMethods();return list.find(m=>m.id===state.activeMethodId)||list[0];}
 function loadTracker(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const data=JSON.parse(raw);if(Array.isArray(data.goals))state.goals=data.goals.slice(0,20);if(Array.isArray(data.logs))state.logs=data.logs.slice(0,30);}}catch(e){state.goals=[];state.logs=[];}}
 function saveTracker(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({goals:state.goals.slice(0,20),logs:state.logs.slice(0,30)}));}catch(e){}}
@@ -1165,6 +1165,26 @@ el.wipeLogForm.addEventListener('submit',function(e){
   el.logYearsInput.value=10;el.logAssetsInput.value='';el.logNoteInput.value='';
 });
 loadTracker();
+(function(){
+  try{
+    const qs=new URLSearchParams(window.location.search);
+    const qRate=Number(qs.get('rate'));
+    const banner=$('personalRateBanner');
+    if(Number.isFinite(qRate)&&qRate>=1000&&qRate<=50000000){
+      state.personalRate=Math.round(qRate);
+      state.activeMethodId='personal_loot';
+      if(banner){
+        banner.innerHTML='<span>'+escapeText(STR.personal_banner.replace('{rate}',formatMoney(state.personalRate)))+'</span><a class="btn btn-secondary" style="min-height:32px;padding:4px 12px;font-size:13px" href="'+STR.personal_url+'">'+escapeText(STR.personal_back)+'</a>';
+        banner.classList.remove('jt-hidden');
+      }
+    }else{
+      const saved=JSON.parse(localStorage.getItem('buffforge_rob_personal_rate_v1')||'null');
+      if(saved&&Number.isFinite(saved.rate)&&saved.rate>=1000&&saved.rate<=50000000){
+        state.personalRate=Math.round(saved.rate);
+      }
+    }
+  }catch(e){}
+})();
 el.lennyStatusText.textContent=STR.lenny_off;
 renderAll();
 })();
@@ -1172,7 +1192,28 @@ renderAll();
 
 
 def script_for(lang):
-    return JT_JS.replace("__STR__", json.dumps(JT[lang]["js"], ensure_ascii=False))
+    js_str = dict(JT[lang]["js"])
+    if lang == "en":
+        js_str.update({
+            "personal_route_name": "My Loot Calculator Pace",
+            "personal_route_note": "Your real net cash/hr from logged runs in ROB RUN Loot Profit Calculator.",
+            "personal_route_setup": "Your logged runs",
+            "personal_route_risk": "Real tracked pace",
+            "personal_banner": "Loaded your personal farming pace ({rate}/hr) from Loot Profit Calculator.",
+            "personal_back": "Edit logged runs →",
+            "personal_url": "/rob-run/loot-profit-calculator/#analytics",
+        })
+    else:
+        js_str.update({
+            "personal_route_name": "Мой темп (Калькулятор добычи)",
+            "personal_route_note": "Ваш реальный чистый доход/ч из записанных забегов в Калькуляторе добычи ROB RUN.",
+            "personal_route_setup": "Ваши записанные забеги",
+            "personal_route_risk": "Ваш реальный темп",
+            "personal_banner": "Загружен ваш реальный темп фарма ({rate}/ч) из Калькулятора добычи.",
+            "personal_back": "Изменить забеги →",
+            "personal_url": "/ru/rob-run/loot-profit-calculator/#analytics",
+        })
+    return JT_JS.replace("__STR__", json.dumps(js_str, ensure_ascii=False))
 
 
 def jail_page(lang):
@@ -1196,7 +1237,7 @@ def jail_page(lang):
           faq_ld]
     body = ('<main id="main" class="wrap">%s%s</main>'
             % (crumbs_html(lang, [("ROB RUN", hub_path), (c["card_title"], None)]),
-               body_html(lang).replace(
+               ('<style>.jt-personal-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin:0 0 16px;border-radius:12px;background:linear-gradient(135deg,#FFF1F2 0%,#F0FDFA 100%);border:1px solid #FECDD3;color:var(--ink);font-size:14.5px;font-weight:600}</style>' + body_html(lang).replace('<section class="jt-kpi-grid"', '<div id="personalRateBanner" class="jt-personal-banner jt-hidden" role="status"></div><section class="jt-kpi-grid"', 1)).replace(
             '<tbody id="methodsTableBody"></tbody></table></div></div></section>',
             '<tbody id="methodsTableBody">' + "".join(
                 '<tr><td><strong>{0}</strong><div class="jt-sub">{1}</div></td><td>${2:,}/hr</td><td>{3:.2f} yr/hr</td><td>{4}</td></tr>'.format(
