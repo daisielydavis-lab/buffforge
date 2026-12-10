@@ -111,8 +111,8 @@ STYLE = """<style>
 
 COPY = {
     "en": {
-        "title": "Dawn of War 4 Last Stand XP Calculator (Level 1–30 Planner) — BuffForge",
-        "desc": "Calculate Last Stand XP to any commander level in Warhammer 40,000: Dawn of War IV. Plan remaining runs, playtime and wave rewards with the full level 1–30 and wave 1–20 XP charts.",
+        "title": "Dawn of War 4 Last Stand XP Calculator (Lv.1–30) — BuffForge",
+        "desc": "Calculate Dawn of War IV Last Stand XP to any commander level (1–30, 251,010 max), plan runs and playtime across 20 waves, and track 5 commanders.",
         "eyebrow": "Warhammer 40,000 · Dawn of War IV",
         "h1": "Last Stand XP & Level Planner",
         "lede": "Know exactly how much XP you need for your next wargear unlock or level 30. Estimate remaining runs and playtime from your own match results, or compare wave 1–20 reward scenarios across all five launch commanders.",

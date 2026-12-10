@@ -105,8 +105,8 @@ SCRIPT = """<script>
 def build_en():
     canon = "/aion-2/season-2-guide/"
     alt = {"en": "/aion-2/season-2-guide/", "ru": "/ru/aion-2/season-2-guide/"}
-    title = "AION 2 Season 2 Guide (Dec 16, 2026): Brawler, Roadmap, Prep & KR/TW Winter Update — BuffForge"
-    desc = "Complete AION 2 Global Season 2 guide (Dec 16, 2026): Brawler gauntlet class, Abyss Middle Layer & Outland, new Expeditions, Jan 2027 Housing, Season 1 checklist, plus KR/TW Winter Level 55 roadmap."
+    title = "AION 2 Season 2 Guide (Dec 16): Brawler & Roadmap — BuffForge"
+    desc = "AION 2 Global Season 2 guide (Dec 16, 2026): Brawler class, Abyss Middle Layer & Outland, new Expeditions, Jan Housing, and KR/TW Lv.55 roadmap."
 
     checks = [
         ("c1", "Spend all Season 1 seasonal coins before the Dec 15/16 maintenance cutoff."),

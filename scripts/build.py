@@ -563,7 +563,7 @@ def home_page(lang):
     )
 
     bento_html = (
-        '<section class="v3-bento" id="featured">'
+        '<section id="bf-recent-bar" class="wrap" style="display:none;margin:18px auto 0"><div style="padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line,#e2e8f0);box-shadow:0 2px 8px rgba(15,23,42,.04);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#e11d48)" id="bf-recent-lbl"></span><div id="bf-recent-links" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><button type="button" id="bf-recent-clear" style="background:none;border:none;color:var(--muted,#64748b);font-size:12px;cursor:pointer;text-decoration:underline"></button></div></section><script>(function(){try{var lang=location.pathname.indexOf("/ru/")===0?"ru":"en";var raw=JSON.parse(localStorage.getItem("bf_recent_tools_v1")||"[]");if(!Array.isArray(raw))return;var items=raw.filter(function(x){return x&&x.l===lang;}).slice(0,4);if(!items.length)return;var bar=document.getElementById("bf-recent-bar"),box=document.getElementById("bf-recent-links"),lbl=document.getElementById("bf-recent-lbl"),clr=document.getElementById("bf-recent-clear");if(!bar||!box)return;lbl.textContent=lang==="ru"?"Недавно открытые:":"Recently used:";clr.textContent=lang==="ru"?"Очистить":"Clear";box.innerHTML=items.map(function(x){return \'<a href="\'+x.p+\'" style="display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#f8fafc;border:1px solid #cbd5e1;font-size:13px;font-weight:600;color:#0f172a;text-decoration:none">\'+x.t+\' \u2192</a>\';}).join("");bar.style.display="block";clr.addEventListener("click",function(){localStorage.removeItem("bf_recent_tools_v1");bar.style.display="none";});}catch(e){}})();</script><section class="v3-bento" id="featured">'
         '<article class="v3-card"><div class="v3-card-hd"><h2>%s</h2><span class="sub" id="v3-sidx">01 / 03</span></div>'
         '<div class="v3-spot-media"><img id="v3-simg" src="%s" alt="%s"><span class="v3-spot-tag" id="v3-stag">%s</span>'
         '<span class="v3-img-credit" id="v3-scredit">%s</span>'
@@ -2882,6 +2882,16 @@ def not_found_page(lang="en"):
 # ---------------------------------------------------------------- sitemap / robots / headers
 
 CHANGELOG_ENTRIES = [
+    {
+        "date": "2026-12-09",
+        "game": "Path of Exile 2",
+        "en": ("Campaign Checklist Permanent Reward Audit + Resistance Calculator linkage",
+               "Added automatic missing-stat audit (Spirit, Weapon-Set Points, Fire/Cold/Lightning resists), 1-click gap filters for unclaimed bosses, and direct transfer of free campaign resists into the Resistance Calculator (EN + RU)."),
+        "ru": ("Диагностика пропущенных наград PoE 2 + связка с калькулятором сопротивлений",
+               "Добавлен автоматический аудит недополученных характеристик (дух, очки оружия, сопротивления), фильтры по пропущенным боссам и передача бесплатных сопротивлений кампании в калькулятор."),
+        "url_en": "/path-of-exile-2/campaign-checklist/",
+        "url_ru": "/ru/path-of-exile-2/campaign-checklist/",
+    },
     {
         "date": "2026-12-09",
         "game": "Desktop Pension Squad",
