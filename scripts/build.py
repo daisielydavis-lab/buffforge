@@ -1111,25 +1111,45 @@ def about_page(lang):
     cl_url = "/changelog/" if lang == "en" else "/ru/changelog/"
     if lang == "en":
         editor_sec = (
-            '<section class="about-section" id="editor"><div class="prose">'
-            '<p class="about-eyebrow">Editorial &amp; Data Maintenance</p>'
-            '<h2 class="about-h2">Maintained by %s</h2>'
-            '<p>BuffForge is edited and maintained by <strong>%s</strong> (<a href="%s" target="_blank" rel="me noopener">@chloequinn.games on Medium</a>). '
-            'Every tool formula, client build number, and patch change is verified against public game data before publishing and logged in our '
-            '<a href="%s">Data Verification &amp; Update Changelog</a>. Spot an outdated number or want to share a verified in-game test? '
-            'Email <a href="mailto:%s">%s</a>.</p></div></section>'
-            % (EDITOR_NAME, EDITOR_NAME, EDITOR_URL, cl_url, EMAIL, EMAIL)
+            '<section class="about-section" id="editor"><div class="prose" style="background:#fff;border:1px solid var(--line,#e2e8f0);border-left:4px solid var(--accent,#e11d48);border-radius:14px;padding:24px 26px">'
+            '<p class="about-eyebrow">Who Runs BuffForge</p>'
+            '<h2 class="about-h2" style="margin-top:4px">Hi, I\u2019m %s</h2>'
+            '<p>I\u2019m a PC gamer who enjoys exploring game mechanics, discovering hidden content, and finding smarter ways to progress through games. '
+            'I started BuffForge around a simple idea: spend less time digging through scattered spreadsheets, guides, and complicated game data, and more time actually playing.</p>'
+            '<p>Rather than simply publishing more static articles, I try to turn useful gaming information into interactive tools players can actually use:</p>'
+            '<ul style="margin:10px 0 14px;padding-left:20px;line-height:1.7">'
+            '<li>Interactive gaming tools and calculators</li>'
+            '<li>Character builds and game mechanics</li>'
+            '<li>Achievement and progression resources</li>'
+            '<li>Loot, rewards, and resource optimization</li>'
+            '<li>Practical guides for both new and experienced players</li>'
+            '</ul>'
+            '<p>I\u2019m continually exploring new games, checking patch changes in our <a href="%s">Data Verification &amp; Update Changelog</a>, '
+            'and sharing discoveries, walkthroughs, and gameplay tips on <a href="%s" target="_blank" rel="me noopener">Medium (@chloequinn.games)</a>. '
+            'If you spot an outdated number or have an idea for a useful tool, reach out anytime at <a href="mailto:%s">%s</a>. Happy gaming!</p>'
+            '</div></section>'
+            % (EDITOR_NAME, cl_url, EDITOR_URL, EMAIL, EMAIL)
         )
     else:
         editor_sec = (
-            '<section class="about-section" id="editor"><div class="prose">'
-            '<p class="about-eyebrow">Редакция и проверка данных</p>'
-            '<h2 class="about-h2">Редактор проекта — %s</h2>'
-            '<p>BuffForge ведёт и проверяет <strong>%s</strong> (<a href="%s" target="_blank" rel="me noopener">@chloequinn.games на Medium</a>). '
-            'Каждая формула, номер сборки клиента и изменение патча сверяются по открытым источникам и фиксируются в '
-            '<a href="%s">журнале обновлений и проверок данных</a>. Нашли устаревшее число или хотите прислать свой тест из игры? '
-            'Пишите на <a href="mailto:%s">%s</a>.</p></div></section>'
-            % (EDITOR_NAME, EDITOR_NAME, EDITOR_URL, cl_url, EMAIL, EMAIL)
+            '<section class="about-section" id="editor"><div class="prose" style="background:#fff;border:1px solid var(--line,#e2e8f0);border-left:4px solid var(--accent,#e11d48);border-radius:14px;padding:24px 26px">'
+            '<p class="about-eyebrow">Кто ведёт BuffForge</p>'
+            '<h2 class="about-h2" style="margin-top:4px">Привет, я %s</h2>'
+            '<p>Я ПК-игрок, которому нравится разбираться в игровых механиках, находить скрытый контент и искать более удобные способы прохождения. '
+            'Идея BuffForge проста: тратить меньше времени на разрозненные таблицы, гайды и сложные формулы — и больше времени на саму игру.</p>'
+            '<p>Вместо того чтобы просто публиковать очередные статичные статьи, я стараюсь превращать полезную игровую информацию в интерактивные инструменты:</p>'
+            '<ul style="margin:10px 0 14px;padding-left:20px;line-height:1.7">'
+            '<li>Интерактивные игровые инструменты и калькуляторы</li>'
+            '<li>Билды персонажей и разбор механик</li>'
+            '<li>Чек-листы достижений и прогресса</li>'
+            '<li>Оптимизация добычи, наград и ресурсов</li>'
+            '<li>Практические гайды для новичков и опытных игроков</li>'
+            '</ul>'
+            '<p>Все проверки патчей фиксируются в <a href="%s">журнале обновлений и проверок данных</a>, а заметками, находками и разборами я делюсь на '
+            '<a href="%s" target="_blank" rel="me noopener">Medium (@chloequinn.games)</a>. '
+            'Если заметите устаревшую цифру или захотите предложить идею для инструмента — пишите на <a href="mailto:%s">%s</a>. Удачной игры!</p>'
+            '</div></section>'
+            % (EDITOR_NAME, cl_url, EDITOR_URL, EMAIL, EMAIL)
         )
     body = (
         '<main id="main" class="wrap">%s%s%s%s%s%s%s%s%s<p class="about-affil">%s</p>%s</main>'
