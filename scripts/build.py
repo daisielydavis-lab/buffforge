@@ -800,10 +800,12 @@ def home_page(lang):
         '})();</script>' % cfg
     )
 
+    from home_v5 import render_v5_sections
+    v5_html = render_v5_sections(lang, prefix)
     body = (
-        '<main id="main">%s%s<div class="wrap">%s%s%s%s%s</div>'
+        '<main id="main">%s%s<div class="wrap">%s%s%s%s</div>'
         '<section class="faq wrap" id="faq"><p class="sec-label">%s</p><h2>%s</h2>%s</section>%s</main>'
-        % (gstrip_html, hero_html, mq_html, bento_html, showcase_html, lab_html, dir_html,
+        % (gstrip_html, hero_html, mq_html, bento_html, v5_html, dir_html,
            c["faq_label"], c["faq_h"], faq_items, script_html)
     )
     canon = "/" if lang == "en" else "/ru/"
