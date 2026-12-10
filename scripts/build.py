@@ -1033,10 +1033,12 @@ def about_page(lang):
         '<p class="about-lede">%s</p><p class="about-para">%s</p>'
         '<div class="about-cta-row"><a class="btn btn-primary" href="%s">%s</a>'
         '<a class="btn btn-secondary" href="#how-it-works">%s</a></div></div>'
-        '<div class="about-art" aria-hidden="true"><div class="about-art-glow"></div>'
-        '<div class="about-art-title">%s</div>%s</div></section>'
+        '<div class="about-art" style="padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#eef4f6">'
+        '<img src="/assets/about/about-hero-forge.webp" alt="%s" width="1120" height="840" style="display:block;width:100%%;height:100%%;object-fit:cover">'
+        '</div></section>'
         % (ui["eyebrow"], c["h1"], c["lede"], what, home_url,
-           ui["cta_hubs"], ui["cta_how"], ui["art_title"], art_cards)
+           ui["cta_hubs"], ui["cta_how"],
+           ("Иллюстрация BuffForge: наковальня с интерактивными виджетами для игр" if lang == "ru" else "BuffForge editorial illustration: glowing forge anvil surrounded by interactive gaming tool widgets"))
     )
     statement = (
         '<section class="about-statement"><div><p class="about-eyebrow">%s</p>'
@@ -1111,7 +1113,7 @@ def about_page(lang):
     cl_url = "/changelog/" if lang == "en" else "/ru/changelog/"
     if lang == "en":
         editor_sec = (
-            '<section class="about-section" id="editor"><div class="prose" style="background:#fff;border:1px solid var(--line,#e2e8f0);border-left:4px solid var(--accent,#e11d48);border-radius:14px;padding:24px 26px">'
+            '<style>.about-ed-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line,#e2e8f0);border-left:4px solid var(--accent,#e11d48);border-radius:16px;padding:26px 28px}.about-ed-art{border-radius:14px;overflow:hidden;background:#f8fafc;border:1px solid var(--line,#e2e8f0)}.about-ed-art img{display:block;width:100%%;height:auto}@media(max-width:860px){.about-ed-grid{grid-template-columns:1fr;padding:20px}}</style><section class="about-section" id="editor"><div class="about-ed-grid"><div class="prose" style="max-width:none;margin:0">'
             '<p class="about-eyebrow">Who Runs BuffForge</p>'
             '<h2 class="about-h2" style="margin-top:4px">Hi, I\u2019m %s</h2>'
             '<p>I\u2019m a PC gamer who enjoys exploring game mechanics, discovering hidden content, and finding smarter ways to progress through games. '
@@ -1126,13 +1128,14 @@ def about_page(lang):
             '</ul>'
             '<p>I\u2019m continually exploring new games, checking patch changes in our <a href="%s">Data Verification &amp; Update Changelog</a>, '
             'and sharing discoveries, walkthroughs, and gameplay tips on <a href="%s" target="_blank" rel="me noopener">Medium (@chloequinn.games)</a>. '
-            'If you spot an outdated number or have an idea for a useful tool, reach out anytime at <a href="mailto:%s">%s</a>. Happy gaming!</p>'
+            'If you spot an outdated number or have an idea for a useful tool, reach out anytime at <a href="mailto:%s">%s</a>. Happy gaming!</p></div>'
+            '<div class="about-ed-art"><img src="/assets/about/about-chloe-desk.webp" alt="Isometric PC gamer desk illustration with dual monitors, mechanical keyboard, headphones, and coffee mug" width="1120" height="840" loading="lazy"></div>'
             '</div></section>'
             % (EDITOR_NAME, cl_url, EDITOR_URL, EMAIL, EMAIL)
         )
     else:
         editor_sec = (
-            '<section class="about-section" id="editor"><div class="prose" style="background:#fff;border:1px solid var(--line,#e2e8f0);border-left:4px solid var(--accent,#e11d48);border-radius:14px;padding:24px 26px">'
+            '<style>.about-ed-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line,#e2e8f0);border-left:4px solid var(--accent,#e11d48);border-radius:16px;padding:26px 28px}.about-ed-art{border-radius:14px;overflow:hidden;background:#f8fafc;border:1px solid var(--line,#e2e8f0)}.about-ed-art img{display:block;width:100%%;height:auto}@media(max-width:860px){.about-ed-grid{grid-template-columns:1fr;padding:20px}}</style><section class="about-section" id="editor"><div class="about-ed-grid"><div class="prose" style="max-width:none;margin:0">'
             '<p class="about-eyebrow">Кто ведёт BuffForge</p>'
             '<h2 class="about-h2" style="margin-top:4px">Привет, я %s</h2>'
             '<p>Я ПК-игрок, которому нравится разбираться в игровых механиках, находить скрытый контент и искать более удобные способы прохождения. '
@@ -1147,7 +1150,8 @@ def about_page(lang):
             '</ul>'
             '<p>Все проверки патчей фиксируются в <a href="%s">журнале обновлений и проверок данных</a>, а заметками, находками и разборами я делюсь на '
             '<a href="%s" target="_blank" rel="me noopener">Medium (@chloequinn.games)</a>. '
-            'Если заметите устаревшую цифру или захотите предложить идею для инструмента — пишите на <a href="mailto:%s">%s</a>. Удачной игры!</p>'
+            'Если заметите устаревшую цифру или захотите предложить идею для инструмента — пишите на <a href="mailto:%s">%s</a>. Удачной игры!</p></div>'
+            '<div class="about-ed-art"><img src="/assets/about/about-chloe-desk.webp" alt="Изометрическая иллюстрация рабочего места ПК-игрока с двумя мониторами, механической клавиатурой и наушниками" width="1120" height="840" loading="lazy"></div>'
             '</div></section>'
             % (EDITOR_NAME, cl_url, EDITOR_URL, EMAIL, EMAIL)
         )
