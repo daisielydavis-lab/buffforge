@@ -192,7 +192,7 @@ CHEATS = [
 
 COPY = {
     "en": {
-        "title": "GTA 6 Cheat Codes Lookup & Unlock Tracker (PS5 & Xbox) — BuffForge",
+        "title": "GTA 6 Cheat Codes & Unlock Tracker (PS5 / Xbox) — BuffForge",
         "desc": "Interactive GTA 6 cheat code lookup and Cheat Challenge unlock tracker for PS5 and Xbox. Visual D-pad sequences, confirmed codes filter, and local progress saving.",
         "h1": "GTA 6 Cheat Codes & Unlock Tracker",
         "lede": "Every verified GTA 6 cheat code and Cheat Challenge for PlayStation 5 and Xbox Series X|S. Filter by category, toggle confirmed D-pad codes, and tick off challenges as you unlock them in post-game.",

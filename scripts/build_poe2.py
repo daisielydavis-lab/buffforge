@@ -737,6 +737,16 @@ def resistance_body(lang):
           '<select id="pen">%s</select></div></div>' % (c["pen_label"], pen_opts)
         + '<div class="field"><label for="target">%s</label><div class="select-wrap">'
           '<select id="target">%s</select></div></div></div>' % (c["target_label"], tgt_opts)
+        + (
+            '<div id="campBanner" style="display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fef2f2;border:1px solid #fecdd3">'
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">'
+            '<div><strong id="campTitle" style="color:#9f1239;font-size:14px"></strong>'
+            '<p id="campSub" style="margin:3px 0 0;font-size:13px;color:#475569"></p></div>'
+            '<label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer">'
+            '<input type="checkbox" id="applyCampRes"> <span>'
+            + ("Учитывать бесплатные бонусы кампании" if lang == "ru" else "Include unclaimed campaign resists")
+            + '</span></label></div></div>'
+        )
         + '<p class="field-help" style="margin-top:14px">%s</p>' % c["hint"]
         + '<div class="table-scroll"><table class="poe-table"><thead><tr>'
         + '<th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th>'
@@ -745,6 +755,7 @@ def resistance_body(lang):
         + '<p id="summary" style="margin-top:14px"></p>'
         + '<p><button id="reset" type="button" class="btn btn-secondary">%s</button></p></section>'
         % c["reset"]
+        + ('<section class="panel" id="ingame-ui" style="margin-top:18px"><div class="panel-title"><h2>' + ('Панель сопротивлений и духа в игре' if lang == 'ru' else 'Where to Read Uncapped Resistances In-Game') + '</h2></div><figure style="margin:12px 0 0;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:12px;overflow:hidden;max-width:640px"><img src="/assets/poe2/character-resistances-ui.webp" alt="' + ('Окно персонажа Path of Exile 2: Дух 100 и сопротивления с числом без капа в скобках, например Cold 76% (98%)' if lang == 'ru' else 'Path of Exile 2 Character sheet showing Spirit 100 and capped vs uncapped Resistances such as Cold 76% (98%)') + '" width="640" height="575" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:11px 14px;font-size:13px;line-height:1.55;color:var(--muted,#475569)"><strong style="display:block;color:var(--ink,#0f172a);margin-bottom:3px">' + ('Берите число в скобках (без капа), например Cold 76% (98%)' if lang == 'ru' else 'Always enter the number in parentheses (e.g. Cold 76% (98%) → enter 98)') + '</strong>'+ ('В окне персонажа Path of Exile 2 первое число ограничено капом (75% или 76%), а реальное значение без капа указано в скобках. Вводите именно его, чтобы не ошибиться при смене вещей.' if lang == 'ru' else 'In Path of Exile 2, the first percentage is capped while the number in parentheses is your true uncapped resistance. Enter the uncapped figure above so gear swaps calculate accurately.')+ '</figcaption></figure></section>')
         + '<section class="panel"><div class="panel-title"><h2 id="guide">%s</h2></div><p>%s</p>' % (c["guide_h"], c["guide_p"])
         + '<p><a href="%s" target="_blank" rel="noopener noreferrer">%s</a> \u00b7 '
           '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></section>'
@@ -760,20 +771,58 @@ RES_JS = """
   var target = document.getElementById('target');
   var mode = document.getElementById('mode');
   var summary = document.getElementById('summary');
+  var camp = {fire: 0, cold: 0, lightning: 0, profile: ''};
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('src') === 'checklist') {
+      camp.fire = Math.max(0, Math.min(10, Number(qs.get('cf') || 0)));
+      camp.cold = Math.max(0, Math.min(10, Number(qs.get('cc') || 0)));
+      camp.lightning = Math.max(0, Math.min(10, Number(qs.get('cl') || 0)));
+      camp.profile = qs.get('prof') || 'Default';
+    } else {
+      var savedCamp = JSON.parse(localStorage.getItem('bf_poe2_campaign_res_v1') || 'null');
+      if (savedCamp) {
+        camp.fire = Number(savedCamp.fire || 0);
+        camp.cold = Number(savedCamp.cold || 0);
+        camp.lightning = Number(savedCamp.lightning || 0);
+        camp.profile = savedCamp.profile || 'Default';
+      }
+    }
+  } catch (e) {}
+  var campSum = camp.fire + camp.cold + camp.lightning;
+  var campBanner = document.getElementById('campBanner');
+  var applyCamp = document.getElementById('applyCampRes');
+  if (campBanner && campSum > 0) {
+    campBanner.style.display = 'block';
+    document.getElementById('campTitle').textContent = STR.campTitle.replace('{p}', camp.profile).replace('{n}', String(campSum));
+    var parts = [];
+    if (camp.fire) parts.push(STR.elFire + ' +' + camp.fire + '% (Blackjaw)');
+    if (camp.cold) parts.push(STR.elCold + ' +' + camp.cold + '% (Beira)');
+    if (camp.lightning) parts.push(STR.elLight + ' +' + camp.lightning + '% (Garukhan)');
+    document.getElementById('campSub').textContent = STR.campSub + parts.join(' \u00b7 ');
+    if (applyCamp) applyCamp.addEventListener('change', calc);
+  }
   function calc() {
-    var current = +pen.value, targetP = target.value === 'same' ? current : +target.value, total = 0;
+    var current = +pen.value, targetP = target.value === 'same' ? current : +target.value, total = 0, campCover = 0;
+    var bonusArr = [camp.fire, camp.cold, camp.lightning, 0];
+    var useCamp = applyCamp && applyCamp.checked;
     rows.forEach(function (r, i) {
       var vals = Array.prototype.slice.call(r.querySelectorAll('input')).map(function (x) { return Number(x.value); });
       var base = vals[0], old = vals[1], nw = vals[2], cap = vals[3];
       cap = Math.min(90, Math.max(0, cap));
-      var raw = base - old + nw - (i === 3 ? 0 : (mode.value === 'raw' ? targetP : targetP - current));
+      var freeCamp = bonusArr[i] || 0;
+      var raw = base - old + nw + (useCamp ? freeCamp : 0) - (i === 3 ? 0 : (mode.value === 'raw' ? targetP : targetP - current));
       var effective = Math.min(raw, cap);
       var gap = Math.max(0, cap - raw);
       var over = Math.max(0, raw - cap);
       total += gap;
-      r.querySelector('[data-out]').innerHTML = '<strong class="' + (gap ? 'poe-bad' : 'poe-good') + '">' + effective.toFixed(1) + '%</strong><br><small>' + STR.uncapped + ' ' + raw.toFixed(1) + '% \\u00b7 ' + (gap ? STR.gap + ' ' + gap.toFixed(1) : STR.overcap + ' ' + over.toFixed(1)) + '%</small>';
+      if (!useCamp && gap > 0 && freeCamp > 0) campCover += Math.min(gap, freeCamp);
+      var campHint = (!useCamp && gap > 0 && freeCamp > 0)
+        ? ('<br><small style="color:#0d9488;font-weight:600">' + STR.campFreeTag.replace('{c}', String(Math.min(gap, freeCamp).toFixed(0))).replace('{g}', String(Math.max(0, gap - freeCamp).toFixed(1))) + '</small>')
+        : '';
+      r.querySelector('[data-out]').innerHTML = '<strong class="' + (gap ? 'poe-bad' : 'poe-good') + '">' + effective.toFixed(1) + '%</strong><br><small>' + STR.uncapped + ' ' + raw.toFixed(1) + '% \\u00b7 ' + (gap ? STR.gap + ' ' + gap.toFixed(1) : STR.overcap + ' ' + over.toFixed(1)) + '%</small>' + campHint;
     });
-    summary.textContent = STR.summary.replace('{n}', total.toFixed(1));
+    summary.textContent = STR.summary.replace('{n}', total.toFixed(1)) + (campCover > 0 ? (' ' + STR.campSumNote.replace('{c}', campCover.toFixed(0)).replace('{g}', Math.max(0, total - campCover).toFixed(1))) : '');
   }
   document.querySelectorAll('input,select').forEach(function (x) { x.addEventListener('input', calc); });
   document.getElementById('reset').addEventListener('click', function () {
@@ -792,7 +841,17 @@ RES_JS = """
 
 def resistance_page(lang):
     c = POE[lang]["resistance"]
-    js = RES_JS.replace("__STR__", json.dumps(c["js"], ensure_ascii=False))
+    js_str = dict(c["js"])
+    js_str.update({
+        "campTitle": ("Из вашего чек-листа ({p}): доступно +{n}% бесплатных сопротивлений кампании" if lang == "ru" else "From your Campaign Checklist ({p}): +{n}% free campaign resists unclaimed"),
+        "campSub": ("Пропущенные боссы: " if lang == "ru" else "Unclaimed bosses: "),
+        "elFire": "Огонь" if lang == "ru" else "Fire",
+        "elCold": "Холод" if lang == "ru" else "Cold",
+        "elLight": "Молния" if lang == "ru" else "Lightning",
+        "campFreeTag": ("Кампания закроет +{c}% · вещами нужно ещё {g}%" if lang == "ru" else "Campaign covers +{c}% · Gear needs {g}%"),
+        "campSumNote": ("(Из них {c} п.п. закрываются боссами кампании, вещами нужно {g} п.п.)" if lang == "ru" else "({c} pp recoverable free from campaign bosses; {g} pp needed from gear.)"),
+    })
+    js = RES_JS.replace("__STR__", json.dumps(js_str, ensure_ascii=False))
     return tool_page(lang, "resistance", resistance_body(lang), js)
 
 
@@ -806,6 +865,40 @@ def checklist_body(lang):
         + '<div class="stat"><em>%s</em><strong id="points"></strong></div>' % c["points_label"]
         + '<div class="stat"><em>%s</em><strong id="spirit"></strong></div></div>' % c["spirit_label"]
         + '<div class="wlh-progress"><span id="progress" style="width:0%"></span></div>'
+        + (
+            '<style>.poe-audit{border-left:4px solid var(--accent,#e11d48);margin-top:16px}'
+            '.poe-audit-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}'
+            '.poe-audit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}'
+            '.poe-gap-card{background:var(--bg,#f8fafc);border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:10px 12px}'
+            '.poe-gap-card em{display:block;font-style:normal;font-size:12px;color:var(--muted,#475569)}'
+            '.poe-gap-card strong{font-size:18px;color:var(--accent,#e11d48)}'
+            '.poe-gap-card.ok strong{color:#0d9488}'
+            '.poe-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}'
+            '.poe-pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line,#cbd5e1);background:#fff;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink,#0f172a)}'
+            '.poe-pill.active{background:var(--accent,#e11d48);border-color:var(--accent,#e11d48);color:#fff}'
+            '.poe-link-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line,#e2e8f0)}</style>'
+            '<section class="panel poe-audit" id="auditPanel">'
+            '<div class="poe-audit-head"><div><h2 style="margin:0;font-size:18px">'
+            + ("Диагностика пропущенных постоянных наград" if lang == "ru" else "Permanent Reward Audit")
+            + '</h2><p class="field-help" style="margin:4px 0 0" id="auditSub"></p></div></div>'
+            '<div class="poe-audit-grid">'
+            '<div class="poe-gap-card" id="gapSpirit"><em>' + ("Недополученный дух" if lang == "ru" else "Missing Spirit") + '</em><strong id="gapSpiritVal">+0</strong></div>'
+            '<div class="poe-gap-card" id="gapPts"><em>' + ("Очки комплектов" if lang == "ru" else "Missing Weapon-Set") + '</em><strong id="gapPtsVal">+0</strong></div>'
+            '<div class="poe-gap-card" id="gapFire"><em>' + ("Огонь (Blackjaw)" if lang == "ru" else "Fire Res (Blackjaw)") + '</em><strong id="gapFireVal">+0%</strong></div>'
+            '<div class="poe-gap-card" id="gapCold"><em>' + ("Холод (Beira)" if lang == "ru" else "Cold Res (Beira)") + '</em><strong id="gapColdVal">+0%</strong></div>'
+            '<div class="poe-gap-card" id="gapLight"><em>' + ("Молния (Garukhan)" if lang == "ru" else "Lightning (Garukhan)") + '</em><strong id="gapLightVal">+0%</strong></div>'
+            '</div>'
+            '<div class="poe-pills" id="gapPills">'
+            '<button type="button" class="poe-pill active" data-gap="all">' + ("Все награды" if lang == "ru" else "All rewards") + '</button>'
+            '<button type="button" class="poe-pill" data-gap="res">' + ("Добить сопротивления" if lang == "ru" else "Recover missing Resistances") + '</button>'
+            '<button type="button" class="poe-pill" data-gap="spirit">' + ("Добить дух (+Spirit)" if lang == "ru" else "Recover missing Spirit") + '</button>'
+            '<button type="button" class="poe-pill" data-gap="pts">' + ("Добить очки оружия" if lang == "ru" else "Recover Weapon-Set Points") + '</button>'
+            '</div>'
+            '<div class="poe-link-bar"><span id="auditResNote" class="field-help" style="margin:0"></span>'
+            '<a id="sendResBtn" class="btn btn-primary" href="' + ("/ru/path-of-exile-2/resistance-calculator/" if lang == "ru" else "/path-of-exile-2/resistance-calculator/") + '">'
+            + ("Передать в калькулятор сопротивлений →" if lang == "ru" else "Send missing resists to Resistance Calculator →")
+            + '</a></div></section>'
+        )
         + '<section class="panel"><div class="poe-grid4">'
         + '<div class="field"><label for="act">%s</label><div class="select-wrap">'
           '<select id="act"><option>%s</option></select></div></div>' % (c["chapter_label"], c["all"])
@@ -849,17 +942,74 @@ CHECK_JS = """
   var totalPoints = data.reduce(function (s, x) { return s + x[4]; }, 0);
   var totalSpirit = data.reduce(function (s, x) { return s + x[5]; }, 0);
   var acts = [];
+  var gapMode = 'all';
   data.forEach(function (x) { if (acts.indexOf(x[0]) === -1) acts.push(x[0]); });
   acts.forEach(function (a) { el('act').add(new Option(a, a)); });
+  function setGapCard(id, valId, n, suffix) {
+    var c = el(id), v = el(valId);
+    if (!c || !v) return;
+    v.textContent = n > 0 ? ('+' + n + (suffix || '')) : ('0' + (suffix || ''));
+    c.classList.toggle('ok', n === 0);
+  }
+  function updateAudit(ids) {
+    var claimedPts = ids.reduce(function (s, i) { return s + ((data[i] || [])[4] || 0); }, 0);
+    var claimedSp = ids.reduce(function (s, i) { return s + ((data[i] || [])[5] || 0); }, 0);
+    var missPts = Math.max(0, totalPoints - claimedPts);
+    var missSp = Math.max(0, totalSpirit - claimedSp);
+    var missCold = ids.indexOf(0) === -1 ? 10 : 0;
+    var missLight = ids.indexOf(7) === -1 ? 10 : 0;
+    var missFire = ids.indexOf(10) === -1 ? 10 : 0;
+    setGapCard('gapSpirit', 'gapSpiritVal', missSp, '');
+    setGapCard('gapPts', 'gapPtsVal', missPts, '');
+    setGapCard('gapFire', 'gapFireVal', missFire, '%');
+    setGapCard('gapCold', 'gapColdVal', missCold, '%');
+    setGapCard('gapLight', 'gapLightVal', missLight, '%');
+    var totalRes = missFire + missCold + missLight;
+    var prof = el('profile').value.trim() || 'Default';
+    var sub = el('auditSub');
+    if (sub) {
+      sub.textContent = STR.auditSub.replace('{p}', prof).replace('{m}', String(data.length - ids.length));
+    }
+    var note = el('auditResNote');
+    if (note) {
+      note.textContent = totalRes > 0 ? STR.auditResMiss.replace('{n}', String(totalRes)) : STR.auditResDone;
+    }
+    var btn = el('sendResBtn');
+    if (btn) {
+      btn.href = STR.resBase + '?cf=' + missFire + '&cc=' + missCold + '&cl=' + missLight + '&prof=' + encodeURIComponent(prof) + '&src=checklist';
+      btn.textContent = totalRes > 0 ? STR.sendResMiss.replace('{n}', String(totalRes)) : STR.sendResDone;
+    }
+    try {
+      localStorage.setItem('bf_poe2_campaign_res_v1', JSON.stringify({
+        fire: missFire, cold: missCold, lightning: missLight, profile: prof, updated: new Date().toISOString().slice(0, 10)
+      }));
+    } catch (e) {}
+  }
+  document.querySelectorAll('#gapPills .poe-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      gapMode = btn.getAttribute('data-gap') || 'all';
+      document.querySelectorAll('#gapPills .poe-pill').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      if (gapMode !== 'all' && el('filter').options.length > 1) {
+        el('filter').selectedIndex = 1;
+      }
+      render();
+    });
+  });
   function render() {
     var ids = done();
     el('count').textContent = ids.length + ' / ' + data.length;
     el('points').textContent = ids.reduce(function (s, i) { return s + ((data[i] || [])[4] || 0); }, 0) + ' / ' + totalPoints;
     el('spirit').textContent = ids.reduce(function (s, i) { return s + ((data[i] || [])[5] || 0); }, 0) + ' / ' + totalSpirit;
     el('progress').style.width = ids.length / data.length * 100 + '%';
+    updateAudit(ids);
     var q = el('search').value.toLowerCase();
     var html = data.map(function (x, i) { return {x: x, i: i}; }).filter(function (o) {
-      return (el('act').value === STR.all || o.x[0] === el('act').value)
+      var gapOk = true;
+      if (gapMode === 'res') gapOk = (o.i === 0 || o.i === 7 || o.i === 10 || o.i === 17);
+      else if (gapMode === 'spirit') gapOk = (o.x[5] > 0);
+      else if (gapMode === 'pts') gapOk = (o.x[4] > 0);
+      return gapOk
+        && (el('act').value === STR.all || o.x[0] === el('act').value)
         && o.x.join(' ').toLowerCase().indexOf(q) !== -1
         && (el('filter').value === STR.all || (el('filter').value === STR.claimed) === (ids.indexOf(o.i) !== -1));
     }).map(function (o) {
@@ -897,10 +1047,18 @@ def checklist_page(lang):
     c = POE[lang]["checklist"]
     data = CHECKLIST_EN if lang == "en" else CHECKLIST_RU
     str_obj = dict(c["js"])
-    str_obj.update({"all": c["all"], "claimed": c["claimed"],
-                    "saved": c["saved"], "no_storage": c["no_storage"],
-                    "reset_confirm": c["reset_confirm"],
-                    "no_match": c["no_match"]})
+    str_obj.update({
+        "all": c["all"], "claimed": c["claimed"],
+        "saved": c["saved"], "no_storage": c["no_storage"],
+        "reset_confirm": c["reset_confirm"],
+        "no_match": c["no_match"],
+        "resBase": "/ru/path-of-exile-2/resistance-calculator/" if lang == "ru" else "/path-of-exile-2/resistance-calculator/",
+        "auditSub": ("Персонаж: {p} · осталось забрать {m} наград" if lang == "ru" else "Character: {p} · {m} unclaimed permanent rewards remaining"),
+        "auditResMiss": ("+{n}% стихийных сопротивлений можно бесплатно добрать с пропущенных боссов кампании (без смены экипировки)." if lang == "ru" else "+{n}% combined elemental resistance is still free to recover from unclaimed campaign bosses before buying gear."),
+        "auditResDone": ("Все 3 фиксированных бонуса стихийных сопротивлений кампании (+10% Огонь/Холод/Молния) уже получены." if lang == "ru" else "All 3 fixed campaign elemental resistance rewards (+10% Fire/Cold/Lightning) are claimed."),
+        "sendResMiss": ("Передать +{n}% в калькулятор сопротивлений →" if lang == "ru" else "Send +{n}% free resists to Resistance Calculator →"),
+        "sendResDone": ("Открыть калькулятор сопротивлений →" if lang == "ru" else "Open Resistance Calculator →"),
+    })
     js = CHECK_JS.replace("__STR__", json.dumps(str_obj, ensure_ascii=False))
     js = js.replace("__DATA__", json.dumps(data, ensure_ascii=False))
     return tool_page(lang, "checklist", checklist_body(lang), js)

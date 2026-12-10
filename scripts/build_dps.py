@@ -20,10 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 COPY = {
     "en": {
-        "title": "DPS Fusion Calculator v1.0.9: Fuse Odds, Upgrade Planner & Salvage — BuffForge",
-        "desc": ("Updated Desktop Pension Squad fusion calculator (v1.0.9, build 27112704). "
-                 "Check all 10 level brackets, compare pre-v1.0.8 vs v1.0.9 odds (80% Epic→Legendary, "
-                 "50% Legendary→Immortal), plan items needed for 90%/95%/99% success, and compare Soul salvage."),
+        "title": "DPS Fusion Calculator v1.0.9: Odds & Planner — BuffForge",
+        "desc": "Verified v1.0.9 (build 27112704) Desktop Pension Squad 9-item fusion odds for all 10 brackets, Upgrade Planner, pre-v1.0.8 diff, and Soul EV.",
         "crumb": "Fuse or Salvage Calculator",
         "kicker": "Desktop Pension Squad · Workshop v1.0.9",
         "h1": "DPS Fusion Calculator: v1.0.9 Odds, Upgrade Planner & Salvage",
@@ -144,10 +142,8 @@ COPY = {
         },
     },
     "ru": {
-        "title": "Калькулятор слияния DPS v1.0.9: шансы, планировщик и разбор на Soul — BuffForge",
-        "desc": ("Обновлённый калькулятор слияния Desktop Pension Squad (v1.0.9, сборка 27112704). "
-                 "Все 10 диапазонов уровней, сравнение старых и новых шансов (80% Epic→Legendary, "
-                 "50% Legendary→Immortal), планировщик предметов на 90%/95%/99% и сравнение Soul."),
+        "title": "Калькулятор слияния DPS v1.0.9 и планировщик — BuffForge",
+        "desc": "Проверенные шансы слияния 9 предметов DPS v1.0.9 (сборка 27112704) по всем 10 диапазонам, планировщик цели, сравнение с до v1.0.8 и Soul.",
         "crumb": "Калькулятор слияния и разбора",
         "kicker": "Desktop Pension Squad · Мастерская v1.0.9",
         "h1": "Калькулятор слияния DPS: шансы v1.0.9, планировщик и Soul",
@@ -739,6 +735,31 @@ def dps_page(lang):
         + '</div>'
         + '<div class="decision" id="decision"><span class="decision-icon" aria-hidden="true">i</span><div>%s</div></div>' % c["decision_init"]
         + '</details></div></div>'
+        + (
+            '<style>.dps-screens{margin:28px 0 34px}.dps-screens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:14px}'
+            '.dps-fig{margin:0;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}'
+            '.dps-fig img{display:block;width:100%%;height:auto;background:#0f172a}'
+            '.dps-fig figcaption{padding:12px 14px;font-size:13px;line-height:1.55;color:var(--muted,#475569)}'
+            '.dps-fig figcaption strong{display:block;color:var(--ink,#0f172a);margin-bottom:3px;font-size:14px}</style>'
+            '<section class="dps-screens" id="ingame-ui">'
+            '<p class="sec-label">%s</p><h2>%s</h2>'
+            '<div class="dps-screens-grid">'
+            '<figure class="dps-fig"><img src="/assets/dps/workshop-fuse-ui.webp" alt="%s" width="800" height="450" loading="lazy">'
+            '<figcaption><strong>%s</strong>%s</figcaption></figure>'
+            '<figure class="dps-fig"><img src="/assets/dps/primordial-gear-lv80.webp" alt="%s" width="943" height="567" loading="lazy">'
+            '<figcaption><strong>%s</strong>%s</figcaption></figure>'
+            '</div></section>'
+            % (
+                ("Скриншоты из игры" if lang == "ru" else "In-Game Reference"),
+                ("Как слияние и снаряжение выглядят в игре" if lang == "ru" else "How Workshop Fusion & Endgame Gear Look In-Game"),
+                ("Интерфейс мастерской Desktop Pension Squad: 9 слотов слияния, вкладки Fuse и Salvage" if lang == "ru" else "Desktop Pension Squad Workshop 9-slot Fuse and Salvage panel with Gear and Level dropdowns"),
+                ("Мастерская: сетка 9 слотов и выбор диапазона" if lang == "ru" else "Workshop 9-Slot Fuse Grid & Bracket Selector"),
+                ("Девять снятых предметов одной редкости и диапазона (Gear / Accessory) объединяются в один — точные проценты игра не показывает." if lang == "ru" else "Nine unequipped items of the same rarity and level bracket go into the anvil (Auto Fill / Fuse), while the game never displays exact upgrade odds."),
+                ("Сравнение снаряжения Primordial ур. 65 и ур. 80 в Desktop Pension Squad" if lang == "ru" else "Desktop Pension Squad Primordial Grade Tyrant Dragon Helm Lv.80 vs Celestial Helm Lv.65 with Marketplace values"),
+                ("Эндгейм-снаряжение Primordial и цена на рынке" if lang == "ru" else "Endgame Primordial Gear & Real Marketplace Values"),
+                ("На высоких диапазонах (ур. 65–80 и 80+) цена продажи сильно растёт — вводите реальную цену в поле Soul выше, чтобы сравнить выгоду слияния и разбора." if lang == "ru" else "High-bracket gear (Lv. 65–80 and 80+) carries steep Marketplace values — enter your live in-game prices in the Soul panel above to compare EV."),
+            )
+        )
         + '<section class="faq" id="faq" style="padding-top:0"><p class="sec-label">%s</p><h2>%s</h2>%s</section>' % (c["faq_kicker"], c["faq_h"], faq_html)
         + '<section class="related"><h2>%s</h2><div class="related-grid">' % c["more_h"]
         + '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (c["more_wiki_href"], c["more_wiki_t"], c["more_wiki_p"])

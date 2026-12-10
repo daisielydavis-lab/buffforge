@@ -273,8 +273,10 @@ def tracker_page(lang):
            "name": name, "url": "https://buffforge.com" + canon, "inLanguage": lang,
            "applicationCategory": "GameApplication", "operatingSystem": "Any modern browser",
            "offers": {"@type": "Offer", "price": "0"}}]
+    aion_fig = ('<section style="margin:28px 0 12px"><h2 style="font-size:20px;margin:0 0 10px">' + ('Как задания Duty и таймер сброса выглядят в игре' if lang == 'ru' else 'How Daily Duty Missions & Reset Timers Look In-Game') + '</h2><figure style="margin:0;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;max-width:860px"><img src="/assets/aion-2/duty-daily-reset-ui.webp" alt="' + ('Окно ежедневных заданий Duty в AION 2: лимит 3/5 и таймер сброса 4 ч 30 мин' if lang == 'ru' else 'AION 2 Duty Mission screen showing 3/5 Per Server Daily Completion, Reset 4h 30min timer, and Daily Refresh button') + '" width="996" height="698" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:12px 14px;font-size:13px;line-height:1.55;color:#475569"><strong style="display:block;color:#0f172a;margin-bottom:3px">' + ('Вкладка Duty → Mission: дневной лимит (3/5) и обратный отсчёт сброса' if lang == 'ru' else 'Duty → Mission Tab: Per-Server Daily Completion (3/5) & Reset Timer') + '</strong>'+ ('В нижней левой части окна Duty отображаются выполненные на сервере задания (3/5) и оставшееся время до ежедневного сброса (07:00 UTC / 10:00 МСК).' if lang == 'ru' else 'The bottom-left of the in-game Duty panel tracks per-server daily completions (3/5) and counts down directly to the 07:00 UTC daily reset shown in the tracker above.')+ '</figcaption></figure></section>')
     body = ('<main id="main" class="wrap">%s<div class="tracker">%s</div></main>'
             % (crumbs_html(lang, [("AION 2", hub_path), (name, None)]), body_inner))
+    body = body.replace('</main>', aion_fig + '</main>', 1)
     return page(lang, title, desc, canon, alt, body, jsonld=jl,
                 games=("aion-2",), tail="<script>%s</script>\n" % script)
 

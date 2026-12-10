@@ -111,8 +111,8 @@ STYLE = """<style>
 
 COPY = {
     "en": {
-        "title": "Dawn of War 4 Last Stand XP Calculator (Level 1–30 Planner) — BuffForge",
-        "desc": "Calculate Last Stand XP to any commander level in Warhammer 40,000: Dawn of War IV. Plan remaining runs, playtime and wave rewards with the full level 1–30 and wave 1–20 XP charts.",
+        "title": "Dawn of War 4 Last Stand XP Calculator (Lv.1–30) — BuffForge",
+        "desc": "Calculate Dawn of War IV Last Stand XP to any commander level (1–30, 251,010 max), plan runs and playtime across 20 waves, and track 5 commanders.",
         "eyebrow": "Warhammer 40,000 · Dawn of War IV",
         "h1": "Last Stand XP & Level Planner",
         "lede": "Know exactly how much XP you need for your next wargear unlock or level 30. Estimate remaining runs and playtime from your own match results, or compare wave 1–20 reward scenarios across all five launch commanders.",
@@ -564,6 +564,7 @@ def build_lang(lang):
         + f'</tr></thead><tbody>{wave_rows}</tbody></table></div>'
         + f'<p class="dw-note">{c["wave_note"]}</p></section></div>'
 
+        + ('<section class="dw-panel dw-sec" id="ingame-ui"><h2>' + ('Экран начисления опыта Last Stand в игре' if lang == 'ru' else 'In-Game Last Stand Post-Match XP Breakdown') + '</h2><figure style="margin:12px 0 0;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:12px;overflow:hidden;max-width:860px"><img src="/assets/dow4/last-stand-wave9-xp.webp" alt="' + ('Экран результатов Dawn of War IV Last Stand (Волна 9): 1250 базового XP + 30% бонуса за очки (+380 XP) = 1630 XP' if lang == 'ru' else 'Dawn of War IV Last Stand Wave 9 progression screen showing 1,250 base XP plus 30% Score Bonus (+380 XP) totaling 1,630 XP for Technoarcheologist Lv.7') + '" width="979" height="535" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:11px 14px;font-size:13px;line-height:1.55;color:var(--muted,#475569)"><strong style="display:block;color:var(--ink,#0f172a);margin-bottom:3px">' + ('Волна 9: базовый опыт 1 250 XP + бонус за счёт 30% (+380 XP) = 1 630 XP' if lang == 'ru' else 'Wave 9 Example: 1,250 Base XP + 30% Score Bonus (+380 XP) = 1,630 Total XP') + '</strong>'+ ('На экране прогресса Last Stand (Technoarcheologist ур. 7: 914 / 3 660 XP) видно, как итоговый опыт складывается из базовой награды волны и процента за набранные очки.' if lang == 'ru' else 'Real Dawn of War IV Last Stand post-match screen (Technoarcheologist Lv. 7, 914 / 3,660 XP) illustrating how Total XP combines Wave Base XP and the Score Bonus multiplier.')+ '</figcaption></figure></section>')
         + f'<section class="dw-panel dw-sec dw-faq" id="faq"><h2>{c["faq_h"]}</h2><p class="dw-sub">{c["faq_intro"]}</p>{faq_html}</section>'
         + f'<section class="dw-panel dw-sec dw-src" id="sources"><h2>{c["src_h"]}</h2><p class="dw-sub">{c["src_sub"]}</p>'
         + f'<p>{c["src_p"]}</p>'

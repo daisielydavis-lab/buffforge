@@ -9,6 +9,8 @@ import json
 
 BASE = "https://buffforge.com"
 EMAIL = "feedback@buffforge.com"
+EDITOR_NAME = "Chloe Quinn"
+EDITOR_URL = "https://medium.com/@chloequinn.games"
 REVIEWED_EN = "Nov 13, 2026"
 REVIEWED_RU = "13 ноября 2026 года"
 
@@ -221,7 +223,14 @@ def org_website_jsonld(lang):
     }[lang]
     return [
         {"@context": "https://schema.org", "@type": "Organization",
-         "name": "BuffForge", "url": BASE},
+         "name": "BuffForge", "url": BASE, "email": EMAIL,
+         "sameAs": [EDITOR_URL],
+         "founder": {
+             "@type": "Person",
+             "name": EDITOR_NAME,
+             "url": EDITOR_URL,
+             "sameAs": [EDITOR_URL],
+         }},
         {"@context": "https://schema.org", "@type": "WebSite",
          "name": "BuffForge", "url": BASE, "inLanguage": lang, "description": desc},
     ]
@@ -316,7 +325,7 @@ def footer_html(lang, games, current_path=None, switch_path=None):
         '<footer class="site-footer"><div class="wrap">'
         '<div class="foot-grid">'
         '<div class="foot-brand">%s<div class="word">Buff<em class="bf-accent">Forge</em></div><p>%s</p></div>'
-        '<div><h2>%s</h2><div class="links"><a href="%s">%s</a><a href="%s">%s</a><a href="mailto:%s">%s</a></div></div>'
+        '<div><h2>%s</h2><div class="links"><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s" target="_blank" rel="me noopener">%s</a><a href="mailto:%s">%s</a></div></div>'
         '<div><h2>%s</h2><div class="links">%s</div></div>'
         '<div><h2>%s</h2><div class="links">%s</div></div>'
         '</div>'
@@ -324,7 +333,12 @@ def footer_html(lang, games, current_path=None, switch_path=None):
         '</div></footer>'
         % (ANVIL_SVG, c["tagline"], "Site" if lang == "en" else "Сайт",
            c["home_url"], c["home"],
-           c["about_url"], c["about"], EMAIL, c["report"],
+           c["about_url"], c["about"],
+           "/changelog/" if lang == "en" else "/ru/changelog/",
+           "Changelog" if lang == "en" else "История обновлений",
+           EDITOR_URL,
+           ("Maintained by " + EDITOR_NAME) if lang == "en" else ("Редактор: " + EDITOR_NAME),
+           EMAIL, c["report"],
            c["games"], game_links, "Language" if lang == "en" else "Язык", lang_items,
            c["affil"])
     )
@@ -336,6 +350,14 @@ def page(lang, title, desc, canon_path, alternates, body_html, jsonld=None, swit
         if switch_path is None:
             switch_path = "/ru/" if lang == "en" else "/"
     skip = "Skip to content" if lang == "en" else "Перейти к содержимому"
+    recent_js = (
+        '<script>(function(){try{var p=location.pathname;if(!p||p==="/"||p==="/ru/"||p.indexOf("/about/")!==-1||p.indexOf("/changelog/")!==-1)return;'
+        'var segs=p.replace(/^\/ru\//,"/").split("/").filter(Boolean);if(segs.length<2)return;'
+        'var lang=p.indexOf("/ru/")===0?"ru":"en";var h1=document.querySelector("h1");var t=h1?h1.textContent.trim():document.title.split("—")[0].trim();'
+        'var k="bf_recent_tools_v1";var arr=JSON.parse(localStorage.getItem(k)||"[]");if(!Array.isArray(arr))arr=[];'
+        'arr=arr.filter(function(x){return x&&x.p!==p;});arr.unshift({p:p,t:t.slice(0,48),l:lang});'
+        'localStorage.setItem(k,JSON.stringify(arr.slice(0,8)));}catch(e){}})();</script>'
+    )
     navdrop_js = (
         '<script>document.querySelectorAll(".navdrop summary").forEach(function(s){'
         's.addEventListener("click",function(){'
@@ -347,5 +369,5 @@ def page(lang, title, desc, canon_path, alternates, body_html, jsonld=None, swit
         '<a class="skip" href="#main">%s</a>\n%s\n%s\n%s\n%s\n%s</body>\n</html>\n'
         % (lang, head(lang, title, desc, canon_path, alternates, jsonld, noindex=noindex), skip,
            header_html(lang, canon_path, switch_path), body_html,
-           footer_html(lang, games, canon_path, switch_path), navdrop_js, tail)
+           footer_html(lang, games, canon_path, switch_path), navdrop_js + recent_js, tail)
     )

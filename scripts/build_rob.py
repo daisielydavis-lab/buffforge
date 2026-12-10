@@ -370,7 +370,7 @@ def countdown_page(lang):
 PROFIT = {
     "en": {
         "title": "ROB RUN Loot Profit Calculator & Run Analytics — BuffForge",
-        "desc": "Search 569 ROB RUN items (373 priced), set Notoriety & squad split, log completed or failed runs, rank your real profit/hr by route, and send your pace to the Jail Time Calculator.",
+        "desc": "Search 569 ROB RUN items (373 priced), split squad loot, log runs, rank real profit/hr by route, and sync your pace with Jail Time Calculator.",
         "h1": "Loot profit calculator & run analytics",
         "lede": "Build a haul from the 569-item database, log each run (including failed extractions) to see your real profit/hr by route, and pass your personal pace straight to the Jail Time Calculator.",
         "find_h": "Find loot",
@@ -437,7 +437,7 @@ PROFIT = {
     },
     "ru": {
         "title": "Калькулятор добычи и аналитика забегов ROB RUN — BuffForge",
-        "desc": "База из 569 предметов ROB RUN (373 с ценой), расчёт дурной славы и дележа в отряде, журнал успешных и проваленных забегов, рейтинг доходности в час и передача темпа в калькулятор срока.",
+        "desc": "569 предметов ROB RUN (373 с ценой), делёж в отряде, журнал забегов, рейтинг доходности в час и передача темпа в калькулятор срока.",
         "h1": "Калькулятор добычи и аналитика забегов",
         "lede": "Соберите добычу из базы 569 предметов, записывайте каждый забег (включая провалы), сравнивайте реальный доход в час по маршрутам и передавайте свой темп в калькулятор тюремного срока.",
         "find_h": "Найти добычу",
@@ -1653,6 +1653,31 @@ def profit_page(lang):
     v2_rep["__V2_ROUTE_OPTS__"] = "".join('<option value="%s">%s</option>' % (v, lbl) for v, lbl in v2_routes)
     for k, v in v2_rep.items():
         body = body.replace(k, v)
+    rob_screens_html = (
+        '<style>.rob-screens{margin:28px 0 32px}.rob-screens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:14px}'
+        '.rob-fig{margin:0;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}'
+        '.rob-fig img{display:block;width:100%;height:auto;background:#0f172a}'
+        '.rob-fig figcaption{padding:12px 14px;font-size:13px;line-height:1.55;color:var(--muted,#475569)}'
+        '.rob-fig figcaption strong{display:block;color:var(--ink,#0f172a);margin-bottom:3px;font-size:14px}</style>'
+        '<section class="rob-screens" id="ingame-ui">'
+        '<h2 class="sec">' + ("Как продажа добычи и бонус выглядят в игре" if lang == "ru" else "How Fence Deals & Cash Drops Look In-Game") + '</h2>'
+        '<div class="rob-screens-grid">'
+        '<figure class="rob-fig"><img src="/assets/rob-run/fence-deal-ui.webp" alt="'
+        + ("Интерфейс скупщика (Fence) в ROB RUN: стоимость добычи, бонус +10% и итоговая сделка $153,054" if lang == "ru" else "ROB RUN Fence deal screen showing itemized loot prices, +10% Sale bonus, $153,054 Deal Amount, Bag and Equipment slots")
+        + '" width="701" height="352" loading="lazy"><figcaption><strong>'
+        + ("Скупщик (Fence): цена предметов и бонус продажи +10%" if lang == "ru" else "Fence Deal UI: Item Cost, +10% Sale Bonus & Bag")
+        + '</strong>'
+        + ("Пример реальной сделки в ROB RUN: базовая цена добычи $139,140, бонус продажи +10% ($13,914) и итог $153,054 — ровно эти поля считает калькулятор выше." if lang == "ru" else "Real ROB RUN Fence trade showing $139,140 item cost, +10% Notoriety sale bonus ($13,914), and $153,054 deal payout alongside Bag and Equipment value.")
+        + '</figcaption></figure>'
+        '<figure class="rob-fig"><img src="/assets/rob-run/fence-cash-pickup.webp" alt="'
+        + ("Получение наличных (+$10,000) у фургона скупщика в ROB RUN" if lang == "ru" else "ROB RUN player collecting $10,000 cash stacks at the Fence van after selling loot")
+        + '" width="680" height="411" loading="lazy"><figcaption><strong>'
+        + ("Выдача наличных у фургона скупщика (+$10,000)" if lang == "ru" else "Fence Van Cash Payout (+$10,000 Stacks)")
+        + '</strong>'
+        + ("После сделки скупщик выдаёт пачки наличных, которые можно сразу зафиксировать в журнале забегов (Run Logger) для расчёта реального дохода в час." if lang == "ru" else "After closing a Fence deal, collect the cash stacks and log the completed run above to track your real $/hour and sync with the Jail Time Calculator.")
+        + '</figcaption></figure></div></section>'
+    )
+    body = body.replace('<section class="faq" id="faq">', rob_screens_html + '<section class="faq" id="faq">', 1)
     js = PROFIT_JS.replace("__STR__", json.dumps(strings, ensure_ascii=False))
     js = js.replace("__OFFLINE__", json.dumps(_profit_offline(), ensure_ascii=False))
     return tool_page(lang, "loot-profit-calculator", c["title"], c["desc"], v2_css + body + js, c["h1"])

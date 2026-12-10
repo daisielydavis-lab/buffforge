@@ -22,7 +22,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from shell import (BASE, EMAIL, GAMES, REVIEWED_EN, REVIEWED_RU, breadcrumb_jsonld,
+from shell import (EDITOR_NAME, EDITOR_URL, BASE, EMAIL, GAMES, REVIEWED_EN, REVIEWED_RU, breadcrumb_jsonld,
                    crumbs_html, footer_html, head, header_html, org_website_jsonld, page)
 from art import (AION_COVER, AION_FEATURE, DPS_COVER, DPS_FEATURE,
                  GTA_COVER, GTA_FEATURE, POE2_COVER, POE2_FEATURE,
@@ -563,7 +563,7 @@ def home_page(lang):
     )
 
     bento_html = (
-        '<section class="v3-bento" id="featured">'
+        '<section id="bf-recent-bar" class="wrap" style="display:none;margin:18px auto 0"><div style="padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line,#e2e8f0);box-shadow:0 2px 8px rgba(15,23,42,.04);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#e11d48)" id="bf-recent-lbl"></span><div id="bf-recent-links" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><button type="button" id="bf-recent-clear" style="background:none;border:none;color:var(--muted,#64748b);font-size:12px;cursor:pointer;text-decoration:underline"></button></div></section><script>(function(){try{var lang=location.pathname.indexOf("/ru/")===0?"ru":"en";var raw=JSON.parse(localStorage.getItem("bf_recent_tools_v1")||"[]");if(!Array.isArray(raw))return;var items=raw.filter(function(x){return x&&x.l===lang;}).slice(0,4);if(!items.length)return;var bar=document.getElementById("bf-recent-bar"),box=document.getElementById("bf-recent-links"),lbl=document.getElementById("bf-recent-lbl"),clr=document.getElementById("bf-recent-clear");if(!bar||!box)return;lbl.textContent=lang==="ru"?"Недавно открытые:":"Recently used:";clr.textContent=lang==="ru"?"Очистить":"Clear";box.innerHTML=items.map(function(x){return \'<a href="\'+x.p+\'" style="display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#f8fafc;border:1px solid #cbd5e1;font-size:13px;font-weight:600;color:#0f172a;text-decoration:none">\'+x.t+\' \u2192</a>\';}).join("");bar.style.display="block";clr.addEventListener("click",function(){localStorage.removeItem("bf_recent_tools_v1");bar.style.display="none";});}catch(e){}})();</script><section class="v3-bento" id="featured">'
         '<article class="v3-card"><div class="v3-card-hd"><h2>%s</h2><span class="sub" id="v3-sidx">01 / 03</span></div>'
         '<div class="v3-spot-media"><img id="v3-simg" src="%s" alt="%s"><span class="v3-spot-tag" id="v3-stag">%s</span>'
         '<span class="v3-img-credit" id="v3-scredit">%s</span>'
@@ -1108,11 +1108,34 @@ def about_page(lang):
            suggest_mailto, ui["cta_suggest"], report_mailto, ui["cta_report"])
     )
 
+    cl_url = "/changelog/" if lang == "en" else "/ru/changelog/"
+    if lang == "en":
+        editor_sec = (
+            '<section class="about-section" id="editor"><div class="prose">'
+            '<p class="about-eyebrow">Editorial &amp; Data Maintenance</p>'
+            '<h2 class="about-h2">Maintained by %s</h2>'
+            '<p>BuffForge is edited and maintained by <strong>%s</strong> (<a href="%s" target="_blank" rel="me noopener">@chloequinn.games on Medium</a>). '
+            'Every tool formula, client build number, and patch change is verified against public game data before publishing and logged in our '
+            '<a href="%s">Data Verification &amp; Update Changelog</a>. Spot an outdated number or want to share a verified in-game test? '
+            'Email <a href="mailto:%s">%s</a>.</p></div></section>'
+            % (EDITOR_NAME, EDITOR_NAME, EDITOR_URL, cl_url, EMAIL, EMAIL)
+        )
+    else:
+        editor_sec = (
+            '<section class="about-section" id="editor"><div class="prose">'
+            '<p class="about-eyebrow">Редакция и проверка данных</p>'
+            '<h2 class="about-h2">Редактор проекта — %s</h2>'
+            '<p>BuffForge ведёт и проверяет <strong>%s</strong> (<a href="%s" target="_blank" rel="me noopener">@chloequinn.games на Medium</a>). '
+            'Каждая формула, номер сборки клиента и изменение патча сверяются по открытым источникам и фиксируются в '
+            '<a href="%s">журнале обновлений и проверок данных</a>. Нашли устаревшее число или хотите прислать свой тест из игры? '
+            'Пишите на <a href="mailto:%s">%s</a>.</p></div></section>'
+            % (EDITOR_NAME, EDITOR_NAME, EDITOR_URL, cl_url, EMAIL, EMAIL)
+        )
     body = (
-        '<main id="main" class="wrap">%s%s%s%s%s%s%s%s<p class="about-affil">%s</p>%s</main>'
+        '<main id="main" class="wrap">%s%s%s%s%s%s%s%s%s<p class="about-affil">%s</p>%s</main>'
         % (crumbs_html(lang, [(c["h1"], None)]),
            hero, statement, offer_sec, method, principles, notdo_sec, ru_sec,
-           ui["affil"], cta)
+           editor_sec, ui["affil"], cta)
     )
     canon = "/about/" if lang == "en" else "/ru/about/"
     alt = {"en": "/about/", "ru": "/ru/about/"}
@@ -1122,7 +1145,14 @@ def about_page(lang):
         {
             "@context": "https://schema.org", "@type": "AboutPage",
             "name": c["h1"], "description": c["desc"], "url": BASE + canon, "inLanguage": lang,
-            "mainEntity": {"@type": "Organization", "name": "BuffForge", "url": BASE, "email": EMAIL},
+            "mainEntity": {
+                "@type": "Organization", "name": "BuffForge", "url": BASE, "email": EMAIL,
+                "sameAs": [EDITOR_URL],
+                "founder": {
+                    "@type": "Person", "name": EDITOR_NAME, "url": EDITOR_URL,
+                    "sameAs": [EDITOR_URL],
+                },
+            },
         },
     ]
     return page(lang, c["title"], c["desc"], canon, alt, body, jsonld=jl)
@@ -1132,7 +1162,7 @@ def about_page(lang):
 HUB_COPY = {
     "desktop-pension-squad": {
         "en": {
-            "title": "Desktop Pension Squad tools and guides (client v1.0.9) — BuffForge",
+            "title": "Desktop Pension Squad Tools (v1.0.9) — BuffForge",
             "desc": "Desktop Pension Squad tools: v1.0.9 (build 27112704) fusion calculator with Upgrade Planner, pre-v1.0.8 odds diff, Soul comparison, and fan wiki search.",
             "h1": "Desktop Pension Squad tools and guides",
             "lede": "Desktop Pension Squad is a free Steam Early Access idle RPG. Nine items go into one fusion, and the game does not show the odds. The Fusion Calculator is updated to verified v1.0.9 client data (Steam build 27112704, DPSquad Wiki Workshop table read 9 Dec 2026) across all 10 level brackets: Epic → Legendary (Lv. 20–30+) jumped from 49.88% to 80.00%, and Legendary → Immortal (Lv. 30–40+) jumped from 33.28% to 50.00%, with Great Success unchanged. It also adds an Upgrade Planner (items needed for 90%–99% odds) and a live pre-v1.0.8 comparison. Soul salvage values remain user-entered (never fabricated).",
@@ -2850,6 +2880,151 @@ def not_found_page(lang="en"):
 
 
 # ---------------------------------------------------------------- sitemap / robots / headers
+
+CHANGELOG_ENTRIES = [
+    {
+        "date": "2026-12-09",
+        "game": "Path of Exile 2",
+        "en": ("Campaign Checklist Permanent Reward Audit + Resistance Calculator linkage",
+               "Added automatic missing-stat audit (Spirit, Weapon-Set Points, Fire/Cold/Lightning resists), 1-click gap filters for unclaimed bosses, and direct transfer of free campaign resists into the Resistance Calculator (EN + RU)."),
+        "ru": ("Диагностика пропущенных наград PoE 2 + связка с калькулятором сопротивлений",
+               "Добавлен автоматический аудит недополученных характеристик (дух, очки оружия, сопротивления), фильтры по пропущенным боссам и передача бесплатных сопротивлений кампании в калькулятор."),
+        "url_en": "/path-of-exile-2/campaign-checklist/",
+        "url_ru": "/ru/path-of-exile-2/campaign-checklist/",
+    },
+    {
+        "date": "2026-12-09",
+        "game": "Desktop Pension Squad",
+        "en": ("Fusion Calculator V2 — verified v1.0.9 odds (Steam build 27112704)",
+               "Updated all 10 level brackets from DPSquad Wiki Workshop table (Epic→Legendary Lv.20–30+ 49.88% → 80.00%, Legendary→Immortal Lv.30–40+ 33.28% → 50.00%). Added pre-v1.0.8 diff card and Upgrade Planner (50%–99% target confidence). Synced EN + RU Hub & Homepage."),
+        "ru": ("Калькулятор слияния V2 — проверенные шансы v1.0.9 (сборка 27112704)",
+               "Обновлены все 10 диапазонов уровней по таблице Workshop на DPSquad Wiki (Epic→Legendary ур. 20–30+: 49.88% → 80.00%, Legendary→Immortal ур. 30–40+: 33.28% → 50.00%). Добавлены сравнение с до v1.0.8 и планировщик цели (50%–99%)."),
+        "url_en": "/desktop-pension-squad/fuse-salvage-calculator/",
+        "url_ru": "/ru/desktop-pension-squad/fuse-salvage-calculator/",
+    },
+    {
+        "date": "2026-12-09",
+        "game": "ROB RUN",
+        "en": ("Loot Profit Calculator V2 + Jail Time Calculator linkage",
+               "Added local Run Logger (route, duration, success/failed extraction), Loot & Profit Analytics (profit/hr ranking, CSV export), and 1-click pace transfer to Jail Time & Authority Calculator (EN + RU)."),
+        "ru": ("Калькулятор добычи V2 + связка с калькулятором срока",
+               "Добавлены локальный журнал забегов (локация, время, успешный/проваленный выход), аналитика доходности в час с экспортом CSV и передача реального темпа в калькулятор срока и авторитета."),
+        "url_en": "/rob-run/loot-profit-calculator/",
+        "url_ru": "/ru/rob-run/loot-profit-calculator/",
+    },
+    {
+        "date": "2026-12-07",
+        "game": "Path of Exile 2",
+        "en": ("1.0 Full Release Guide & Launch Countdown verified",
+               "Verified free-to-play launch time (11 Dec 2026, 11:00 AM PST; realms close 10 Dec 11:00 PM PST), all 10 classes, Acts 5–6, and Conquerors notes."),
+        "ru": ("Сверка гайда и отсчёта до релиза Path of Exile 2 1.0",
+               "Подтверждено время бесплатного старта (11 декабря 2026, 11:00 PST; закрытие миров 10 декабря в 23:00 PST), 10 классов, акты 5–6 и Conquerors."),
+        "url_en": "/path-of-exile-2/1-0-full-release-guide/",
+        "url_ru": "/ru/path-of-exile-2/1-0-full-release-guide/",
+    },
+    {
+        "date": "2026-12-07",
+        "game": "GTA 6",
+        "en": ("GTA 6 60 FPS on PS5 Remote Play guide",
+               "Documented frame interpolation workflow for PS5 Remote Play on PC monitors with real setup screenshots while noting native PS5 remains 30 FPS."),
+        "ru": ("Гайд: 60 FPS в GTA 6 на PS5 через Remote Play",
+               "Описана настройка сглаживания кадров для PS5 Remote Play на мониторе ПК со скриншотами, с честной пометкой, что нативно игра работает в 30 FPS."),
+        "url_en": "/gta-6/60-fps-ps5/",
+        "url_ru": "/ru/gta-6/60-fps-ps5/",
+    },
+    {
+        "date": "2026-12-04",
+        "game": "Dawn of War IV",
+        "en": ("Last Stand XP Calculator (patch 1.0.3)",
+               "Verified 30 commander levels (251,010 XP max), 20-wave XP breakdown, and local progress tracker for all 5 launch commanders."),
+        "ru": ("Калькулятор опыта Last Stand (патч 1.0.3)",
+               "Сверены 30 уровней командира (251 010 XP), награды за 20 волн и локальный трекер для всех 5 стартовых командиров."),
+        "url_en": "/dawn-of-war-4/last-stand-xp-calculator/",
+        "url_ru": "/ru/dawn-of-war-4/last-stand-xp-calculator/",
+    },
+    {
+        "date": "2026-12-02",
+        "game": "ROB RUN",
+        "en": ("Wipe Planner, Jail Time Calculator & Restricted Servers guide",
+               "Verified 7-day Federal Raid carry-over rules, Nov 17 Jail Time daily/general caps, and 500-year / $17.99 + TPM 2.0 / Secure Boot requirements."),
+        "ru": ("Планировщик вайпа, калькулятор срока и гайд по ограниченным серверам",
+               "Проверены правила 7-дневной Федеральной облавы, лимиты срока из патча 17 ноября и требования 500 лет / $17.99 + TPM 2.0 / Secure Boot."),
+        "url_en": "/rob-run/wipe-planner/",
+        "url_ru": "/ru/rob-run/wipe-planner/",
+    },
+    {
+        "date": "2026-11-29",
+        "game": "AION 2",
+        "en": ("Season 2 Guide (Dec 16), 20% World Market Tax & Daily Tracker update",
+               "Added Nov 25 patch updates (20% World Market tax, new Daily Dungeon, 14-Day Attendance) and Dec 16 Global Season 2 roadmap."),
+        "ru": ("Гайд по 2 сезону (16 дек), калькулятор налога 20% и обновление трекера",
+               "Учтены изменения патча 25 ноября (налог 20% World Market, новый Daily Dungeon, 14-дневный ивент) и дорожная карта 2 сезона Global."),
+        "url_en": "/aion-2/daily-tracker/",
+        "url_ru": "/ru/aion-2/daily-tracker/",
+    },
+]
+
+
+def changelog_page(lang):
+    is_ru = lang == "ru"
+    title = ("Журнал обновлений и проверок данных — BuffForge" if is_ru
+             else "Data Verification & Update Changelog — BuffForge")
+    desc = ("Хронология проверок игровых данных, сборок Steam и обновлений инструментов BuffForge от редактора Chloe Quinn." if is_ru
+            else "Chronological log of verified game client builds, patch data checks, and BuffForge tool updates maintained by Chloe Quinn.")
+    h1 = "Журнал обновлений и проверок данных" if is_ru else "Data Verification & Update Changelog"
+    lede = (
+        ("Каждое обновление формул, таблиц шансов и руководств на BuffForge сверяется с открытыми данными клиентов и фиксируется ниже. "
+         "Редактор: <a href=\"%s\" target=\"_blank\" rel=\"me noopener\">%s</a>. "
+         "Если вы заметили устаревшие цифры, напишите на <a href=\"mailto:%s\">%s</a>.")
+        % (EDITOR_URL, EDITOR_NAME, EMAIL, EMAIL)
+        if is_ru else
+        ("Every formula update, odds table refresh, and guide revision on BuffForge is checked against public client data and logged below. "
+         "Maintained by <a href=\"%s\" target=\"_blank\" rel=\"me noopener\">%s</a>. "
+         "Spot an outdated number? Email <a href=\"mailto:%s\">%s</a>.")
+        % (EDITOR_URL, EDITOR_NAME, EMAIL, EMAIL)
+    )
+    items_html = []
+    for e in CHANGELOG_ENTRIES:
+        heading, summary = e["ru" if is_ru else "en"]
+        url = e["url_ru" if is_ru else "url_en"]
+        open_txt = "Открыть страницу →" if is_ru else "Open page →"
+        items_html.append(
+            '<article class="about-method-step" style="margin-bottom:14px">'
+            '<span class="about-stepnum" style="min-width:96px;font-size:13px">%s</span>'
+            '<div><p class="about-eyebrow" style="margin:0 0 4px">%s</p>'
+            '<h2 style="margin:0 0 6px;font-size:18px">%s</h2>'
+            '<p style="margin:0 0 8px;color:var(--muted)">%s</p>'
+            '<a href="%s" style="font-weight:600;color:var(--accent)">%s</a></div></article>'
+            % (e["date"], e["game"], heading, summary, url, open_txt)
+        )
+    canon = "/ru/changelog/" if is_ru else "/changelog/"
+    alt = {"en": "/changelog/", "ru": "/ru/changelog/"}
+    home_l = "Главная" if is_ru else "Home"
+    home_u = "/ru/" if is_ru else "/"
+    body = (
+        '<main id="main" class="wrap">%s'
+        '<section class="about-section" style="padding-top:12px">'
+        '<p class="about-eyebrow">%s</p>'
+        '<h1 style="margin:0 0 12px">%s</h1>'
+        '<p style="max-width:760px;color:var(--muted);line-height:1.65;margin-bottom:28px">%s</p>'
+        '<div class="about-method-list">%s</div>'
+        '</section></main>'
+        % (crumbs_html(lang, [(h1, None)]),
+           "История проверок" if is_ru else "Verification Log",
+           h1, lede, "".join(items_html))
+    )
+    jl = [
+        breadcrumb_jsonld(lang, [(home_l, home_u), (h1, canon)]),
+        {
+            "@context": "https://schema.org", "@type": "WebPage",
+            "name": h1, "description": desc, "url": BASE + canon, "inLanguage": lang,
+            "dateModified": "2026-12-09",
+            "author": {"@type": "Person", "name": EDITOR_NAME, "url": EDITOR_URL, "sameAs": [EDITOR_URL]},
+        },
+    ]
+    return page(lang, title, desc, canon, alt, body, jsonld=jl)
+
+
 def sitemap_xml():
     urls = []
 
@@ -2860,10 +3035,12 @@ def sitemap_xml():
 
     # Homepage H1 and the DPS / ROB RUN hub ledes changed on 2026-12-02;
     # this pass also adds art credits and the AION Season 2 hour caveat.
-    add("/", "weekly", "1.0", "2026-12-02")
-    add("/ru/", "weekly", "1.0", "2026-12-02")
-    add("/about/", "monthly", "0.6")
-    add("/ru/about/", "monthly", "0.6")
+    add("/", "weekly", "1.0", "2026-12-09")
+    add("/ru/", "weekly", "1.0", "2026-12-09")
+    add("/about/", "monthly", "0.6", "2026-12-09")
+    add("/ru/about/", "monthly", "0.6", "2026-12-09")
+    add("/changelog/", "weekly", "0.6", "2026-12-09")
+    add("/ru/changelog/", "weekly", "0.6", "2026-12-09")
     for g in SITE["games"]:
         add("/%s/" % g["slug"], "weekly", "0.8", "2026-12-02")
         add("/ru/%s/" % g["slug"], "weekly", "0.8", "2026-12-02")
@@ -2901,6 +3078,8 @@ def main():
     write("ru/index.html", home_page("ru"))
     write("about/index.html", about_page("en"))
     write("ru/about/index.html", about_page("ru"))
+    write("changelog/index.html", changelog_page("en"))
+    write("ru/changelog/index.html", changelog_page("ru"))
     for gid in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"):
         write("%s/index.html" % gid, hub_page(gid, "en"))
         write("ru/%s/index.html" % gid, hub_page(gid, "ru"))
