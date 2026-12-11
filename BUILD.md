@@ -7,6 +7,7 @@ serves the files in this repo as-is.
 
 ```bash
 python3 scripts/build.py            # home, about, hubs, 404, sitemap, robots, _headers, _redirects
+python3 scripts/build_poe2_login.py # RU-only Path of Exile 2 login troubleshooting guide
 python3 scripts/build_tools.py      # 4 GTA 6 official-facts tools, EN + RU, plus the PS5 frame-interpolation guide
 python3 scripts/transform_legacy.py # AION 2 tracker, EN + RU
 python3 scripts/build_wanted_level.py # GTA 6 Wanted Level & Evidence Helper, EN + RU

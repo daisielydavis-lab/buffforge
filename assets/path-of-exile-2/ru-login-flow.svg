@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" role="img" aria-labelledby="flowTitle flowDesc">
+  <title id="flowTitle">Схема диагностики входа в Path of Exile 2</title>
+  <desc id="flowDesc">Схема диагностики, не интерфейс игры. Сначала бесплатные шаги с 0 по 7. Платный маршрут только если хотспот или WinMTR показывают потери до шлюза в ЕС.</desc>
+  <rect width="720" height="900" fill="#F3F5F8"/>
+  <text x="24" y="28" fill="#3A4250" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.08em">СХЕМА ДИАГНОСТИКИ · НЕ ИНТЕРФЕЙС ИГРЫ</text>
+  <text x="24" y="54" fill="#14181F" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="20" font-weight="600">Сначала бесплатно, платное — только по замеру</text>
+
+  <rect x="16" y="74" width="688" height="500" rx="14" fill="#FFFFFF" stroke="#E2E6ED"/>
+  <rect x="16" y="74" width="6" height="500" rx="3" fill="#0C706C"/>
+
+  <g font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif">
+    <g>
+      <circle cx="48" cy="110" r="14" fill="#0C706C"/>
+      <text x="48" y="115" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">0</text>
+      <text x="76" y="106" fill="#14181F" font-size="16" font-weight="600">Статус и окно запуска</text>
+      <text x="76" y="128" fill="#3A4250" font-size="14">1.0 — 11 дек 2026, 22:00 МСК. Сначала объявления, не настройки.</text>
+    </g>
+    <g>
+      <circle cx="48" cy="170" r="14" fill="#0C706C"/>
+      <text x="48" y="175" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">1</text>
+      <text x="76" y="166" fill="#14181F" font-size="16" font-weight="600">Обновление клиента</text>
+      <text x="76" y="188" fill="#3A4250" font-size="14">Steam и отдельный ПК-клиент проверяйте по отдельности.</text>
+    </g>
+    <g>
+      <circle cx="48" cy="230" r="14" fill="#0C706C"/>
+      <text x="48" y="235" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">2</text>
+      <text x="76" y="226" fill="#14181F" font-size="16" font-weight="600">Очередь</text>
+      <text x="76" y="248" fill="#3A4250" font-size="14">Номер идёт — не перезапускайте. Вылет за 1–2 мин — шаг 3.</text>
+    </g>
+    <g>
+      <circle cx="48" cy="290" r="14" fill="#0C706C"/>
+      <text x="48" y="295" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">3</text>
+      <text x="76" y="286" fill="#14181F" font-size="16" font-weight="600">Шлюз</text>
+      <text x="76" y="308" fill="#3A4250" font-size="14">Options → Game → Gateway. Нет Москвы — соседний шлюз в ЕС.</text>
+    </g>
+    <g>
+      <circle cx="48" cy="350" r="14" fill="#0C706C"/>
+      <text x="48" y="355" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">4</text>
+      <text x="76" y="346" fill="#14181F" font-size="16" font-weight="600">Сервер обновлений</text>
+      <text x="76" y="368" fill="#3A4250" font-size="14">Только отдельный клиент, если обычный патч всё ещё обрывается.</text>
+    </g>
+    <g>
+      <circle cx="48" cy="410" r="14" fill="#0C706C"/>
+      <text x="48" y="415" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">5</text>
+      <text x="76" y="406" fill="#14181F" font-size="16" font-weight="600">Локальная сеть</text>
+      <text x="76" y="428" fill="#3A4250" font-size="14">Кабель вместо Wi-Fi, перезапуск роутера, хотспот телефона.</text>
+    </g>
+    <g>
+      <circle cx="48" cy="470" r="14" fill="#0C706C"/>
+      <text x="48" y="475" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">6</text>
+      <text x="76" y="466" fill="#14181F" font-size="16" font-weight="600">Исключение в защите</text>
+      <text x="76" y="488" fill="#3A4250" font-size="14">Разрешите игру. Антивирус и брандмауэр не отключайте.</text>
+    </g>
+    <g>
+      <circle cx="48" cy="530" r="14" fill="#0C706C"/>
+      <text x="48" y="535" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">7</text>
+      <text x="76" y="526" fill="#14181F" font-size="16" font-weight="600">WinMTR и поддержка GGG</text>
+      <text x="76" y="548" fill="#3A4250" font-size="14">Снимите маршрут и приложите его к обращению в поддержку.</text>
+    </g>
+  </g>
+
+  <path d="M360 582 v22" stroke="#0C706C" stroke-width="2" fill="none"/>
+  <path d="M354 598 l6 8 6-8" fill="#0C706C"/>
+
+  <rect x="16" y="614" width="688" height="72" rx="14" fill="#E6F3F2" stroke="#0C706C"/>
+  <text x="360" y="642" text-anchor="middle" fill="#14181F" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="16" font-weight="600">Хотспот или WinMTR показывают потери до шлюза в ЕС?</text>
+  <text x="360" y="666" text-anchor="middle" fill="#3A4250" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="14">Если нет — платный маршрут не нужен. Если да — он только по желанию.</text>
+
+  <path d="M180 686 v18" stroke="#0C706C" stroke-width="2"/>
+  <path d="M540 686 v18" stroke="#9A5610" stroke-width="2"/>
+
+  <rect x="16" y="708" width="332" height="168" rx="14" fill="#FFFFFF" stroke="#E2E6ED"/>
+  <rect x="16" y="708" width="332" height="6" rx="3" fill="#0C706C"/>
+  <text x="36" y="744" fill="#0C706C" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.06em">НЕТ</text>
+  <text x="36" y="770" fill="#14181F" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="16" font-weight="600">Платное не поможет</text>
+  <text x="36" y="798" fill="#3A4250" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="14">Техработы GGG, очередь входа</text>
+  <text x="36" y="820" fill="#3A4250" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="14">или клиент. Маршрут ни при чём.</text>
+
+  <rect x="372" y="708" width="332" height="168" rx="14" fill="#FFFFFF" stroke="#E2E6ED"/>
+  <rect x="372" y="708" width="332" height="6" rx="3" fill="#9A5610"/>
+  <text x="392" y="744" fill="#9A5610" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.06em">ДА · ПО ЖЕЛАНИЮ</text>
+  <text x="392" y="770" fill="#14181F" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="16" font-weight="600">Платный маршрут</text>
+  <text x="392" y="798" fill="#3A4250" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="14">Оптимизатор маршрута или VPN</text>
+  <text x="392" y="820" fill="#3A4250" font-family="IBM Plex Sans, system-ui, Segoe UI, Noto Sans, Arial, sans-serif" font-size="14">с узлом в ЕС. Сначала пробный срок.</text>
+</svg>
