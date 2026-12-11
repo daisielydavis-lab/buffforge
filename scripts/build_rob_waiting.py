@@ -28,8 +28,12 @@ Not re-opened from this environment (Reddit returned 403; the Steam
 discussion body was an empty shell): comment-level detail on the public
 threads, including who tried player_prefs. Those sentences follow the
 11 Dec 2026 review of the public posts and link the threads.
-No in-game screenshot of the loading message was available, so this
-page ships without one.
+
+The loading-screen shot is the public upload on THREAD_LOAD
+(opbdomxsbf6i1): Spanish client UI, "...waiting for server response"
+at the bottom right, converted to webp at 1920x1080. The other upload
+on that post, Error al iniciar (30005), is a separate Easy Anti-Cheat
+startup error and is not used on this page.
 """
 import json
 import os
@@ -121,6 +125,16 @@ def _rows(rows):
     return "".join("<tr><th>%s</th><td>%s</td></tr>" % (a, b) for a, b in rows)
 
 
+def _player_shot(src, width, height, alt, caption, lazy):
+    """Same figure.shot shell as the lag guide, with a longer player-report caption."""
+    extra = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    return (
+        '<figure class="shot"><img src="%s" width="%d" height="%d" alt="%s"%s>'
+        '<figcaption>%s</figcaption></figure>'
+        % (src, width, height, alt, extra, caption)
+    )
+
+
 def _script(copy):
     return (
         "<script>\n(function () {\n"
@@ -154,6 +168,9 @@ COPY = {
         "lede": "Waiting for Server Response means the client is still waiting for a reply. The message does not say whether that is a shared outage, your network, or the account. The checks below are symptoms and public reports. This page does not test a live server.",
         "updated": "Updated 11 December 2026. First publication of this guide.",
         "quick_h": "Check these first",
+        "shot_wait_alt": "ROB RUN loading screen. The client UI is Spanish, and the bottom right reads ...waiting for server response.",
+        "shot_wait_cap": "© Kefir. Loading screen from a Reddit player report. The client UI is Spanish, so the on-screen language differs from this page.",
+        "shot_src": "Reddit post",
         "quick": [
             "See whether other people on your server are stuck, and read the latest official Steam announcement.",
             "Quit ROB RUN and Steam completely, then launch the game from the Steam library once it is up to date.",
@@ -280,6 +297,9 @@ COPY = {
         "lede": "Waiting for Server Response значит, что клиент всё ещё ждёт ответ. Сообщение не говорит, общий это сбой, ваша сеть или аккаунт. Ниже — проверки и публичные отчёты. Эта страница не тестирует сервер вживую.",
         "updated": "Обновлено 11 декабря 2026. Первая публикация этого гайда.",
         "quick_h": "С чего начать",
+        "shot_wait_alt": "Экран загрузки ROB RUN. Интерфейс клиента на испанском, в правом нижнем углу написано ...waiting for server response.",
+        "shot_wait_cap": "© Kefir. Экран загрузки из отчёта игрока на Reddit. Интерфейс клиента на испанском, поэтому язык на экране отличается от языка этой страницы.",
+        "shot_src": "Пост на Reddit",
         "quick": [
             "Посмотрите, зависли ли другие на вашем сервере, и откройте последнее официальное объявление Steam.",
             "Полностью закройте ROB RUN и Steam, затем запустите игру из библиотеки, когда сборка уже обновилась.",
@@ -504,6 +524,10 @@ def render(lang):
             '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (p[key], title, blurb)
         )
     sup = "".join("<li>%s</li>" % item for item in c["sup_items"])
+    src_link = " " + _ext(THREAD_LOAD, c["shot_src"]) + "."
+    wait_shot = _player_shot(
+        "/assets/rob-run/waiting-screen.webp", 1920, 1080,
+        c["shot_wait_alt"], c["shot_wait_cap"] + src_link, False)
     body = (
         '<main id="main" class="wrap narrow">'
         + crumbs_html(lang, [("ROB RUN", p["hub"]), (c["crumb"], None)])
@@ -512,6 +536,7 @@ def render(lang):
         + '<p class="intro-note">' + c["updated"] + '</p>'
         + '<div class="prose">'
         + '<div class="note-box"><h2>' + c["quick_h"] + '</h2><ul>' + quick + '</ul></div>'
+        + wait_shot
         + '<h2 class="sec">' + c["mean_h"] + '</h2>'
         + '<p>' + c["mean_p1"] + '</p>'
         + '<p>' + c["mean_p2"] + '</p>'
