@@ -193,9 +193,11 @@ COPY = {
         ],
         "ping_h": "High ping is a different question",
         "ping_p": "If you are in the game and the delay is high, that is not something this page can time. The checks above are for login and error codes. A product that only changes your route still needs the official server to answer.",
+        "connect_p": "If the client stays on the loading message after you press RUN, or the world map opens and Enter does nothing, start with the <a href=\"/rob-run/waiting-for-server-response/\">connection checks</a>. That page matches symptoms only. It does not read live server status or your account.",
         "noscript": "JavaScript is off, so the Steam list does not load. The hand-checked note, the error-code table, and the official links still apply. The symptom matcher does not run.",
         "related_h": "Other ROB RUN pages",
         "rel": [
+            ("/rob-run/waiting-for-server-response/", "Connection checks", "The client stays on the loading message, or the map opens and Enter does nothing. Not a live status reading."),
             ("/rob-run/federal-raid-countdown/", "Federal Raid countdown", "Seven days from the opening you enter."),
             ("/rob-run/loot-profit-calculator/", "Loot profit calculator", "You type every cash amount."),
             ("/rob-run/squad-loot-splitter/", "Squad loot splitter", "Equal split, or your own weights."),
@@ -266,9 +268,11 @@ COPY = {
         ],
         "ping_h": "Высокий пинг — другая страница",
         "ping_p": "Если вы уже в игре и задержка высокая, эта страница время не замерит. Выше — вход и коды ошибок. Что сделать с маршрутом до официальных серверов, без цен и без обещания починить молчащий сервер, — в гайде <a href=\"/ru/rob-run/kak-ubrat-lagi/\">лаги и высокий пинг</a>.",
+        "connect_p": "Если после кнопки RUN клиент остаётся на сообщении ожидания, или карта открылась, а войти не получается, начните с <a href=\"/ru/rob-run/waiting-for-server-response/\">проверок подключения</a>. Там только сопоставление симптомов: страница не читает состояние серверов и не проверяет аккаунт.",
         "noscript": "JavaScript выключен, поэтому список Steam не загружается. Ручная заметка, таблица кодов и официальные ссылки на месте. Подбор симптома не работает.",
         "related_h": "Ещё по ROB RUN",
         "rel": [
+            ("/ru/rob-run/waiting-for-server-response/", "Проверки подключения", "Клиент остаётся на сообщении ожидания, или карта открылась, а войти нельзя. Это не замер статуса."),
             ("/ru/rob-run/failed-to-enter-location/", "Failed to Enter Location: не пускает в дом",
              "Дом или поселение не открывается, а другие районы работают. Как проверить, где сбой."),
             ("/ru/rob-run/kak-ubrat-lagi/", "Лаги и высокий пинг", "Маршрут до EU, FPS и что сделать бесплатно. Не статус сервера."),
@@ -696,7 +700,7 @@ def render(lang):
         + '<h2 class="sec">%s</h2><p>%s</p><p>%s. %s.</p>' % (
             c["switch_h"], c["switch_p"], _a(HC_SERVER[lang], c["switch_a"]), _a(NEWS_FAQ, c["faq_link"]))
         + '</div>'
-        + '<div class="prose"><h2 class="sec" id="match">%s</h2><p>%s</p></div>' % (c["match_h"], c["match_p"])
+        + '<div class="prose"><h2 class="sec" id="match">%s</h2><p>%s</p><p>%s</p></div>' % (c["match_h"], c["match_p"], c["connect_p"])
         + '<div class="checker">'
         + '<p id="regionLabel" class="field-label">%s</p>' % c["region_label"]
         + '<div class="mode-row" id="regionChoices" role="group" aria-labelledby="regionLabel">'

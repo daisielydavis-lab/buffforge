@@ -1441,24 +1441,26 @@ HUB_BODY = {
     "rob-run": {
         "en": {
             "guides_h": "Guides",
+            "guides_intro": "If the client stays on the loading message after you press RUN, start with the <a href=\"/rob-run/waiting-for-server-response/\">connection checks</a>. Delay after you are already in the world is a <a href=\"/rob-run/lag-and-high-ping/\">different guide</a>.",
             "guides_note": "No guides published yet. Guides appear here only when we can source the numbers — nothing is listed until then.",
             "faq_h": "Frequently asked questions",
             "faq": [
                 ("When is the Federal Raid?", "Seven days after that server opened. Servers launched on 4 Nov 2026 were raided on 11 Nov 2026 at 20:00 MSK (17:00 UTC). A server opened later keeps its own clock. Check your server on the <a href=\"/rob-run/federal-raid-countdown/\">Federal Raid countdown</a>."),
                 ("What is wiped, and what stays?", "Plots, bases, weapons and cash are wiped and turned into <a href=\"/rob-run/jail-time-authority-calculator/\">jail time and authority</a>. Cosmetics, your name, tutorial progress, settings and accumulated jail time stay. The <a href=\"/rob-run/wipe-planner/\">Wipe Planner</a> lists each item. Source: Kefir’s Federal Raid FAQ."),
                 ("Do the calculators know in-game prices?", "No. You type the cash amounts. This site is not connected to the game."),
-                ("Is the ROB RUN EU server down right now?", "This site cannot say. The server-news page requests official Steam announcements and still does not measure EU or East US."),
+                ("Is the ROB RUN EU server down right now?", "This site cannot say. The <a href=\"/rob-run/server-status/\">server-news page</a> requests official Steam announcements and still does not measure EU or East US. If the game stays on the loading message after you press RUN, use the <a href=\"/rob-run/waiting-for-server-response/\">connection checks</a>."),
             ],
         },
         "ru": {
             "guides_h": "Гайды",
+            "guides_intro": "Если после кнопки RUN клиент остаётся на сообщении ожидания, начните с <a href=\"/ru/rob-run/waiting-for-server-response/\">проверок подключения</a>. Задержка, когда вы уже в мире, — <a href=\"/ru/rob-run/kak-ubrat-lagi/\">другой гайд</a>.",
             "guides_note": "Гайдов пока нет. Гайды появятся здесь, только когда мы сможем проверить цифры, — до тех пор ничего не публикуется.",
             "faq_h": "Частые вопросы",
             "faq": [
                 ("Когда Федеральная облава?", "Через семь дней после открытия этого сервера. Серверы, запущенные 4 ноября 2026 года, прошли облаву 11 ноября в 20:00 МСК (17:00 UTC). У сервера, открытого позже, свой отсчёт. Проверьте свой сервер на странице <a href=\"/ru/rob-run/federal-raid-countdown/\">отсчёта до Федеральной облавы</a>."),
                 ("Что обнуляется, а что остаётся?", "Земли, базы, оружие и деньги обнуляются и превращаются в <a href=\"/ru/rob-run/jail-time-authority-calculator/\">тюремный срок и авторитет</a>. Косметика, ник, прогресс обучения, настройки и накопленный срок остаются. Каждый предмет — в <a href=\"/ru/rob-run/wipe-planner/\">планировщике вайпа</a>. Источник — справка Kefir о Федеральной облаве."),
                 ("Калькулятор знает игровые цены?", "Нет. Суммы вводите вы. Сайт к игре не подключён."),
-                ("ROB RUN не работает — это сервер EU?", "Сайт так не отвечает. Страница про вход запрашивает официальные объявления Steam и не измеряет EU или East US."),
+                ("ROB RUN не работает — это сервер EU?", "Сайт так не отвечает. <a href=\"/ru/rob-run/server-ne-rabotaet/\">Страница про вход</a> запрашивает официальные объявления Steam и не измеряет EU или East US. Если после кнопки RUN игра остаётся на сообщении ожидания, откройте <a href=\"/ru/rob-run/waiting-for-server-response/\">проверки подключения</a>."),
             ],
         },
     },
@@ -2007,6 +2009,7 @@ def guide_card(lang, g):
     import html as _html
     ui = HUB_UI[lang]
     cover = HUB_GUIDE_COVERS.get(g.get("id", ""), "/assets/games/%s-wide.jpg" % g["game"])
+    cover_alt = (g.get("coverAlt") or {}).get(lang) or g["title"][lang]
     upd = g.get("updated") or ""
     upd_html = '<span class="hub-tool-rev">%s</span>' % upd if upd else ""
     return (
@@ -2016,7 +2019,7 @@ def guide_card(lang, g):
         '<div><div class="hub-tool-top">%s%s</div>'
         '<h3>%s</h3><p>%s</p></div>'
         '<span class="hub-tool-bottom"><span>%s</span><span>%s</span></span></div></a>'
-        % (guide_url(lang, g), cover, _html.escape(g["title"][lang], quote=True),
+        % (guide_url(lang, g), cover, _html.escape(cover_alt, quote=True),
            badge(lang, g), upd_html,
            g["title"][lang], g["blurb"][lang],
            "Guide" if lang == "en" else "Гайд", ui["open_guide"])
@@ -2626,12 +2629,14 @@ def hub_page(game_id, lang):
     guides_html = ""
     if guides:
         cards = "".join(guide_card(lang, g) for g in guides)
+        intro = '<p class="hub-sub">%s</p>' % b["guides_intro"] if b.get("guides_intro") else ""
         guides_html = (
             '<section class="hub-section" id="guides">'
             '<div class="hub-sec-head"><div><p class="sec-label">%s</p>'
             '<h2>%s</h2></div></div>'
+            '%s'
             '<div class="hub-guides-grid%s">%s</div></section>'
-            % (ui["guides_kicker"], b["guides_h"], " single" if len(guides) == 1 else "", cards)
+            % (ui["guides_kicker"], b["guides_h"], intro, " single" if len(guides) == 1 else "", cards)
         )
 
     # Explore: client-side search over this hub's real tools + FAQ, and a

@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shell import BASE, breadcrumb_jsonld, crumbs_html, page  # noqa: E402
 from rob_status import rel_path as status_rel, render as status_render  # noqa: E402
+from build_rob_waiting import render as waiting_render  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEEK_MS = 7 * 24 * 60 * 60 * 1000
@@ -3551,6 +3552,8 @@ def main():
     write("rob-run/lag-and-high-ping/index.html", lag_page("en"))
     write("ru/rob-run/kak-ubrat-lagi/index.html", lag_page("ru"))
     write("ru/rob-run/failed-to-enter-location/index.html", failed_location_page())
+    write("rob-run/waiting-for-server-response/index.html", waiting_render("en"))
+    write("ru/rob-run/waiting-for-server-response/index.html", waiting_render("ru"))
     print("rob run build done")
 
 
