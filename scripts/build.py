@@ -214,7 +214,7 @@ GSUB = {
     "aion-2": {"en": "Global servers — 1&nbsp;live tool", "ru": "Глобальные серверы — 1&nbsp;инструмент"},
     "gta-6": {"en": "PS5 and Xbox Series&nbsp;— out since 19&nbsp;Nov&nbsp;2026", "ru": "PS5 и Xbox Series&nbsp;— вышла 19&nbsp;ноября&nbsp;2026"},
     "rob-run": {"en": "Steam Early Access — free", "ru": "Ранний доступ Steam — бесплатно"},
-    "path-of-exile-2": {"en": "Steam — 1.0 launches 11&nbsp;Dec&nbsp;2026", "ru": "Steam — 1.0 выйдет 11&nbsp;декабря&nbsp;2026"},
+    "path-of-exile-2": {"en": "Steam — 1.0 live since 11&nbsp;Dec&nbsp;2026", "ru": "Steam — 1.0 вышла 11&nbsp;декабря&nbsp;2026"},
     "dawn-of-war-4": {"en": "Steam — out since 3&nbsp;Dec&nbsp;2026", "ru": "Steam — вышла 3&nbsp;декабря&nbsp;2026"},
 }
 PLANNED_HOME = {
@@ -382,7 +382,7 @@ def home_page(lang):
     ui = {
         "en": {
             "crest": "BuffForge Gaming Portal",
-            "crest_live": "● 1.0 LAUNCH WINDOW",
+            "crest_live": "● 1.0 LIVE",
             "h1": 'Game Tools, Trackers &amp; <em>Calculators</em>',
             "sub": "Live timers, calculators, and verified guides organized by game — zero ads, zero logins, every figure backed by a public source.",
             "search_ph": "Search tools and guides (PoE 2, resistance, wipe, fuse, GTA 6)...",
@@ -416,7 +416,7 @@ def home_page(lang):
         },
         "ru": {
             "crest": "Игровой портал BuffForge",
-            "crest_live": "● РЕЛИЗ 1.0",
+            "crest_live": "● 1.0 ВЫШЛА",
             "h1": 'Игровые инструменты, трекеры и <em>калькуляторы</em>',
             "sub": "Живые таймеры, калькуляторы и гайды по играм — без рекламы и регистрации, каждая цифра подтверждена открытым источником.",
             "search_ph": "Поиск по инструментам и гайдам (PoE 2, вайп, слияние, GTA 6)...",
@@ -538,12 +538,12 @@ def home_page(lang):
     ]
 
     chart_bars = [
-        ("STR / DEX", 5, 100),
-        ("DEX / INT", 5, 100),
-        ("DEX", 5, 100),
-        ("INT", 5, 100),
-        ("STR", 4, 80),
-        ("STR / INT", 2, 40),
+        ("STR / DEX", 5, 83),
+        ("DEX / INT", 5, 83),
+        ("DEX", 5, 83),
+        ("INT", 6, 100),
+        ("STR", 3, 50),
+        ("STR / INT", 2, 33),
     ]
     bars_html = "".join(
         '<div class="v3-bar-row"><span>%s</span><div class="v3-bar-track"><div class="v3-bar-fill" style="width:%d%%"></div></div><b>%d</b></div>'
@@ -748,7 +748,8 @@ def home_page(lang):
         '<script>(function(){var C=%s,POE=Date.UTC(2026,11,11,19,0,0);'
         'function pad(n){return n<10?"0"+n:""+n;}'
         'function tick(){var now=Date.now(),d1=Math.max(0,POE-now);'
-        'var p=Math.floor(d1/86400000)+"d "+pad(Math.floor((d1%%86400000)/3600000))+"h "+pad(Math.floor((d1%%3600000)/60000))+"m";'
+        'var liveLbl=location.pathname.indexOf("/ru/")===0?"Вышла":"Live";'
+        'var p=d1<=0?liveLbl:(Math.floor(d1/86400000)+"d "+pad(Math.floor((d1%%86400000)/3600000))+"h "+pad(Math.floor((d1%%3600000)/60000))+"m");'
         'document.querySelectorAll("[data-live=poe-short]").forEach(function(e){e.textContent=p;});'
         'var dt=new Date(now),nxt=Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth(),dt.getUTCDate(),7,0,0);if(nxt<=now)nxt+=86400000;'
         'var ad=nxt-now,as=pad(Math.floor(ad/3600000))+":"+pad(Math.floor((ad%%3600000)/60000))+":"+pad(Math.floor((ad%%60000)/1000));'
@@ -1253,16 +1254,16 @@ HUB_COPY = {
     "path-of-exile-2": {
         "en": {
             "title": "Path of Exile 2 tools and guides — BuffForge",
-            "desc": "Path of Exile 2 1.0 tools and guides (Dec 11, 2026): 10-class selector, 150 GB preload & countdown, resistance calculator (Exposure −30%), and campaign reward tracker.",
+            "desc": "Path of Exile 2 1.0 tools and guides: 10-class selector, 155 GB download estimate, resistance calculator (area-level penalty, Exposure −30%), and campaign reward tracker.",
             "h1": "Path of Exile 2 tools and guides",
-            "lede": "Path of Exile 2 leaves Early Access on 11 Dec 2026 at 11:00 AM PST and goes free to play. Realms close at 11:00 PM PST on 10 Dec. Updated 11 Dec 2026 for Content Update 1.0.0: all 10 classes (including Duelist & Shadow), 150 GB PC / 170 GB Mac preload & download time checker, Exposure −30% / 6 Charm Slots notes, and Interlude removal notice.",
+            "lede": "Path of Exile 2 left Early Access on 11 Dec 2026 at 11:00 AM PST and is free to play. Realms closed at 11:00 PM PST on 10 Dec. Updated 12 Dec 2026: all 10 classes (Duelist and Shadow), Steam’s 155 GB storage figure, area-level resistance penalties, and a 25-row campaign checklist. The Beast’s weapon-set point is not counted.",
             "tools_h": "Tools", "guides_h": "Guides",
         },
         "ru": {
             "title": "Path of Exile 2: инструменты и гайды — BuffForge",
-            "desc": "Инструменты и гайды по Path of Exile 2 1.0 (11 дек 2026): подбор 10 классов, проверка предзагрузки 150 ГБ, калькулятор резистов и чек-лист кампании.",
+            "desc": "Инструменты и гайды по Path of Exile 2 1.0: подбор 10 классов, оценка загрузки 155 ГБ, калькулятор резистов (штраф по уровню зоны, Exposure −30%) и чек-лист кампании.",
             "h1": "Инструменты и гайды по Path of Exile 2",
-            "lede": "Path of Exile 2 выходит из раннего доступа 11 декабря 2026 в 11:00 PST и становится бесплатной. Хаб обновлён 11 декабря 2026 под Content Update 1.0.0: все 10 классов (Дуэлянт и Тень), проверка предзагрузки 150 ГБ / 170 ГБ Mac, правки Exposure −30% и 6 амулетов, плюс пометка об удалении интерлюдий.",
+            "lede": "Path of Exile 2 вышла из раннего доступа 11 декабря 2026 в 11:00 PST и бесплатна. Миры закрыли в 23:00 PST 10 декабря. Обновлено 12 декабря 2026: все 10 классов (Дуэлянт и Тень), 155 ГБ в Steam, штраф сопротивлений по уровню зоны и чек-лист из 25 наград. Очки The Beast не учтены.",
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
@@ -1470,9 +1471,9 @@ HUB_BODY = {
             "guides_note": "No guides published yet. Guides appear here only when we can source the numbers — nothing is listed until then.",
             "faq_h": "Frequently asked questions",
             "faq": [
-                ("When does Path of Exile 2 1.0 come out?", "11 Dec 2026 at 11:00 AM PST, on every supported platform. Realms close at 11:00 PM PST on 10 Dec, twelve hours early. The game is free to play at launch. Source: Steam Launch FAQ (7 Dec) and official Content Update 1.0.0 Full Release Patch Notes (7–8 Dec 2026)."),
-                ("Are these tools updated for 1.0?", "Updated for 1.0.0 launch day (11 Dec 2026): the Class Selector covers all 10 classes (Duelist & Shadow included), the Countdown includes the 150 GB preload checker & 1.0.0 patch highlights, and the Campaign Checklist flags Interludes as removed while Acts 5–6 rewards await post-launch verification."),
-                ("Which class should I start with?", "Start with the combat pattern you enjoy, not a damage ranking. The Class Selector matches all 10 Launch 1.0 classes (26 ascendancies), including Duelist (Knight / Master-at-Arms) and Shadow (Assassin / Infiltrator), by playstyle."),
+                ("When did Path of Exile 2 1.0 come out?", "It launched on 11 Dec 2026 at 11:00 AM PST, on every supported platform, and it is free to play. Realms closed at 11:00 PM PST on 10 Dec. Source: Steam Launch FAQ (7 Dec) and Content Update 1.0.0 (8 Dec 2026)."),
+                ("Are these tools updated for 1.0?", "Yes, reviewed 12 Dec 2026. The class selector covers all 10 classes. The launch page uses Steam’s 155 GB figure. The checklist lists 25 rewards, including five from Acts 5–6. The Beast’s weapon-set point is not counted."),
+                ("Which class should I start with?", "Start with the combat pattern you enjoy, not a damage ranking. The Class Selector matches all 10 classes (26 ascendancies), including Duelist (The Knight / The Master at Arms) and Shadow (Assassin / Infiltrator), by playstyle."),
                 ("Do I need an account?", "No. The tools run in your browser; the campaign checklist saves locally."),
             ],
             "other_h": "Other games on BuffForge",
@@ -1486,9 +1487,9 @@ HUB_BODY = {
             "guides_note": "Гайдов пока нет. Гайды появятся здесь, только когда мы сможем проверить цифры, — до тех пор ничего не публикуется.",
             "faq_h": "Частые вопросы",
             "faq": [
-                ("Когда выходит Path of Exile 2 1.0?", "11 декабря 2026 в 11:00 PST (19:00 UTC), бесплатно на всех платформах. Миры закрываются за 12 часов (11 дек 07:00 UTC). Официальные патчноуты Content Update 1.0.0 опубликованы 7–8 декабря 2026."),
-                ("Инструменты обновлены под 1.0?", "Да, обновлено 11 декабря 2026 под 1.0.0: подборщик включает все 10 классов (Дуэлянт и Тень), таймер дополнен проверкой предзагрузки 150 ГБ и главными правками патча, а в чек-листе интерлюдии помечены как удалённые (акты 5–6 добавим после сверки в игре)."),
-                ("С какого класса начать?", "С того стиля боя, который вам ближе. Подборщик классов сопоставляет все 10 классов версии 1.0 (26 восхождений), включая Дуэлянта (Knight / Master-at-Arms) и Тень (Assassin / Infiltrator)."),
+                ("Когда вышла Path of Exile 2 1.0?", "11 декабря 2026 в 11:00 PST (19:00 UTC), бесплатно на всех платформах. Миры закрыли за 12 часов до этого (11 дек 07:00 UTC). Патчноуты Content Update 1.0.0 вышли 8 декабря 2026."),
+                ("Инструменты обновлены под 1.0?", "Да, сверка 12 декабря 2026. Подборщик включает все 10 классов. Страница релиза считает загрузку по 155 ГБ из Steam. В чек-листе 25 наград, включая пять из актов 5–6. Очки The Beast не учтены."),
+                ("С какого класса начать?", "С того стиля боя, который вам ближе. Подборщик сопоставляет все 10 классов (26 восхождений), включая Дуэлянта (The Knight / The Master at Arms) и Тень (Assassin / Infiltrator)."),
                 ("Нужна ли регистрация?", "Нет. Инструменты работают в браузере, а чек-лист кампании сохраняется локально."),
             ],
             "other_h": "Другие игры на BuffForge",
@@ -1675,15 +1676,15 @@ HUB_HERO = {
     },
     "path-of-exile-2": {
         "en": {
-            "pill": "GAME HUB · EARLY ACCESS",
-            "h2": "Your Path of Exile 2 launch workspace, all in one place.",
-            "para": "A 1.0 launch countdown to 11:00 AM PST on 11 Dec 2026, a class selector for the eight Early Access classes, a resistance calculator, and a campaign checklist. The class, resistance, and checklist figures are still Early Access 0.5.5, reviewed 25 Nov 2026.",
+            "pill": "GAME HUB · 1.0 LIVE",
+            "h2": "Your Path of Exile 2 1.0 workspace, all in one place.",
+            "para": "Launch info for the live 1.0 release, a class selector for all 10 classes, a resistance calculator, and a 25-row campaign checklist. Reviewed 12 Dec 2026.",
             "wm": "wm-poe",
         },
         "ru": {
-            "pill": "ИГРОВОЙ ХАБ · РАННИЙ ДОСТУП",
-            "h2": "Ваш хаб запуска Path of Exile 2 — всё в одном месте.",
-            "para": "Отсчёт до выхода 1.0 в 11:00 PST 11 декабря 2026, подборщик восьми классов раннего доступа, калькулятор сопротивлений и чек-лист кампании. Цифры классов, сопротивлений и чек-листа — всё ещё ранний доступ 0.5.5, сверка 25 ноября 2026.",
+            "pill": "ИГРОВОЙ ХАБ · 1.0",
+            "h2": "Хаб Path of Exile 2 1.0 — всё в одном месте.",
+            "para": "Информация о вышедшей 1.0, подборщик всех 10 классов, калькулятор сопротивлений и чек-лист из 25 наград. Сверка 12 декабря 2026.",
             "wm": "wm-poe",
         },
     },
@@ -1900,42 +1901,44 @@ HUB_PREVIEW = {
         "en": {
             "side_h": "One game. Launch day covered.",
             "bullets": [
-                ("1.0 launches 11 Dec 2026, 11:00 AM PST",
-                 "Free to play. Realms close 11:00 PM PST on 10 Dec. Steam FAQ, 7 Dec 2026."),
+                ("1.0 launched 11 Dec 2026, 11:00 AM PST",
+                 "Free to play. Realms closed 11:00 PM PST on 10 Dec. Steam FAQ, 7 Dec 2026."),
                 ("10 classes at 1.0",
                  "Eight Early Access classes plus Shadow and Duelist."),
-                ("Updated 11 Dec 2026 · Content Update 1.0.0",
-                 "Official 1.0.0 patch highlights, 10 classes, Exposure −30%, 6 Charm Slots, and 150 GB preload checker."),
+                ("Updated 12 Dec 2026 · Content Update 1.0.0",
+                 "Steam lists 155 GB. Exposure −30%, 6 Charm Slots, and Acts 5–6 rewards on the checklist."),
             ],
-            "widget_title": "1.0 Launch Countdown",
-            "widget_small": "11:00 AM PST, 11 Dec 2026 · free to play",
+            "widget_title": "1.0 is live",
+            "widget_small": "11 Dec 2026, 11:00 AM PST · free to play",
             "days_one": "day",
             "days_few": "days",
             "days_many": "days",
             "until_suffix": "until 11:00 AM PST",
-            "released": "Release date is here — check the official announcement for live availability.",
-            "cta": "Open the countdown",
+            "live_label": "Live",
+            "released": "Launched 11 Dec 2026, 11:00 AM PST (3:00 AM, 12 Dec, Beijing).",
+            "cta": "Open launch info",
             "cta_tool": "poe2-launch-countdown",
             "hint": "Try “countdown”, “class”, “resistance” or “checklist”.",
         },
         "ru": {
             "side_h": "Одна игра. День выхода учтён.",
             "bullets": [
-                ("1.0 выйдет 11 декабря 2026, 11:00 PST",
-                 "Игра станет бесплатной. Миры закроют в 23:00 PST 10 декабря. Steam FAQ, 7 декабря 2026."),
+                ("1.0 вышла 11 декабря 2026, 11:00 PST",
+                 "Игра бесплатная. Миры закрыли в 23:00 PST 10 декабря. Steam FAQ, 7 декабря 2026."),
                 ("10 классов в 1.0",
                  "Восемь классов раннего доступа плюс Тень и Дуэлянт."),
-                ("Данные раннего доступа, сверка 25 ноября 2026",
-                 "Обновлено 11 дек 2026 под 1.0.0: 10 классов, проверка предзагрузки 150 ГБ, Exposure −30% и 6 амулетов."),
+                ("Обновлено 12 дек 2026 · Content Update 1.0.0",
+                 "В Steam 155 ГБ. Exposure −30%, 6 амулетов и награды актов 5–6 в чек-листе."),
             ],
-            "widget_title": "Отсчёт до выхода 1.0",
-            "widget_small": "11:00 PST, 11 декабря 2026 · бесплатно",
+            "widget_title": "1.0 уже вышла",
+            "widget_small": "11 декабря 2026, 11:00 PST · бесплатно",
             "days_one": "день",
             "days_few": "дня",
             "days_many": "дней",
             "until_suffix": "до 11:00 PST",
-            "released": "День выхода настал — смотрите официальное объявление о доступности.",
-            "cta": "Открыть отсчёт",
+            "live_label": "Вышла",
+            "released": "Запуск 11 декабря 2026, 11:00 PST (3:00 12 декабря по Пекину).",
+            "cta": "Открыть информацию о релизе",
             "cta_tool": "poe2-launch-countdown",
             "hint": "Попробуйте «отсчёт», «класс», «сопротивления» или «чек-лист».",
         },
@@ -2369,7 +2372,7 @@ HUB_WIDGET_POE2 = """
       countEl.textContent = d;
       metaEl.textContent = d + ' ' + plural(d, [STR.daysOne, STR.daysFew, STR.daysMany]) + ' ' + STR.untilSuffix;
     } else {
-      countEl.textContent = '0';
+      countEl.textContent = STR.liveLabel;
       metaEl.textContent = STR.released;
     }
   }
@@ -2424,6 +2427,7 @@ def hub_js(game_id, lang):
         wstr = json.dumps({"daysOne": pv["days_one"], "daysFew": pv["days_few"],
                            "daysMany": pv["days_many"],
                            "untilSuffix": pv["until_suffix"],
+                           "liveLabel": pv["live_label"],
                            "released": pv["released"]},
                           ensure_ascii=False)
         js += HUB_WIDGET_POE2.replace("__WIDGET_STR__", wstr)
@@ -2913,6 +2917,16 @@ def not_found_page(lang="en"):
 # ---------------------------------------------------------------- sitemap / robots / headers
 
 CHANGELOG_ENTRIES = [
+    {
+        "date": "2026-12-12",
+        "game": "Path of Exile 2",
+        "en": ("1.0 is live: guides, checklist, and download size",
+               "Updated English and Russian pages for the 11 Dec 2026 launch. Patch-note figures now follow Content Update 1.0.0. Steam storage is 155 GB. The campaign checklist lists 25 rewards and keeps saved checks on the same rewards. The Beast’s weapon-set point stays unverified."),
+        "ru": ("1.0 вышла: гайды, чек-лист и размер загрузки",
+               "Английские и русские страницы обновлены под запуск 11 декабря 2026. Цифры патча сверены с Content Update 1.0.0. В Steam 155 ГБ. В чек-листе 25 наград, сохранённые отметки остаются на тех же наградах. Очки The Beast не подтверждены."),
+        "url_en": "/path-of-exile-2/1-0-full-release-guide/",
+        "url_ru": "/ru/path-of-exile-2/1-0-full-release-guide/",
+    },
     {
         "date": "2026-12-09",
         "game": "Path of Exile 2",
