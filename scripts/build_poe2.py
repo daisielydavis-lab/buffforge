@@ -1,34 +1,20 @@
 #!/usr/bin/env python3
-"""Path of Exile 2 tools (EN + RU): launch countdown, class selector,
+"""Path of Exile 2 tools (EN + RU): launch info, class selector,
 resistance calculator, campaign checklist.
 
 Run:  cd <repo root> && python3 scripts/build_poe2.py
-Rebuild of the user-supplied demo (2026-11-25) in the Daylight Forge light
-system. The interactive logic is the demo's — only the styling is the
-site's own (.poe-* classes in assets/site.css), plus the verified notes
-below. No Google Fonts. No live data: every number is Early Access 0.5.5
-or the confirmed 1.0 date.
 
-Verified vs the demo (facts checked 2026-11-25):
-- 1.0 launches 11 Dec 2026 at 11:00 AM PST. Realms close 10 Dec 2026 at
-  11:00 PM PST. Source: Steam FAQ gid 698783137904199598, posted 7 Dec 2026.
-  Full numeric 1.0 patch notes were not published as of that date.
-- Review date for the countdown is 7 Dec 2026. Class, resistance, and
-  checklist figures stay Early Access 0.5.5, reviewed 25 Nov 2026.
-- Resistance: default max 75%, hard cap 90%; penalty Act 2 -10%, Act 3
-  -20%, Act 4 -30%, area 54-59 -40%, 60-64 -50%, 65+ -60%; penalty does
-  NOT apply to chaos (poe2wiki Resistance, read live 25 Nov 2026). The
-  wiki has no 1.0 entry, so the presets stay labelled Early Access.
-- Campaign checklist: all 27 entries cross-checked against Gamers.Wiki
-  (permanent stat rewards, 0.5.5) and pathofexile.gg (full walkthrough,
-  0.5.5). Spirit total +100 (30 + 30 + 40); weapon-set points +24
-  (12 x +2). A 13th weapon-set source (Trial of the Ancestors, Act 4)
-  is listed by pathofexile.gg but not by the other sources, so it stays
-  excluded with the note, exactly as the demo flags it.
-- Classes: 8 Early Access classes (Warrior, Monk, Ranger, Mercenary,
-  Witch, Sorceress, Huntress, Druid). Shadow and Duelist arrive with
-  1.0 and are not scored until their final mechanics are verified.
-- Review date 25 November 2026.
+Reviewed 12 Dec 2026, after 1.0 went live (11 Dec 2026, 11:00 AM PST /
+3:00 AM on 12 Dec in Beijing):
+- Patch notes: https://pathofexile2.com/community/post/683 (posted
+  8 Dec 2026, 01:14 UTC). Live Updates: https://pathofexile2.com/news/1758
+- Steam store storage for Windows and macOS, minimum and recommended,
+  is 155 GB (US and RU store API, 12 Dec 2026). The 7 Dec FAQ's
+  "about 150 GB" and the 5 Dec Mac post's 170 GB stay as dated quotes.
+- Resistance penalties follow area level. Dropdown tiers are unchanged.
+  The area table is an ExileDB 1.0.0 client read, not a GGG patch line.
+- Checklist is 25 rows. Listed weapon-set points are +22. The Beast is
+  not counted. Saved checks in bf-poe2-checklist-v1 migrate by reward.
 """
 import json
 import os
@@ -42,14 +28,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STEAM_URL = "https://store.steampowered.com/app/2694490/Path_of_Exile_2/"
 FAQ_URL = "https://store.steampowered.com/news/app/2694490/view/698783137904199598"
-PATCH_NOTES_URL = "https://www.pathofexile.com/forum/view-thread/4023062"
+PATCH_NOTES_URL = "https://pathofexile2.com/community/post/683"
 WIKI_RES_URL = "https://www.poe2wiki.net/wiki/Resistance"
 POE2REF_URL = "https://poe2ref.com/guides/resistances"
 WIKI_CLASS_URL = "https://www.poe2wiki.net/wiki/Category:Character_classes"
 POE2DB_CLASS_URL = "https://poe2db.tw/us/Character_class"
-GAMERS_WIKI_URL = "https://gamers.wiki/en/games/path-of-exile-2/lists/poe-2-permanent-stat-rewards-checklist"
-POEGG_URL = "https://pathofexile.gg/campaign/"
+POEGG_ACT5 = "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/"
+POEGG_ACT6 = "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/"
 EXILEDB_URL = "https://exiledb.com/tools/campaign"
+EXILEDB_DEF_URL = "https://exiledb.com/tools/defence"
 
 CANON = {
     "countdown": {"en": "/path-of-exile-2/launch-countdown/",
@@ -85,13 +72,11 @@ CHECKLIST_EN = [
     ["Act 4", "Tattoo tests", "Halls of the Dead", "Attribute or resistance choices", 0, 0],
     ["Act 4", "Yama", "Halls of the Dead", "Weapon-set points +2", 2, 0],
     ["Act 4", "Omniphobia", "Journey\u2019s End", "Weapon-set points +2", 2, 0],
-    ["Interlude I (Legacy 0.5.5)", "Oswin", "Wolvenhold", "Weapon-set points +2", 2, 0],
-    ["Interlude II (Legacy 0.5.5)", "Akthi and Anundr", "Khari Crossing", "Weapon-set points +2", 2, 0],
-    ["Interlude II (Legacy 0.5.5)", "Molten One\u2019s Gift", "Skullmaw Stairway", "Maximum life +5%", 0, 0],
-    ["Interlude II (Legacy 0.5.5)", "Orbala\u2019s Pillar", "Qimah", "Selectable boon", 0, 0],
-    ["Interlude III (Legacy 0.5.5)", "Lythara", "Kriar Village", "Spirit +40", 0, 40],
-    ["Interlude III (Legacy 0.5.5)", "Hilda", "Glacial Tarn", "Weapon-set points +2", 2, 0],
-    ["Interlude III (Legacy 0.5.5)", "Hooded One", "After all interludes", "Weapon-set points +2", 2, 0],
+    ["Act 5", "Armando, the Showman", "Den of Pleasure", "Weapon-set points +2", 2, 0],
+    ["Act 5", "Thrax, Cyclops of Trarthus", "The Grand Arena", "Weapon-set points +2", 2, 0],
+    ["Act 5", "Gemcrust Skull", "Blighted Crypt", "Spirit +40", 0, 40],
+    ["Act 5", "Mysterious Vial", "Cisterns (Elwynian)", "Maximum life +5%", 0, 0],
+    ["Act 6", "Oriana, the Fractured", "Oriana\u2019s Dream", "Weapon-set points +2", 2, 0],
 ]
 
 # Same rows, Russian act names and reward strings.
@@ -116,13 +101,11 @@ CHECKLIST_RU = [
     ["Акт 4", "Tattoo tests", "Halls of the Dead", "Выбор характеристик или сопротивлений", 0, 0],
     ["Акт 4", "Yama", "Halls of the Dead", "Очки комплектов оружия +2", 2, 0],
     ["Акт 4", "Omniphobia", "Journey\u2019s End", "Очки комплектов оружия +2", 2, 0],
-    ["Интерлюдия I (удалено в 1.0)", "Oswin", "Wolvenhold", "Очки комплектов оружия +2", 2, 0],
-    ["Интерлюдия II (удалено в 1.0)", "Akthi and Anundr", "Khari Crossing", "Очки комплектов оружия +2", 2, 0],
-    ["Интерлюдия II (удалено в 1.0)", "Molten One\u2019s Gift", "Skullmaw Stairway", "Максимум жизни +5%", 0, 0],
-    ["Интерлюдия II (удалено в 1.0)", "Orbala\u2019s Pillar", "Qimah", "Выбираемое благословение", 0, 0],
-    ["Интерлюдия III (удалено в 1.0)", "Lythara", "Kriar Village", "Дух +40", 0, 40],
-    ["Интерлюдия III (удалено в 1.0)", "Hilda", "Glacial Tarn", "Очки комплектов оружия +2", 2, 0],
-    ["Интерлюдия III (удалено в 1.0)", "Hooded One", "After all interludes", "Очки комплектов оружия +2", 2, 0],
+    ["Акт 5", "Armando, the Showman", "Den of Pleasure", "Очки комплектов оружия +2", 2, 0],
+    ["Акт 5", "Thrax, Cyclops of Trarthus", "The Grand Arena", "Очки комплектов оружия +2", 2, 0],
+    ["Акт 5", "Gemcrust Skull", "Blighted Crypt", "Дух +40", 0, 40],
+    ["Акт 5", "Mysterious Vial", "Cisterns (Elwynian)", "Максимум жизни +5%", 0, 0],
+    ["Акт 6", "Oriana, the Fractured", "Oriana\u2019s Dream", "Очки комплектов оружия +2", 2, 0],
 ]
 
 # Class data: [name, combat, weapon, pace, ease, mobility, impact, blurb].
@@ -135,7 +118,7 @@ CLASSES_EN = [
     ["Sorceress", "Spells", "Elements", "Deliberate", 2, 2, 3, "Elemental spellcasting and ranged damage."],
     ["Huntress", "Melee", "Spears", "Fast", 1, 3, 2, "Spear skills with mobile hybrid combat."],
     ["Druid", "Spells", "Shapeshifting", "Flexible", 1, 2, 3, "Shapeshifting and spell-oriented hybrid play."],
-    ["Duelist", "Melee", "Swords & stances", "Fast", 2, 3, 2, "New in 1.0 · Swords, parries, stances (Knight & Master-at-Arms)."],
+    ["Duelist", "Melee", "Swords & stances", "Fast", 2, 3, 2, "New in 1.0 · Swords, parries, stances (The Knight and The Master at Arms)."],
     ["Shadow", "Melee", "Daggers & traps", "Fast", 1, 3, 3, "New in 1.0 · Daggers, Stealth, traps & Shades (Assassin & Infiltrator)."],
 ]
 
@@ -148,7 +131,7 @@ CLASSES_RU = [
     ["Sorceress", "Заклинания", "Стихии", "Размеренный", 2, 2, 3, "Стихийные заклинания и урон на дистанции."],
     ["Huntress", "Ближний бой", "Копья", "Быстрый", 1, 3, 2, "Навыки копья и мобильный гибридный бой."],
     ["Druid", "Заклинания", "Смена облика", "Гибкий", 1, 2, 3, "Смена облика и гибрид на заклинаниях."],
-    ["Duelist", "Ближний бой", "Мечи и стойки", "Быстрый", 2, 3, 2, "Новинка 1.0 · Мечи, парирование и стойки (Knight и Master-at-Arms)."],
+    ["Duelist", "Ближний бой", "Мечи и стойки", "Быстрый", 2, 3, 2, "Новинка 1.0 · Мечи, парирование и стойки (The Knight и The Master at Arms)."],
     ["Shadow", "Ближний бой", "Кинжалы и ловушки", "Быстрый", 1, 3, 3, "Новинка 1.0 · Кинжалы, скрытность и ловушки (Assassin и Infiltrator)."],
 ]
 
@@ -167,17 +150,17 @@ PENALTIES_RU = [
 POE = {
     "en": {
         "eyebrow": "Path of Exile 2 / Interactive game tools",
-        "reviewed": "Data reviewed 11 Dec 2026 · Content Update 1.0.0",
+        "reviewed": "Data reviewed 12 Dec 2026 · Content Update 1.0.0",
         "sources_h": "Sources",
         "explore_h": "Explore more tools",
         "countdown": {
-            "title": "PoE 2 Release Date & Countdown | BuffForge",
-            "desc": "Path of Exile 2 1.0 launches 11 Dec 2026 at 11:00 AM PST (free to play). Check live countdown, 150 GB PC / 170 GB Mac preload rules, download time, and 1.0.0 patch highlights.",
-            "h1": "Path of Exile 2 Full Release Countdown",
-            "lede": "The official launch is 11 Dec 2026 at 11:00 AM PST. Realms close twelve hours earlier, at 11:00 PM PST on 10 Dec, so players can download.",
-            "card_title": "Release Countdown",
-            "reviewed": "Data reviewed 11 Dec 2026 · Official 1.0.0 Patch Notes & Steam Launch FAQ.",
-            "pills": ["11 Dec 2026, 11:00 AM PST", "Free to play", "Realms down 10 Dec, 11:00 PM PST"],
+            "title": "PoE 2 Release Date, Download Size & Launch Info | BuffForge",
+            "desc": "Path of Exile 2 1.0 is live (11 Dec 2026, 11:00 AM PST). Steam lists 155 GB for PC and Mac, with a download-time estimate and 1.0.0 patch highlights.",
+            "h1": "Path of Exile 2 Release Date and Download Size",
+            "lede": "Path of Exile 2 1.0 is live. It launched on 11 Dec 2026 at 11:00 AM PST (3:00 AM on 12 Dec in Beijing) and is free to play.",
+            "card_title": "PoE 2 Launch Info",
+            "reviewed": "Data reviewed 12 Dec 2026 · Official 1.0.0 patch notes and the Steam store page.",
+            "pills": ["1.0 is live", "11 Dec 2026, 11:00 AM PST", "Free to play"],
             "date_label": "Release date",
             "date_val": "Dec 11, 2026",
             "access_label": "Access",
@@ -185,29 +168,29 @@ POE = {
             "hour_label": "Launch",
             "hour_val": "11:00 AM PST · 3:00 AM Dec 12 Beijing",
             "window_h": "Launch time in your zone",
-            "window_p": "11:00 AM PST on 11 Dec is 3:00 AM on 12 Dec in Beijing. Realms close at 11:00 PM PST on 10 Dec, which is 3:00 PM on 11 Dec in Beijing. The menu below shows both instants in the zone you pick.",
+            "window_p": "Launch was 11:00 AM PST on 11 Dec, which is 3:00 AM on 12 Dec in Beijing. Realms closed at 11:00 PM PST on 10 Dec (3:00 PM on 11 Dec in Beijing). The menu below shows both instants in the zone you pick.",
             "zone_label": "Time zone",
             "what_h": "What\u2019s changing in 1.0?",
-            "what_p": "Content Update 1.0.0 adds Acts 5–6 (24 areas, 18 bosses; Interludes removed), Duelist & Shadow (10 classes, 26 ascendancies), free passive tree respec (crit removed from tree/jewels), Spell Gem mod caps (+4 Staves / +3 Wands / +1 Foci), 6 Charm Slots, Exposure −30%, 50% max item quality, Forgemaster\u2019s Bench, and a 75-point Core Atlas Tree.",
+            "what_p": "Content Update 1.0.0 adds Acts 5–6 (24 areas, 18 bosses; Interludes removed), Duelist and Shadow (The Knight, The Master at Arms, Assassin, Infiltrator), a free Passive Tree refund, 6 Charm Slots, Exposure −30%, 50% max item quality, the Forgemaster\u2019s Bench, and a Core Atlas Tree that takes 75 points to fill.",
             "steam_link": "Steam FAQ: 1.0 full release (7 Dec 2026)",
             "faq": [
-                ("When does Path of Exile 2 1.0 come out?",
-                 "11 Dec 2026 at 11:00 AM PST, on every supported platform. The game is free to play. Source: the Steam FAQ posted 7 Dec 2026."),
-                ("What time exactly does it launch?",
-                 "11:00 AM PST on 11 Dec 2026, which is 3:00 AM on 12 Dec in Beijing. Realms go down at 11:00 PM PST on 10 Dec (3:00 PM on 11 Dec in Beijing), twelve hours early."),
+                ("When did Path of Exile 2 1.0 come out?",
+                 "It launched on 11 Dec 2026 at 11:00 AM PST, on every supported platform, and it is free to play. Source: the Steam FAQ posted 7 Dec 2026, and GGG’s launch-day Live Updates."),
+                ("What time did it launch?",
+                 "11:00 AM PST on 11 Dec 2026, which is 3:00 AM on 12 Dec in Beijing. Realms closed at 11:00 PM PST on 10 Dec (3:00 PM on 11 Dec in Beijing), twelve hours early."),
                 ("Are the full 1.0 patch notes out?",
-                 "Yes. GGG published the official Content Update 1.0.0 Full Release Patch Notes on 7–8 Dec 2026. Key highlights (Acts 5–6, Duelist & Shadow, free respec, 6 Charm Slots, Exposure −30%, and spell gem caps) are summarized above."),
+                 "Yes. GGG published Content Update 1.0.0 on 8 Dec 2026 (01:14 UTC). Acts 5–6, the new ascendancies, the free Passive Tree refund, 6 Charm Slots, Exposure −30%, and the 75-point Atlas tree are summarized above."),
             ],
-            "sources": [("Path of Exile Forum: Content Update 1.0.0 Full Release Patch Notes", PATCH_NOTES_URL, "Acts 5–6, 10 classes, balance & item changes"),
-                        ("Steam: Path of Exile 2 1.0 Full Release FAQ", FAQ_URL, "11:00 AM PST launch, realm downtime, 150 GB, achievements, Steam Deck, character migration"),
-                        ("Steam store page (Path of Exile 2)", STEAM_URL, "app 2694490")],
+            "sources": [("Content Update 1.0.0 Full Release Patch Notes", PATCH_NOTES_URL, "Acts 5–6, 10 classes, balance and item changes"),
+                        ("Steam: Path of Exile 2 1.0 Full Release FAQ", FAQ_URL, "11:00 AM PST launch, realm downtime, about 150 GB, achievements, Steam Deck, character migration"),
+                        ("Steam store page (Path of Exile 2)", STEAM_URL, "155 GB available space, Windows and macOS, 12 Dec 2026")],
             "js": {"days_one": "day", "days_few": "days", "days_many": "days",
                    "until_suffix": "until 11:00 AM PST",
-                   "released": "Launch time has passed",
+                   "released": "1.0 is live",
                    "date_only": "Counting down to 11:00 AM PST on 11 Dec 2026.",
-                   "check_official": "Check the official FAQ for live availability.",
+                   "check_official": "Launched 11 Dec 2026, 11:00 AM PST (3:00 AM on 12 Dec, Beijing).",
                    "launch_label": "Launch",
-                   "realms_label": "Realms down",
+                   "realms_label": "Realms closed",
                    "beijing_label": "Beijing"},
         },
         "class": {
@@ -215,7 +198,7 @@ POE = {
             "desc": "Compare all 10 Path of Exile 2 1.0 classes (26 ascendancies), including Duelist and Shadow, by combat style and pace.",
             "h1": "Path of Exile 2 Class Selector",
             "lede": "Compare all 10 Path of Exile 2 1.0 classes (26 ascendancies), including Duelist and Shadow. Recommendations are playstyle matches, not a damage ranking.",
-            "card_title": "Class Selector",
+            "card_title": "PoE 2 Class Selector",
             "pills": ["10 Launch 1.0 classes", "26 Ascendancies", "Duelist & Shadow included"],
             "combat_label": "Combat style",
             "weapon_label": "Preferred weapon or theme",
@@ -226,7 +209,7 @@ POE = {
             "reset": "Reset preferences",
             "top_h": "Your top matches",
             "all_h": "Compare all classes",
-            "note": "Updated for 1.0.0: Duelist (Knight / Master-at-Arms) and Shadow (Assassin / Infiltrator) are now included. Builds are not locked to a class\u2019s typical weapons.",
+            "note": "Updated for 1.0.0: Duelist (The Knight / The Master at Arms) and Shadow (Assassin / Infiltrator) are included. Builds are not locked to a class\u2019s typical weapons.",
             "guide_h": "Choosing your first class",
             "guide_p": "Start with the combat pattern you enjoy. Check skill requirements, survivability and resource costs before committing to a build. Ascendancy and balance changes may alter your choice.",
             "guide_link": "Class reference",
@@ -234,7 +217,7 @@ POE = {
                 ("Is this a damage ranking?",
                  "No. The selector matches classes to the playstyle you pick — combat style, weapon theme and pace — and the scores are editorial. It does not rank damage or clear speed."),
                 ("Are Duelist and Shadow included for 1.0?",
-                 "Yes. Both 1.0 classes are scored here: Duelist (Knight & Master-at-Arms, swords and parries) and Shadow (Assassin & Infiltrator, daggers, Stealth, traps, and Shades)."),
+                 "Yes. Both 1.0 classes are scored here: Duelist (The Knight and The Master at Arms, swords and parries) and Shadow (Assassin and Infiltrator, daggers, Stealth, traps, and Shades)."),
                 ("Can a class use other weapons?",
                  "Yes. The class decides where you start on the passive tree and which ascendancies you get, not which weapons you are allowed to use."),
             ],
@@ -247,7 +230,7 @@ POE = {
             "desc": "Compare uncapped resistances, gear changes and campaign penalties without double-counting.",
             "h1": "Path of Exile 2 Resistance Calculator",
             "lede": "Compare uncapped resistances, gear changes and campaign penalties without double-counting.",
-            "card_title": "Resistance Calculator",
+            "card_title": "PoE 2 Resistance Calculator",
             "pills": ["Default max: 75%", "Hard cap: 90%", "Penalty: up to \u221260%"],
             "mode_label": "Input mode",
             "mode_sheet": "Sheet value (after penalty)",
@@ -260,7 +243,7 @@ POE = {
             "th_new": "New gear", "th_max": "Max %", "th_result": "Projected result",
             "reset": "Reset example",
             "guide_h": "How resistance works",
-            "guide_p": "Default maximum resistance is 75% (hard cap 90%). The 6-act 1.0 campaign applies −10% per act (−60% total elemental penalty; chaos is unaffected). In 1.0.0, Exposure defaults to −30% elemental resistance (up from −20%) and max Charm Slots increased from 3 to 6.",
+            "guide_p": "Default maximum resistance is 75% (hard cap 90%). The penalty follows area level and hits fire, cold, and lightning only: 1–15 is 0%, 16–32 is −10%, 33–44 is −20%, 45–53 is −30%, 54–59 is −40%, 60–64 is −50%, and 65+ is −60%. Act 1 is 0%. Most of Act 5 is −40%, with level-60 areas at −50%; Act 6 is −50%. −60% starts at area level 65, after the campaign. These steps are from a 1.0.0 client read (ExileDB), not from the official patch notes. In 1.0.0, Exposure defaults to −30% elemental resistance (up from −20%) and max Charm Slots increased from 3 to 6.",
             "guide_link1": "Resistance mechanics",
             "guide_link2": "Penalty reference",
             "faq": [
@@ -271,19 +254,20 @@ POE = {
                 ("Why does the calculator ask for uncapped numbers?",
                  "The character sheet shows the capped value, which hides how much you actually have. Enter the uncapped total so a gear swap or a new penalty stage is calculated from the real number."),
             ],
-            "sources": [("Path of Exile 2 Wiki: Resistance", WIKI_RES_URL, "caps and penalty table"),
+            "sources": [("Path of Exile 2 Wiki: Resistance", WIKI_RES_URL, "75% default cap and 90% hard cap"),
+                        ("ExileDB defence calculator", EXILEDB_DEF_URL, "1.0.0 client read, build 1.0.0.2, area-level penalties"),
                         ("poe2ref.com: Resistance guide", POE2REF_URL, "penalty reference")],
             "js": {"uncapped": "Uncapped", "gap": "Gap", "overcap": "Overcap",
                    "summary": "Combined resistance shortfall: {n} percentage points (not interchangeable between elements)."},
         },
         "checklist": {
             "title": "PoE 2 Campaign Checklist – Permanent Rewards Tracker | BuffForge",
-            "desc": "Track a cross-checked selection of Early Access 0.5.5 permanent rewards. Acts 5–6 are pending verified data.",
+            "desc": "Track 25 Path of Exile 2 1.0 permanent rewards across Acts 1–6. Spirit +100. Listed weapon-set points +22; The Beast is not counted.",
             "h1": "Path of Exile 2 Campaign Reward Tracker",
-            "lede": "Track a cross-checked selection of Early Access 0.5.5 permanent rewards. Acts 5–6 are pending verified data.",
-            "card_title": "Campaign Checklist",
-            "pills": ["27 tracked rewards", "Spirit total: +100", "Weapon-set points: +24"],
-            "note": "1.0.0 Update: Interludes I–III are removed in 1.0 and replaced by Acts 5–6 (24 areas, 18 bosses). Acts 1–4 verified rewards stay active and synced with the Resistance Calculator; legacy Interlude rows are labelled for reference while Act 5–6 permanent rewards are verified post-launch.",
+            "lede": "Track 25 permanent rewards for the 1.0 campaign, Acts 1–6. Spirit is +100. Listed weapon-set points are +22.",
+            "card_title": "PoE 2 Campaign Checklist",
+            "pills": ["25 tracked rewards", "Spirit total: +100", "Weapon-set points: +22 listed"],
+            "note": "Acts 1–4 stay as listed. Five Act 5–6 rewards are added, and the seven Interlude rows are gone. Gemcrust Skull (+40 Spirit) replaces the Lythara reward. Mysterious Vial (+5% life) replaces Molten One’s Gift and does not stack with it. Listed weapon-set points are +22: +16 from Acts 1–4, plus Armando, Thrax, and Oriana. The Beast (Nexus of Nightmare) is not counted — ExileDB and PoE2Dex list +2, and pathofexile.gg’s Act 6 page does not. The Qimah pillar boon is not listed: 1.0.0 removed it from existing characters, and a new location is not confirmed. Trial of the Ancestors stays excluded.",
             "claimed_label": "Tracked rewards claimed",
             "points_label": "Weapon-set points claimed",
             "spirit_label": "Campaign Spirit claimed",
@@ -301,35 +285,35 @@ POE = {
             "no_match": "No matching rewards.",
             "guide_h": "How to claim permanent rewards",
             "guide_p": "Mark a reward only after consuming the relevant item or completing the final interaction. A defeated boss alone may not apply the reward. Use a different profile name for each character.",
-            "src1": "Permanent stats", "src2": "Campaign walkthrough", "src3": "Additional cross-check",
+            "src1": "ExileDB 1.0.0 checklist", "src2": "Act 5 walkthrough", "src3": "Act 6 walkthrough",
             "faq": [
                 ("Do I have to kill the boss to get the reward?",
                  "Not always. Several rewards come from consuming an item the boss drops — a skull, an essence, a heart — or from an interaction such as paying respects or applying a tattoo. Mark a row only after that final step."),
-                ("What is the +24 weapon-set points total?",
-                 "Twelve +2 rewards across Acts 1–4 and the three Interludes. A 13th source (Trial of the Ancestors, Act 4) is listed by one walkthrough but not by the other sources, so it is excluded until resolved."),
+                ("What is the +22 weapon-set total?",
+                 "Eight +2 rewards in Acts 1–4, plus Armando, Thrax, and Oriana. The Beast is not included, because ExileDB and PoE2Dex list +2 and pathofexile.gg’s Act 6 page does not. Trial of the Ancestors (Act 4) stays excluded: one walkthrough lists it and the other sources do not."),
                 ("Does the checklist cover Acts 5–6?",
-                 "No. Acts 5–6 arrive with 1.0 on 11 Dec 2026 and their rewards are not verified yet. This is an Early Access 0.5.5 checklist."),
+                 "Yes, for five rewards that ExileDB’s 1.0.0 client read and the pathofexile.gg Act 5 and Act 6 pages agree on. The Beast and the Qimah pillar boon are left off until the sources agree."),
             ],
-            "sources": [("Gamers.Wiki: PoE 2 Permanent Stat Rewards Checklist", GAMERS_WIKI_URL, "0.5.5 reward table"),
-                        ("pathofexile.gg: Campaign Full Walkthrough (0.5.5)", POEGG_URL, "route and rewards"),
-                        ("ExileDB: PoE2 Campaign Checklist (0.5.5)", EXILEDB_URL, "cross-check")],
+            "sources": [("ExileDB: PoE 2 campaign checklist", EXILEDB_URL, "1.0.0 client read, build 1.0.0.2"),
+                        ("pathofexile.gg: Act 5 walkthrough", POEGG_ACT5, "updated 11 Dec 2026, checked against 1.0 data"),
+                        ("pathofexile.gg: Act 6 walkthrough", POEGG_ACT6, "updated 11 Dec 2026; lists Oriana, not The Beast")],
             "js": {"profile_default": "Default"},
         },
     },
 
     "ru": {
         "eyebrow": "Path of Exile 2 / Интерактивные инструменты",
-        "reviewed": "Данные сверены 11 декабря 2026 · Обновление 1.0.0",
+        "reviewed": "Данные сверены 12 декабря 2026 · Обновление 1.0.0",
         "sources_h": "Источники",
         "explore_h": "Другие инструменты",
         "countdown": {
-            "title": "Дата выхода PoE 2 и отсчёт до 1.0 | BuffForge",
-            "desc": "Path of Exile 2 1.0 выходит 11 декабря 2026 в 11:00 PST (бесплатно). Таймер, правила предзагрузки (150 ГБ ПК / 170 ГБ Mac), расчёт времени скачивания и главные изменения 1.0.0.",
-            "h1": "Отсчёт до полного выхода Path of Exile 2",
-            "lede": "Официальный запуск — 11 декабря 2026 в 11:00 по тихоокеанскому времени. Миры закроют на двенадцать часов раньше, в 23:00 PST 10 декабря, чтобы игроки успели скачать обновление.",
-            "card_title": "Отсчёт до выхода",
-            "reviewed": "Данные сверены 11 декабря 2026 · Официальные патчноуты 1.0.0 и Steam FAQ.",
-            "pills": ["11 декабря 2026, 11:00 PST", "Бесплатно", "Миры закроют 10 декабря, 23:00 PST"],
+            "title": "PoE 2: дата выхода, размер загрузки и информация о релизе | BuffForge",
+            "desc": "Path of Exile 2 1.0 уже вышла (11 декабря 2026, 11:00 PST). В Steam указано 155 ГБ для ПК и Mac, плюс оценка времени загрузки и главные изменения 1.0.0.",
+            "h1": "Path of Exile 2: дата выхода и размер загрузки",
+            "lede": "Path of Exile 2 1.0 уже вышла. Запуск был 11 декабря 2026 в 11:00 PST (3:00 12 декабря по Пекину). Игра бесплатная.",
+            "card_title": "PoE 2: дата выхода",
+            "reviewed": "Данные сверены 12 декабря 2026 · Официальные патчноуты 1.0.0 и страница Steam.",
+            "pills": ["1.0 уже вышла", "11 декабря 2026, 11:00 PST", "Бесплатно"],
             "date_label": "Дата выхода",
             "date_val": "11 декабря 2026",
             "access_label": "Доступ",
@@ -337,29 +321,29 @@ POE = {
             "hour_label": "Запуск",
             "hour_val": "11:00 PST · 3:00 12 декабря, Пекин",
             "window_h": "Время запуска в вашем поясе",
-            "window_p": "11:00 PST 11 декабря — это 3:00 12 декабря по Пекину. Миры закроют в 23:00 PST 10 декабря, то есть в 15:00 11 декабря по Пекину. Меню ниже показывает оба момента в выбранном поясе.",
+            "window_p": "Запуск был в 11:00 PST 11 декабря — это 3:00 12 декабря по Пекину. Миры закрыли в 23:00 PST 10 декабря (15:00 11 декабря по Пекину). Меню ниже показывает оба момента в выбранном поясе.",
             "zone_label": "Часовой пояс",
             "what_h": "Что меняется в 1.0?",
-            "what_p": "Обновление 1.0.0 добавляет акты 5–6 (24 зоны, 18 боссов; интерлюдии удалены), Дуэлянта и Тень (10 классов, 26 восхождений), бесплатный сброс дерева, новые лимиты +уровня чар (+4 посохи / +3 жезлы / +1 фокусы), 6 ячеек амулетов, Exposure −30%, качество до 50%, Forgemaster\u2019s Bench и дерево Атласа на 75 очков.",
+            "what_p": "Обновление 1.0.0 добавляет акты 5–6 (24 зоны, 18 боссов; интерлюдии удалены), Дуэлянта и Тень (The Knight, The Master at Arms, Assassin, Infiltrator), бесплатный возврат очков дерева, 6 ячеек амулетов, Exposure −30%, качество до 50%, Forgemaster\u2019s Bench и дерево Атласа на 75 очков.",
             "steam_link": "Steam FAQ: полный выход 1.0 (7 декабря 2026)",
             "faq": [
-                ("Когда выходит Path of Exile 2 1.0?",
-                 "11 декабря 2026 года в 11:00 по тихоокеанскому времени, на всех поддерживаемых платформах. Игра бесплатная. Источник — Steam FAQ от 7 декабря 2026."),
-                ("Во сколько именно запуск?",
-                 "11:00 PST 11 декабря 2026, это 3:00 12 декабря по Пекину. Миры закроют в 23:00 PST 10 декабря (15:00 11 декабря по Пекину), на двенадцать часов раньше."),
+                ("Когда вышла Path of Exile 2 1.0?",
+                 "11 декабря 2026 года в 11:00 по тихоокеанскому времени, на всех поддерживаемых платформах. Игра бесплатная и уже доступна. Источник — Steam FAQ от 7 декабря 2026 и Live Updates в день запуска."),
+                ("Во сколько был запуск?",
+                 "11:00 PST 11 декабря 2026, это 3:00 12 декабря по Пекину. Миры закрыли в 23:00 PST 10 декабря (15:00 11 декабря по Пекину), на двенадцать часов раньше."),
                 ("Полные патчноуты 1.0 уже вышли?",
-                 "Да. GGG опубликовала официальные патчноуты Content Update 1.0.0 7–8 декабря 2026 года. Главные изменения (акты 5–6, Дуэлянт и Тень, бесплатный сброс дерева, 6 ячеек амулетов, Exposure −30%) собраны выше."),
+                 "Да. GGG опубликовала Content Update 1.0.0 8 декабря 2026 (01:14 UTC). Акты 5–6, новые восхождения, бесплатный возврат очков дерева, 6 ячеек амулетов, Exposure −30% и дерево Атласа на 75 очков собраны выше."),
             ],
-            "sources": [("Форум Path of Exile: полные патчноуты Content Update 1.0.0", PATCH_NOTES_URL, "акты 5–6, 10 классов, баланс и предметы"),
-                        ("Steam: FAQ полного выхода Path of Exile 2 1.0", FAQ_URL, "запуск в 11:00 PST, простой миров, 150 ГБ, достижения, Steam Deck, перенос персонажей"),
-                        ("Страница в Steam (Path of Exile 2)", STEAM_URL, "приложение 2694490")],
+            "sources": [("Патчноуты Content Update 1.0.0", PATCH_NOTES_URL, "акты 5–6, 10 классов, баланс и предметы"),
+                        ("Steam: FAQ полного выхода Path of Exile 2 1.0", FAQ_URL, "запуск в 11:00 PST, простой миров, около 150 ГБ, достижения, Steam Deck, перенос персонажей"),
+                        ("Страница в Steam (Path of Exile 2)", STEAM_URL, "155 ГБ, Windows и macOS, 12 декабря 2026")],
             "js": {"days_one": "день", "days_few": "дня", "days_many": "дней",
                    "until_suffix": "до 11:00 PST",
-                   "released": "Время запуска прошло",
+                   "released": "1.0 уже вышла",
                    "date_only": "Отсчёт до 11:00 PST 11 декабря 2026.",
-                   "check_official": "Смотрите официальный FAQ о доступности.",
+                   "check_official": "Запуск 11 декабря 2026, 11:00 PST (3:00 12 декабря по Пекину).",
                    "launch_label": "Запуск",
-                   "realms_label": "Миры закроют",
+                   "realms_label": "Миры закрыли",
                    "beijing_label": "Пекин"},
         },
         "class": {
@@ -367,7 +351,7 @@ POE = {
             "desc": "Сравните все 10 классов Path of Exile 2 1.0 (26 восхождений), включая Дуэлянта и Тень, по стилю и темпу боя.",
             "h1": "Подборщик классов Path of Exile 2",
             "lede": "Сравните все 10 классов Path of Exile 2 1.0 (26 восхождений), включая Дуэлянта и Тень. Это подбор по стилю, а не рейтинг урона.",
-            "card_title": "Подборщик классов",
+            "card_title": "Подборщик классов PoE 2",
             "pills": ["10 классов версии 1.0", "26 восхождений", "Дуэлянт и Тень добавлены"],
             "combat_label": "Стиль боя",
             "weapon_label": "Оружие или тема",
@@ -378,7 +362,7 @@ POE = {
             "reset": "Сбросить настройки",
             "top_h": "Ваши лучшие совпадения",
             "all_h": "Сравнить все классы",
-            "note": "Обновлено для 1.0.0: добавлены Дуэлянт (Knight / Master-at-Arms) и Тень (Assassin / Infiltrator). Сборки не привязаны к типичному оружию класса.",
+            "note": "Обновлено для 1.0.0: Дуэлянт (The Knight / The Master at Arms) и Тень (Assassin / Infiltrator). Сборки не привязаны к типичному оружию класса.",
             "guide_h": "Выбор первого класса",
             "guide_p": "Начните с того стиля боя, который нравится. Перед выбором сборки проверьте требования навыков, живучесть и затраты ресурсов. Возвышения и баланс могут изменить выбор.",
             "guide_link": "Справочник классов",
@@ -386,7 +370,7 @@ POE = {
                 ("Это рейтинг урона?",
                  "Нет. Подборщик сопоставляет классы с выбранным вами стилем игры — стилем боя, темой оружия и темпом, — а оценки редакционные. Урон и скорость зачистки он не ранжирует."),
                 ("Дуэлянт и Тень уже добавлены для 1.0?",
-                 "Да. Оба новых класса 1.0 уже в подборщике: Дуэлянт (Knight и Master-at-Arms, мечи и парирование) и Тень (Assassin и Infiltrator, кинжалы, скрытность и ловушки)."),
+                 "Да. Оба новых класса 1.0 уже в подборщике: Дуэлянт (The Knight и The Master at Arms, мечи и парирование) и Тень (Assassin и Infiltrator, кинжалы, скрытность и ловушки)."),
                 ("Может ли класс использовать другое оружие?",
                  "Да. Класс определяет, где вы начинаете на дереве пассивных навыков и какие возвышения получаете, а не какое оружие вам разрешено использовать."),
             ],
@@ -399,7 +383,7 @@ POE = {
             "desc": "Сравните сопротивления без капа, смену вещей и штрафы кампании без двойного учёта.",
             "h1": "Калькулятор сопротивлений Path of Exile 2",
             "lede": "Сравните сопротивления без капа, смену вещей и штрафы кампании без двойного учёта.",
-            "card_title": "Калькулятор сопротивлений",
+            "card_title": "Калькулятор сопротивлений PoE 2",
             "pills": ["Максимум по умолчанию: 75%", "Жёсткий кап: 90%", "Штраф: до −60%"],
             "mode_label": "Режим ввода",
             "mode_sheet": "Текущее (после штрафа)",
@@ -412,7 +396,7 @@ POE = {
             "th_new": "Новая вещь", "th_max": "Макс %", "th_result": "Прогноз",
             "reset": "Сбросить пример",
             "guide_h": "Как работают сопротивления",
-            "guide_p": "Максимум сопротивления по умолчанию — 75% (жёсткий кап 90%). В 6-актной кампании 1.0 штраф остаётся −10% за акт (итого −60% по стихиям; хаос не затрагивается). В 1.0.0 Exposure по умолчанию снижает резисты на −30% (было −20%), а число ячеек амулетов выросло с 3 до 6.",
+            "guide_p": "Максимум сопротивления по умолчанию — 75% (жёсткий кап 90%). Штраф зависит от уровня зоны и бьёт только по огню, холоду и молнии: 1–15 — 0%, 16–32 — −10%, 33–44 — −20%, 45–53 — −30%, 54–59 — −40%, 60–64 — −50%, 65+ — −60%. В акте 1 штраф 0%. Большая часть акта 5 — −40%, зоны 60 уровня — −50%; акт 6 — −50%. −60% начинается с уровня зоны 65, уже после кампании. Эти ступени — чтение клиента 1.0.0 (ExileDB), не строка официальных патчноутов. В 1.0.0 Exposure по умолчанию снижает резисты на −30% (было −20%), а ячеек амулетов стало 6 вместо 3.",
             "guide_link1": "Механика сопротивлений",
             "guide_link2": "Справочник по штрафам",
             "faq": [
@@ -423,19 +407,20 @@ POE = {
                 ("Зачем калькулятор просит числа без капа?",
                  "На панели персонажа показано значение с капом, которое скрывает реальную сумму. Введите сумму без капа, чтобы замена вещи или новый этап штрафа считались от настоящего числа."),
             ],
-            "sources": [("Path of Exile 2 Wiki: сопротивления", WIKI_RES_URL, "капы и таблица штрафов"),
+            "sources": [("Path of Exile 2 Wiki: сопротивления", WIKI_RES_URL, "кап 75% и жёсткий кап 90%"),
+                        ("Калькулятор защиты ExileDB", EXILEDB_DEF_URL, "чтение клиента 1.0.0, сборка 1.0.0.2, штраф по уровню зоны"),
                         ("poe2ref.com: гайд по сопротивлениям", POE2REF_URL, "справочник по штрафам")],
             "js": {"uncapped": "Без капа", "gap": "Не хватает", "overcap": "Сверх капа",
                    "summary": "Общий дефицит сопротивлений: {n} процентных пунктов (между стихиями не переносится)."},
         },
         "checklist": {
             "title": "Чек-лист кампании PoE 2 — трекер постоянных наград | BuffForge",
-            "desc": "Отмечайте сверенную подборку постоянных наград раннего доступа 0.5.5. Акты 5–6 — после сверки данных.",
+            "desc": "25 постоянных наград Path of Exile 2 1.0 в актах 1–6. Дух +100. В списке +22 очка комплектов; The Beast не учтён.",
             "h1": "Трекер наград кампании Path of Exile 2",
-            "lede": "Отмечайте сверенную подборку постоянных наград раннего доступа 0.5.5. Акты 5–6 — после сверки данных.",
-            "card_title": "Чек-лист кампании",
-            "pills": ["27 отслеживаемых наград", "Всего духа: +100", "Очков комплектов: +24"],
-            "note": "Обновление 1.0.0: Интерлюдии I–III удалены в 1.0 и заменены актами 5–6 (24 зоны, 18 боссов). Проверенные награды актов 1–4 остаются активными и синхронизируются с калькулятором резистов; постоянные награды актов 5–6 будут добавлены после проверки в игре.",
+            "lede": "25 постоянных наград кампании 1.0, акты 1–6. Дух +100. В списке +22 очка комплектов оружия.",
+            "card_title": "Чек-лист кампании PoE 2",
+            "pills": ["25 отслеживаемых наград", "Всего духа: +100", "Очков комплектов: +22 в списке"],
+            "note": "Акты 1–4 оставлены как были. Добавлены пять наград актов 5–6, семь строк интерлюдий убраны. Gemcrust Skull (+40 духа) заменяет награду Lythara. Mysterious Vial (+5% жизни) заменяет Molten One’s Gift и с ним не складывается. В списке +22 очка комплектов: +16 из актов 1–4 плюс Armando, Thrax и Oriana. The Beast (Nexus of Nightmare) не учтён: ExileDB и PoE2Dex дают +2, а страница акта 6 на pathofexile.gg — нет. Благословение столпов Qimah не в списке: в 1.0.0 его сняли с существующих персонажей, а новое место не подтверждено. Испытание предков по-прежнему не входит.",
             "claimed_label": "Отмечено наград",
             "points_label": "Получено очков комплектов",
             "spirit_label": "Получено духа кампании",
@@ -453,18 +438,18 @@ POE = {
             "no_match": "Нет подходящих наград.",
             "guide_h": "Как получить постоянные награды",
             "guide_p": "Отмечайте награду только после использования предмета или завершения финального взаимодействия. Победа над боссом сама по себе может не дать награду. Для каждого персонажа используйте отдельное имя профиля.",
-            "src1": "Постоянные характеристики", "src2": "Прохождение кампании", "src3": "Дополнительная сверка",
+            "src1": "Чек-лист ExileDB 1.0.0", "src2": "Прохождение акта 5", "src3": "Прохождение акта 6",
             "faq": [
                 ("Нужно ли убить босса, чтобы получить награду?",
                  "Не всегда. Часть наград даётся за использование предмета, выпавшего с босса, — черепа, эссенции, сердца, — или за взаимодействие: почтить память или нанести татуировку. Отмечайте строку только после этого финального шага."),
-                ("Откуда сумма +24 очка комплектов оружия?",
-                 "Двенадцать наград по +2 в актах 1–4 и трёх интерлюдиях. Тринадцатый источник (Испытание предков, Акт 4) есть в одном прохождении, но не в других источниках, поэтому он исключён до разрешения."),
+                ("Откуда сумма +22 очка комплектов оружия?",
+                 "Восемь наград по +2 в актах 1–4 плюс Armando, Thrax и Oriana. The Beast не входит: ExileDB и PoE2Dex дают +2, а страница акта 6 на pathofexile.gg — нет. Испытание предков (акт 4) по-прежнему исключено: оно есть в одном прохождении и нет в остальных."),
                 ("Чек-лист покрывает акты 5–6?",
-                 "Нет. Акты 5–6 появятся в 1.0 11 декабря 2026 года, и их награды ещё не проверены. Это чек-лист раннего доступа 0.5.5."),
+                 "Да, для пяти наград, где чтение клиента 1.0.0 на ExileDB совпадает со страницами актов 5 и 6 на pathofexile.gg. The Beast и благословение Qimah не включены, пока источники расходятся."),
             ],
-            "sources": [("Gamers.Wiki: чек-лист постоянных характеристик PoE 2", GAMERS_WIKI_URL, "таблица наград 0.5.5"),
-                        ("pathofexile.gg: полное прохождение кампании (0.5.5)", POEGG_URL, "маршрут и награды"),
-                        ("ExileDB: чек-лист кампании PoE2 (0.5.5)", EXILEDB_URL, "дополнительная сверка")],
+            "sources": [("ExileDB: чек-лист кампании PoE 2", EXILEDB_URL, "чтение клиента 1.0.0, сборка 1.0.0.2"),
+                        ("pathofexile.gg: прохождение акта 5", POEGG_ACT5, "обновлено 11 декабря 2026, сверка с данными 1.0"),
+                        ("pathofexile.gg: прохождение акта 6", POEGG_ACT6, "обновлено 11 декабря 2026; указана Oriana, не The Beast")],
             "js": {"profile_default": "По умолчанию"},
         },
     },
@@ -552,8 +537,8 @@ def countdown_body(lang):
              "Europe/Berlin", "Europe/Moscow", "Asia/Shanghai", "Asia/Tokyo",
              "America/Sao_Paulo"]
     opts = "".join('<option value="%s">%s</option>' % (z, z) for z in zones)
-    pending = ("Official launch · 11:00 AM PST" if lang == "en"
-               else "Официальный запуск · 11:00 PST")
+    pending = ("1.0 is live · 11 Dec 2026, 11:00 AM PST" if lang == "en"
+               else "1.0 уже вышла · 11 декабря 2026, 11:00 PST")
     return (
         hero(lang, c)
         + '<section class="panel"><p class="wlh-eyebrow">%s</p>' % pending
@@ -568,21 +553,13 @@ def countdown_body(lang):
           '<div class="select-wrap"><select id="cdZone">%s</select></div></div>' % (c["zone_label"], opts)
         + '<div class="poe-window" id="cdWindow" style="margin-top:14px"></div></section>'
         + ('<section class="panel" id="preloadCalc"><div class="panel-title"><h2>%s</h2></div><p>%s</p>'
-           '<div class="poe-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0">'
-           '<div class="field"><label for="plPlat">%s</label><div class="select-wrap"><select id="plPlat">'
-           '<option value="ea">%s</option><option value="standalone">%s</option><option value="store">%s</option><option value="mac">%s</option></select></div></div>'
            '<div class="field"><label for="plSpeed">%s: <strong id="plSpeedVal">100 Mbps</strong></label>'
-           '<input id="plSpeed" type="range" min="25" max="1000" step="25" value="100" style="width:100%%;accent-color:#E11D48;margin-top:8px"></div></div>'
+           '<input id="plSpeed" type="range" min="25" max="1000" step="25" value="100" style="width:100%%;accent-color:#E11D48;margin-top:8px"></div>'
            '<div class="poe-window" id="plOut" style="margin-top:10px;line-height:1.55"></div></section>'
            % (
-            ("1.0 Pre-Download &amp; 150 GB Download Time Checker" if lang == "en" else "Проверка предзагрузки 1.0 и времени скачивания (150 ГБ)"),
-            ("Realms close 12 hours before launch (Dec 10, 11:00 PM PST / Dec 11, 07:00 UTC). Steam still displays an older 100 GB requirement — clear at least 160 GB on PC or 170 GB on Mac." if lang == "en"
-             else "Миры закрываются за 12 часов до запуска (10 дек 23:00 PST / 11 дек 07:00 UTC). В Steam указано устаревшее требование 100 ГБ — освободите минимум 160 ГБ на ПК или 170 ГБ на Mac."),
-            ("Platform / Account" if lang == "en" else "Платформа / аккаунт"),
-            ("Existing Early Access player (PC / Console)" if lang == "en" else "Уже есть ранний доступ (ПК / Консоли)"),
-            ("New F2P player · Standalone Windows PC" if lang == "en" else "Новый F2P-игрок · Standalone ПК (Windows)"),
-            ("New F2P player · Steam / Epic / PS5 / Xbox" if lang == "en" else "Новый F2P-игрок · Steam / Epic / PS5 / Xbox"),
-            ("New F2P player · macOS client (170 GB)" if lang == "en" else "Новый F2P-игрок · клиент macOS (170 ГБ)"),
+            ("Download size and time" if lang == "en" else "Размер загрузки и время"),
+            ("Steam lists 155 GB available space for Windows and macOS, minimum and recommended (checked 12 Dec 2026). The 7 Dec FAQ said about 150 GB. The 5 Dec Mac post said 170 GB. This estimate uses 155 GB only." if lang == "en"
+             else "Steam указывает 155 ГБ для Windows и macOS, минимум и рекомендуется (проверено 12 декабря 2026). FAQ от 7 декабря писал «около 150 ГБ». Пост о Mac от 5 декабря — 170 ГБ. Здесь в расчёте только 155 ГБ."),
             ("Download speed" if lang == "en" else "Скорость интернета"),
         ))
         + '<section class="panel"><div class="panel-title"><h2>%s</h2></div><p>%s</p>' % (c["what_h"], c["what_p"])
@@ -636,34 +613,25 @@ CD_JS = """
   update();
   setInterval(update, 60000);
 
-  var plPlat = document.getElementById('plPlat');
   var plSpeed = document.getElementById('plSpeed');
   var plSpeedVal = document.getElementById('plSpeedVal');
   var plOut = document.getElementById('plOut');
   var isRu = location.pathname.indexOf('/ru/') === 0;
   function updatePreload() {
-    if (!plPlat || !plSpeed || !plOut) return;
-    var p = plPlat.value, mbps = parseInt(plSpeed.value, 10) || 100;
+    if (!plSpeed || !plOut) return;
+    var mbps = parseInt(plSpeed.value, 10) || 100;
     plSpeedVal.textContent = mbps + ' Mbps';
-    var gb = p === 'mac' ? 170 : 150;
+    var gb = 155;
     var mins = Math.round((gb * 8000) / (mbps * 60));
     var hrs = Math.floor(mins / 60), rem = mins % 60;
     var dur = hrs > 0 ? (hrs + (isRu ? ' ч ' : 'h ') + rem + (isRu ? ' мин' : 'm')) : (rem + (isRu ? ' мин' : 'm'));
-    var status = '';
-    if (p === 'ea') {
-      status = isRu ? '<strong>Предзагрузка: ДА (за 12 часов)</strong> — обновление откроется сразу после закрытия миров (11 дек 07:00 UTC).' : '<strong>Preload: YES (12h window)</strong> — 1.0 update opens as soon as realms go down (Dec 10, 11:00 PM PST / Dec 11, 07:00 UTC).';
-    } else if (p === 'standalone') {
-      status = isRu ? '<strong>Предзагрузка: ДА (Standalone Windows)</strong> — клиент можно скачать за 12 часов до запуска; затем докачается небольшой финальный патч.' : '<strong>Preload: YES (Standalone PC)</strong> — download the standalone Windows client 12h early; a small final patch applies at server open.';
-    } else if (p === 'mac') {
-      status = isRu ? '<strong>Предзагрузка: НЕТ (запуск в 19:00 UTC)</strong> — новый клиент macOS открывается в момент старта. Освободите минимум <strong>170 ГБ</strong>.' : '<strong>Preload: NO (opens at launch)</strong> — macOS downloads unlock at 11:00 AM PST / 19:00 UTC. Clear at least <strong>170 GB</strong>.';
-    } else {
-      status = isRu ? '<strong>Предзагрузка: НЕТ (откроется на старте)</strong> — для новых F2P-игроков в Steam, Epic, PS5 и Xbox загрузка откроется ровно в 19:00 UTC.' : '<strong>Preload: NO (opens at launch)</strong> — new F2P downloads on Steam, Epic, PS5, and Xbox unlock at 11:00 AM PST / 19:00 UTC.';
-    }
-    var disk = isRu ? ('Расчётный размер: <strong>~' + gb + ' ГБ</strong> · Время скачивания на ' + mbps + ' Мбит/с: <strong>~' + dur + '</strong>.') : ('Estimated size: <strong>~' + gb + ' GB</strong> · Download time at ' + mbps + ' Mbps: <strong>~' + dur + '</strong>.');
+    var status = isRu
+      ? '<strong>1.0 уже вышла.</strong> Расчёт по 155 ГБ из магазина Steam (Windows и macOS).'
+      : '<strong>1.0 is live.</strong> Estimate uses the Steam store figure of 155 GB (Windows and macOS).';
+    var disk = isRu ? ('Размер: <strong>' + gb + ' ГБ</strong> · Время на ' + mbps + ' Мбит/с: <strong>~' + dur + '</strong>.') : ('Size: <strong>' + gb + ' GB</strong> · Time at ' + mbps + ' Mbps: <strong>~' + dur + '</strong>.');
     plOut.innerHTML = status + '<br>' + disk;
   }
-  if (plPlat && plSpeed) {
-    plPlat.addEventListener('change', updatePreload);
+  if (plSpeed) {
     plSpeed.addEventListener('input', updatePreload);
     updatePreload();
   }
@@ -815,8 +783,11 @@ def resistance_body(lang):
         + ('<section class="panel" id="ingame-ui" style="margin-top:18px"><div class="panel-title"><h2>' + ('Панель сопротивлений и духа в игре' if lang == 'ru' else 'Where to Read Uncapped Resistances In-Game') + '</h2></div><figure style="margin:12px 0 0;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:12px;overflow:hidden;max-width:640px"><img src="/assets/poe2/character-resistances-ui.webp" alt="' + ('Окно персонажа Path of Exile 2: Дух 100 и сопротивления с числом без капа в скобках, например Cold 76% (98%)' if lang == 'ru' else 'Path of Exile 2 Character sheet showing Spirit 100 and capped vs uncapped Resistances such as Cold 76% (98%)') + '" width="640" height="575" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:11px 14px;font-size:13px;line-height:1.55;color:var(--muted,#475569)"><strong style="display:block;color:var(--ink,#0f172a);margin-bottom:3px">' + ('Берите число в скобках (без капа), например Cold 76% (98%)' if lang == 'ru' else 'Always enter the number in parentheses (e.g. Cold 76% (98%) → enter 98)') + '</strong>'+ ('В окне персонажа Path of Exile 2 первое число ограничено капом (75% или 76%), а реальное значение без капа указано в скобках. Вводите именно его, чтобы не ошибиться при смене вещей.' if lang == 'ru' else 'In Path of Exile 2, the first percentage is capped while the number in parentheses is your true uncapped resistance. Enter the uncapped figure above so gear swaps calculate accurately.')+ '</figcaption></figure></section>')
         + '<section class="panel"><div class="panel-title"><h2 id="guide">%s</h2></div><p>%s</p>' % (c["guide_h"], c["guide_p"])
         + '<p><a href="%s" target="_blank" rel="noopener noreferrer">%s</a> \u00b7 '
+          '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a> \u00b7 '
           '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></section>'
-        % (WIKI_RES_URL, c["guide_link1"], POE2REF_URL, c["guide_link2"])
+        % (WIKI_RES_URL, c["guide_link1"], EXILEDB_DEF_URL,
+           ("Area-level penalties" if lang == "en" else "Штраф по уровню зоны"),
+           POE2REF_URL, c["guide_link2"])
     )
 
 
@@ -975,7 +946,7 @@ def checklist_body(lang):
         + '<p><a href="%s" target="_blank" rel="noopener noreferrer">%s</a> \u00b7 '
           '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a> \u00b7 '
           '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></section>'
-        % (GAMERS_WIKI_URL, c["src1"], POEGG_URL, c["src2"], EXILEDB_URL, c["src3"])
+        % (EXILEDB_URL, c["src1"], POEGG_ACT5, c["src2"], POEGG_ACT6, c["src3"])
     )
 
 
@@ -986,6 +957,26 @@ CHECK_JS = """
   var state = {};
   function el(id) { return document.getElementById(id); }
   try { state = JSON.parse(localStorage.getItem('bf-poe2-checklist-v1') || '{}') || {}; } catch (e) {}
+  if (!state || typeof state !== 'object' || Array.isArray(state)) state = {};
+  // v1 stored checks by row index in a 27-row list (0-19 Acts 1-4, then
+  // Interludes). v2 keeps 0-19, drops removed interludes, and moves the
+  // two relocated rewards: Molten One's Gift (22) -> Mysterious Vial (23),
+  // Lythara (24) -> Gemcrust Skull (22).
+  if (state._v !== 2) {
+    Object.keys(state).forEach(function (k) {
+      if (!Array.isArray(state[k])) return;
+      var next = [];
+      state[k].forEach(function (raw) {
+        var i = +raw;
+        if (i >= 0 && i <= 19) next.push(i);
+        else if (i === 22) next.push(23);
+        else if (i === 24) next.push(22);
+      });
+      state[k] = Array.from(new Set(next));
+    });
+    state._v = 2;
+    try { localStorage.setItem('bf-poe2-checklist-v1', JSON.stringify(state)); } catch (e) {}
+  }
   function key() { return 'character:' + el('profile').value.trim().toLowerCase(); }
   function done() { return state[key()] || []; }
   function save() {
@@ -1090,7 +1081,7 @@ CHECK_JS = """
   });
   el('exportBtn').addEventListener('click', function () {
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({version: '0.5.5', profile: el('profile').value, claimed: done().map(function (i) { return data[i]; })}, null, 2)], {type: 'application/json'}));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({version: '1.0', profile: el('profile').value, claimed: done().map(function (i) { return data[i]; })}, null, 2)], {type: 'application/json'}));
     a.download = 'poe2-progress.json';
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);

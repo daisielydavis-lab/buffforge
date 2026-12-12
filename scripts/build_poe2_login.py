@@ -5,7 +5,7 @@ URL: /ru/path-of-exile-2/ne-zahodit-v-igru/
 No English article. hreflang is ru + x-default on this URL.
 The language switch goes to the English hub, not a missing EN page.
 
-Checked 11 Dec 2026, before 1.0 opens at 22:00 MSK (11:00 AM PST):
+Checked 12 Dec 2026, after 1.0 opened at 22:00 MSK (11:00 AM PST):
 - Launch hour and the 12-hour realm close are the figures already on
   the countdown page (Steam FAQ, 7 Dec 2026). This guide does not
   restate patch-note contents.
@@ -50,13 +50,14 @@ GGG_PATCH = "https://ru.pathofexile.com/forum/view-thread/3884288"
 EN_PATCH = "https://www.pathofexile.com/forum/view-thread/3906020"
 WINMTR = "https://www.pathofexile.com/forum/view-thread/3933770"
 SUPPORT = "https://pathofexile2.com/support"
+LIVE = "https://pathofexile2.com/news/1758"
 STEAM_NEWS = "https://steamcommunity.com/app/2694490/announcements"
 X_OFFICIAL = "https://x.com/pathofexile"
 STEAM_POST = "https://steamcommunity.com/app/2694490/discussions/0/598535552010309116/"
 
 TITLE = "PoE 2 не заходит в игру: ошибки входа и что проверить — BuffForge"
 DESC = ("PoE 2 не заходит в игру в России: сервер, очередь, обновление, шлюз и сеть. "
-        "Бесплатные проверки сначала, платные маршруты — по замеру. Сверка 11 дек. 2026.")
+        "Бесплатные проверки сначала, платные маршруты — по замеру. Сверка 12 дек. 2026.")
 H1 = "Path of Exile 2 не заходит в игру: ошибки входа и подключения в России"
 CRUMB = "Не заходит в игру"
 
@@ -106,11 +107,12 @@ def _plain(html):
 def render():
     steam = _ext(STEAM_NEWS, "объявления Steam")
     xacc = _ext(X_OFFICIAL, "официальный X")
-    countdown = _a(COUNTDOWN, "отсчёте до запуска")
+    countdown = _a(COUNTDOWN, "дату выхода PoE 2")
     moscow = _ext(GGG_MOSCOW, "сообщении от 27 мая 2026")
     patch = _ext(GGG_PATCH, "временном решении GGG")
     winmtr = _ext(WINMTR, "инструкции WinMTR")
     support = _ext(SUPPORT, "поддержку Path of Exile 2")
+    live = _ext(LIVE, "Live Updates")
     hub = _a(HUB, "хабе Path of Exile 2")
     full = _a(GUIDE, "гайде по релизу 1.0")
 
@@ -166,9 +168,9 @@ def render():
     faq = [
         ("Что проверить первым, если Path of Exile 2 не заходит?",
          "Порядок такой: окно запуска и очередь, затем обновление клиента, затем шлюз, затем домашняя сеть и маршрут. Платный сервис — последний и необязательный шаг."),
-        ("Сегодня 11 декабря. Это техработы перед 1.0?",
-         "Запуск 1.0 — 11 декабря 2026 в 22:00 МСК. Миры закрывают за 12 часов до этого. Сверьтесь с %s и с %s, прежде чем менять настройки."
-         % (countdown, steam)),
+        ("1.0 уже вышла. Почему всё ещё нет входа?",
+         "Запуск был 11 декабря 2026 в 22:00 МСК. Плановое окно до запуска закончилось. Сначала список в шаге 0: там только то, что GGG написали в %s. Откройте %s и %s. Очередь и статус серверов эта страница не оценивает."
+         % (live, countdown, steam)),
         ("Ярлык с параметром патча подходит для Steam?",
          "Нет. Параметр из шага 4 относится только к отдельному ПК-клиенту. В Steam проверяйте файлы и регион загрузки. Сначала обычное обновление: 30 ноября 2026 GGG просили не использовать строку, если патч уже проходит сам. Текст — в %s."
          % patch),
@@ -188,6 +190,7 @@ def render():
         (EN_PATCH, "Форум GGG — Disconnected from patching server before patching completed"),
         (WINMTR, "Форум GGG — WinMTR и замер маршрута"),
         (SUPPORT, "Поддержка Path of Exile 2"),
+        (LIVE, "GGG — Path of Exile 2 Full Release, Live Updates"),
         (STEAM_NEWS, "Объявления Steam, Path of Exile 2"),
         (X_OFFICIAL, "Официальный X Path of Exile"),
         (STEAM_POST, "Steam — обсуждение ошибки авторизации, 23 августа 2025"),
@@ -195,7 +198,7 @@ def render():
 
     related = [
         (HUB, "Хаб Path of Exile 2", "Инструменты и гайды по игре, включая релиз 1.0."),
-        (COUNTDOWN, "Отсчёт до запуска 1.0", "11 декабря 2026, 22:00 МСК. Окно, когда миры закрыты под загрузку."),
+        (COUNTDOWN, "PoE 2: дата выхода", "1.0 уже вышла 11 декабря 2026, 22:00 МСК. Размер загрузки и время запуска."),
         (GUIDE, "Гайд по релизу 1.0", "Что меняется в день запуска. Не про ошибки входа."),
     ]
 
@@ -204,7 +207,7 @@ def render():
         + crumbs_html("ru", [("Path of Exile 2", HUB), (CRUMB, None)])
         + '<h1 class="page-h1">' + H1 + '</h1>'
         + '<p class="page-lede">Сначала отделите техработы и очередь от клиента, затем смените шлюз, и только потом проверяйте сеть и маршрут. Платный VPN или оптимизатор маршрута уместен лишь если хотспот или WinMTR показывают потери до европейского шлюза.</p>'
-        + '<p class="intro-note">Проверено 11 декабря 2026, до запуска 1.0 в 22:00 МСК. Отчёты о входе после открытия серверов добавим отдельно.</p>'
+        + '<p class="intro-note">Проверено 12 декабря 2026, после запуска 1.0. В шаге 0 только формулировки GGG из Live Updates.</p>'
         + '<div class="prose">'
         + '<p class="guide-jump"><a href="#lookup">Симптом</a><a href="#free">Бесплатные шаги</a><a href="#paid">Платные варианты</a><a href="#faq">Вопросы</a></p>'
         + '<div class="note-box"><h2>Что сделать сразу</h2>'
@@ -221,9 +224,20 @@ def render():
         + '<h2 class="sec" id="free">Бесплатные способы</h2>'
         + '<p>Пройдите шаги по порядку. Не начинайте с платного сервиса и не отключайте защиту компьютера.</p>'
 
-        + '<h3 id="step-0">Шаг 0. Проверьте статус серверов и окно запуска</h3>'
-        + '<p>Запуск 1.0 — 11 декабря 2026 в 22:00 МСК. Миры закрывают за 12 часов до этого, чтобы игроки скачали клиент: до 22:00 отсутствие входа может быть плановым окном.</p>'
-        + '<p>Сверьтесь с ' + countdown + ', ' + steam + ' и аккаунтом ' + xacc + ', прежде чем менять шлюз или сеть.</p>'
+        + '<h3 id="step-0">Шаг 0. Запуск уже прошёл. Что GGG написали в день старта</h3>'
+        + '<p>1.0 вышла 11 декабря 2026 в 22:00 МСК. Миры закрывали за 12 часов до этого. Если входа нет сейчас, это уже не плановое окно.</p>'
+        + '<p>В ' + live + ' GGG написали, без времени в открытом тексте:</p>'
+        + '<ul class="guide-list">'
+        + '<li>Path of Exile 2 полностью выпущена.</li>'
+        + '<li>О вылетах знают и разбираются. Отдельно — вылеты PS5 при механиках лиги Conquerors.</li>'
+        + '<li>Есть проблемы с патчем отдельного клиента. Загрузку клиента на Mac тоже разбирают.</li>'
+        + '<li>Совместная игра на одном PS5 временно отключена из-за бага. Когда её включат снова, в записи не сказано.</li>'
+        + '<li>Хотфикс 1.0.0: исправлены 2 вылета клиента и 4 вылета инстанса.</li>'
+        + '<li>Разбирают сообщения про Orb of Storm и Earthquake.</li>'
+        + '<li>Следующий хотфикс: уведомления новобранцев Conquerors больше не появляются в Standard и Early Access; блокировка оружия больше не показывает недоступный третий набор; исправлены 6 вылетов инстанса и 2 вылета клиента.</li>'
+        + '</ul>'
+        + '<p>Эти записи не говорят, что загрузка на Mac, патч отдельного клиента, вылеты PS5 на Conquerors или совместная игра на PS5 уже починены. Очереди и статуса серверов там нет.</p>'
+        + '<p>Дальше откройте ' + countdown + ', ' + steam + ' и аккаунт ' + xacc + ', прежде чем менять шлюз или сеть.</p>'
 
         + '<h3 id="step-1">Шаг 1. Проверьте обновление</h3>'
         + '<p>Steam и отдельный ПК-клиент обновляются раздельно. В Steam откройте свойства игры и проверьте целостность файлов. Если загрузка патча стоит, смените регион загрузки Steam и запустите обновление снова.</p>'
@@ -274,13 +288,13 @@ def render():
         + '<h2 class="sec" id="sources">Источники</h2><ul>'
         + "".join("<li>%s</li>" % _ext(href, label) for href, label in sources)
         + '<li>' + _a(HUB, "BuffForge — инструменты и гайды Path of Exile 2") + '</li>'
-        + '<li>' + _a(COUNTDOWN, "BuffForge — отсчёт до запуска 1.0") + '</li>'
+        + '<li>' + _a(COUNTDOWN, "BuffForge — дата выхода PoE 2") + '</li>'
         + '<li>' + _a(GUIDE, "BuffForge — гайд по релизу 1.0") + '</li>'
         + '</ul></div>'
         + '<section class="related"><h2>Ещё по Path of Exile 2</h2><div class="related-grid">'
         + "".join('<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % item for item in related)
         + '</div></section>'
-        + '<p class="data-line">Сверка 11 декабря 2026, до 22:00 МСК. BuffForge — независимый фанатский проект и не связан с Grinding Gear Games.</p>'
+        + '<p class="data-line">Сверка 12 декабря 2026. BuffForge — независимый фанатский проект и не связан с Grinding Gear Games.</p>'
         + '</main>'
     )
 
@@ -292,7 +306,7 @@ def render():
         ]),
         {"@context": "https://schema.org", "@type": "Article",
          "headline": H1, "description": DESC, "inLanguage": "ru",
-         "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+         "datePublished": "2026-12-11", "dateModified": "2026-12-12",
          "author": {"@type": "Organization", "name": "BuffForge", "url": BASE},
          "publisher": {"@type": "Organization", "name": "BuffForge", "url": BASE},
          "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + CANON}},
