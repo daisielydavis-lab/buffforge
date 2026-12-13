@@ -2918,6 +2918,16 @@ def not_found_page(lang="en"):
 
 CHANGELOG_ENTRIES = [
     {
+        "date": "2026-12-13",
+        "game": "AION 2",
+        "en": ("Season 2 guide checked against the Dec 11 preview",
+               "Corrected carry-over (charged Odyle Energy and dungeon tickets stay; Oath Coins and Daeva Pass Shop Coins reset), dungeon dates, Middle Abyss and Outland on Dec 30, Submerged Life Temple stages, the fifth character slot, and the January–February calendar. Season 2 has not started."),
+        "ru": ("Гайд по 2 сезону сверен с превью от 11 декабря",
+               "Исправлено, что переносится (заряженная Odyle Energy и билеты остаются; Oath Coins и Daeva Pass Shop Coins сбрасываются), даты подземелий, Middle Abyss и Outland на 30 декабря, стадии Submerged Life Temple, пятый слот персонажа и календарь января–февраля. 2 сезон ещё не начался."),
+        "url_en": "/aion-2/season-2-guide/",
+        "url_ru": "/ru/aion-2/season-2-guide/",
+    },
+    {
         "date": "2026-12-12",
         "game": "Path of Exile 2",
         "en": ("1.0 is live: guides, checklist, and download size",
@@ -3063,7 +3073,7 @@ def changelog_page(lang):
         {
             "@context": "https://schema.org", "@type": "WebPage",
             "name": h1, "description": desc, "url": BASE + canon, "inLanguage": lang,
-            "dateModified": "2026-12-09",
+            "dateModified": "2026-12-13",
             "author": {"@type": "Person", "name": EDITOR_NAME, "url": EDITOR_URL, "sameAs": [EDITOR_URL]},
         },
     ]
@@ -3078,17 +3088,18 @@ def sitemap_xml():
                     '    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>'
                     % (BASE, path, lastmod, freq, prio))
 
-    # Homepage H1 and the DPS / ROB RUN hub ledes changed on 2026-12-02;
-    # this pass also adds art credits and the AION Season 2 hour caveat.
-    add("/", "weekly", "1.0", "2026-12-09")
-    add("/ru/", "weekly", "1.0", "2026-12-09")
+    # Homepage directory cards and the AION 2 hub card were re-checked
+    # against the Dec 11 Season 2 preview on 2026-12-13.
+    add("/", "weekly", "1.0", "2026-12-13")
+    add("/ru/", "weekly", "1.0", "2026-12-13")
     add("/about/", "monthly", "0.6", "2026-12-09")
     add("/ru/about/", "monthly", "0.6", "2026-12-09")
-    add("/changelog/", "weekly", "0.6", "2026-12-09")
-    add("/ru/changelog/", "weekly", "0.6", "2026-12-09")
+    add("/changelog/", "weekly", "0.6", "2026-12-13")
+    add("/ru/changelog/", "weekly", "0.6", "2026-12-13")
     for g in SITE["games"]:
-        add("/%s/" % g["slug"], "weekly", "0.8", "2026-12-02")
-        add("/ru/%s/" % g["slug"], "weekly", "0.8", "2026-12-02")
+        hub_mod = "2026-12-13" if g["slug"] == "aion-2" else "2026-12-02"
+        add("/%s/" % g["slug"], "weekly", "0.8", hub_mod)
+        add("/ru/%s/" % g["slug"], "weekly", "0.8", hub_mod)
     for t in TOOLS:
         if t["status"] != "live":
             continue  # pre-launch tools never enter the submitted sitemap
