@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""AION 2 Season 2 Complete Guide (Dec 16, 2026) + KR/TW Winter Roadmap (EN + RU).
+"""AION 2 Season 2 Complete Guide (starts Dec 16, 2026) + KR/TW Winter Roadmap (EN + RU).
 
 Run: cd <repo root> && python3 scripts/build_aion_s2_guide.py
-Season 2 start (Wed 16 Dec 2026, after maintenance) verified 29 Nov 2026 against:
-- Official Steam Season 2 Roadmap Notice (23 Nov 2026)
-- NC America Tico Direct YouTube stream (23 Nov 2026, aY4wguoKvX4)
-- Timesaver.gg Global Season 2, Brawler & KR/TW Winter Roadmap guides
-- BlazingBoost & Inven Global 1st Anniversary coverage
 
-Dec 2, 2026 Global row re-checked 6 Dec 2026 against NC [Notice] Patch Notes | Dec. 2.
+Season 2 has not started. Schedule and carry-over re-checked 13 Dec 2026 against
+NC's Season 2 Preview (11 Dec 2026). The December 16 date was first published in
+the 23 Nov Steam roadmap and the Tico Direct briefing.
+
+The preview does not publish an exact season start hour. The countdown targets
+the published cutoff, Dec 15, 2026, 11:00 PM PST (Dec 16, 07:00 UTC / 10:00 MSK),
+and the page labels that clock as a cutoff.
+
+Dec 2, 2026 Global row was checked 6 Dec 2026 against NC [Notice] Patch Notes | Dec. 2.
 That cell is Atreia’s Winter Welcome (cube boost + Pledge of Dawn), not Ludra Hunt.
+KR/TW rows still follow the Timesaver and Inven anniversary coverage; the Dec 11
+preview does not replace them.
 """
 import json
 import os
@@ -21,12 +26,11 @@ from shell import (BASE, breadcrumb_jsonld, crumbs_html, page)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STEAM_S2 = "https://store.steampowered.com/news/app/3393110/view/675137971401262388?snr=1_49_4_1593_salesmartrecentevents&curator_clanid=41316928"
+NC_S2 = "https://aion2.plaync.com/en-us/board/notice/view?articleId=6b1c01e04e6662e14249edd3"
 NC_DEC2 = "https://aion2.plaync.com/en-us/board/update/view?articleId=6b0fd000aeebab965ff06ba5"
 TICO_YT = "https://www.youtube.com/watch?v=aY4wguoKvX4"
-TS_S2 = "https://timesaver.gg/blog/aion-2-season-2-release-date"
 TS_BRAWLER = "https://timesaver.gg/blog/aion-2-brawler"
 TS_KR = "https://timesaver.gg/blog/aion-2-roadmap"
-BB_S2 = "https://blazingboost.com/aion-2-boost/aion-2-season-2-roadmap"
 INVEN_ANN = "https://www.invenglobal.com/articles/28317/aion-2-1st-anniversary-festival-unveils-major-winter-season-update"
 
 STYLE = """<style>
@@ -80,7 +84,7 @@ STYLE = """<style>
 
 SCRIPT = """<script>
 (function(){
-  var TARGET=Date.UTC(2026,11,16,8,0,0);
+  var TARGET=Date.UTC(2026,11,16,7,0,0);
   function pad(n){return n<10?'0'+n:''+n;}
   function tick(){
     var d=Math.max(0,TARGET-Date.now());
@@ -88,7 +92,7 @@ SCRIPT = """<script>
     if(el) el.textContent=Math.floor(d/86400000)+'d '+pad(Math.floor((d%86400000)/3600000))+'h '+pad(Math.floor((d%3600000)/60000))+'m '+pad(Math.floor((d%60000)/1000))+'s';
   }
   tick(); setInterval(tick,1000);
-  var K='bf_aion_s2_prep_v1', saved={};
+  var K='bf_aion_s2_prep_v2', saved={};
   try{saved=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
   document.querySelectorAll('[data-s2c]').forEach(function(cb){
     var id=cb.getAttribute('data-s2c');
@@ -106,14 +110,14 @@ def build_en():
     canon = "/aion-2/season-2-guide/"
     alt = {"en": "/aion-2/season-2-guide/", "ru": "/ru/aion-2/season-2-guide/"}
     title = "AION 2 Season 2 Guide (Dec 16): Brawler & Roadmap — BuffForge"
-    desc = "AION 2 Global Season 2 guide (Dec 16, 2026): Brawler class, Abyss Middle Layer & Outland, new Expeditions, Jan Housing, and KR/TW Lv.55 roadmap."
+    desc = "AION 2 Global Season 2 starts Dec 16, 2026 and is not live yet. Brawler, Cradle of Nihility, and Scales on Dec 16. Dramata's Nest Dec 23. Middle Abyss and Outland Dec 30."
 
     checks = [
-        ("c1", "Spend all Season 1 seasonal coins before the Dec 15/16 maintenance cutoff."),
-        ("c2", "Burn expiring Season 1 Odyle Energy (confirmed to expire on Dec 16)."),
-        ("c3", "Cap weekly Corroded Decontamination Facility raid event coins before Season 1 ends."),
-        ("c4", "Keep 1 free character slot on your main server if you plan to level Brawler (no Class Change Ticket on Global)."),
-        ("c5", "Hold back spare upgrade mats on undecided mains until Dec 16 Season 2 patch notes drop."),
+        ("c1", "Spend Oath Coins and Daeva Pass Shop Coins before December 16. Season 2 coins stay usable until March 10, 2027."),
+        ("c2", "Keep charged Odyle Energy and dungeon tickets. They carry over. Items that already have an expiry date still expire on schedule."),
+        ("c3", "Enter gift code SEASON2CELEBRATION in-game. It works from December 11 until the March 10, 2027 maintenance. Every reward is bound."),
+        ("c4", "Every account will get a fifth free slot, so you can start a Brawler without giving up a character. Purchased slots can raise the total to nine."),
+        ("c5", "Hold spare upgrade materials until the Season 2 patch notes if you are still choosing a main."),
         ("c6", "Price your World Market / Exchange listings with the 20% tax factored in."),
     ]
     chk_html = "".join(f'<label class="ag-chk"><input type="checkbox" data-s2c="{k}"><span>{txt}</span></label>' for k, txt in checks)
@@ -122,44 +126,51 @@ def build_en():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("en", [("AION 2", "/aion-2/"), ("Season 2 Guide (Dec 16, 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">OFFICIAL ROADMAP · DEC 16, 2026</span><span class="ag-pill date">Verified Dec 6, 2026</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">OFFICIAL PREVIEW · STARTS DEC 16, 2026</span><span class="ag-pill date">Verified Dec 13, 2026</span></div>'
         + '<h1>AION 2 Season 2 Complete Guide: Release Date, Brawler, How to Prepare &amp; KR/TW Winter Update</h1>'
-        + '<p class="lede">NCSoft officially confirmed that <strong>AION 2 Global Season 2 starts Wednesday, December 16, 2026</strong> after scheduled maintenance. This guide breaks down every confirmed December &amp; January feature, how the new Gauntlet Brawler plays, what expires at the end of Season 1, and what is simultaneously happening on the Korean &amp; Taiwanese servers.</p>'
-        + '<div class="ag-cd-box"><span>Estimated countdown to Dec 16, 2026 (Wed) launch window</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
-        + f'<div class="ag-signals"><a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Official Steam Roadmap ↗</a>'
+        + f'<p class="lede">Season 2 has not started. NCSoft&rsquo;s <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 Season 2 Preview</a> says <strong>AION 2 Global Season 2 starts Wednesday, December 16, 2026</strong> after maintenance. NCSoft has not published an exact start hour. This page follows that preview: what carries over, the December-to-February dates, Brawler, and the KR/TW winter track. NCSoft says the preview can still change.</p>'
+        + '<div class="ag-cd-box"><span>Countdown to the published cutoff: Dec 15, 2026, 11:00 PM PST (Dec 16, 07:00 UTC). Not a confirmed start hour.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
+        + f'<div class="ag-signals"><a class="ag-sig" href="{NC_S2}" target="_blank" rel="noopener noreferrer">Dec 11 Season 2 Preview ↗</a>'
+        + f'<a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Official Steam Roadmap ↗</a>'
         + f'<a class="ag-sig" href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct Dev Stream ↗</a>'
-        + f'<a class="ag-sig" href="{TS_S2}" target="_blank" rel="noopener noreferrer">Season 2 Cutoff Breakdown ↗</a>'
         + f'<a class="ag-sig" href="{TS_KR}" target="_blank" rel="noopener noreferrer">KR/TW Winter Roadmap ↗</a></div></section>'
         + '<nav class="ag-toc"><h2>In this guide</h2><div class="ag-toc-grid">'
-        + '<a href="#when">1. Release Date &amp; Official Dev Preview</a>'
-        + '<a href="#dec-jan">2. Global Season 2 Roadmap (Dec &amp; Jan)</a>'
-        + '<a href="#brawler">3. New Class: Brawler &amp; Reroll Strategy</a>'
-        + '<a href="#prep">4. How to Play &amp; Season 1 Prep Checklist</a>'
+        + '<a href="#when">1. Release Date &amp; Official Preview</a>'
+        + '<a href="#dec-jan">2. Global Season 2 Roadmap (Dec–Feb)</a>'
+        + '<a href="#brawler">3. New Class: Brawler &amp; Character Slot</a>'
+        + '<a href="#prep">4. What Carries Over &amp; Prep Checklist</a>'
         + '<a href="#krtw">5. KR &amp; TW Winter Update Comparison</a>'
         + '<a href="#faq">6. Season 2 FAQ</a></div></nav>'
 
         + '<section class="ag-sec" id="when"><h2>1. When Does AION 2 Season 2 Launch?</h2>'
-        + f'<p>Per NCSoft\'s <a href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">November 23 Season 2 Roadmap notice on Steam</a> and the <a href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct developer briefing</a>, <strong>AION 2 Global Season 2 begins Wednesday, December 16, 2026</strong> following scheduled maintenance. Season 1 concludes at the December 15 (PST) / December 16 (CET) maintenance window. NCSoft has not published an exact server-up clock hour yet, and notes that roadmap dates remain subject to live service conditions.</p>'
+        + f'<p>The December 16 date was set in the <a href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">November 23 Steam roadmap</a> and the <a href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct briefing</a>, then spelled out in the <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 preview</a>. <strong>AION 2 Global Season 2 starts Wednesday, December 16, 2026</strong> after maintenance. The published cutoff is December 15, 2026, 11:00 PM PST (December 16, 07:00 UTC). That clock is the cutoff, not a confirmed season start hour. The countdown above uses it.</p>'
         + '<div class="ag-video"><iframe src="https://www.youtube.com/embed/aY4wguoKvX4" title="AION 2 Tico Direct - What\'s Changing and What\'s Next" loading="lazy" allowfullscreen></iframe></div>'
         + '</section>'
 
-        + '<section class="ag-sec" id="dec-jan"><h2>2. What Is Coming in Global Season 2 (December 2026 – January 2027)</h2>'
+        + '<section class="ag-sec" id="dec-jan"><h2>2. What Is Coming in Global Season 2 (December 2026 – February 2027)</h2>'
         + '<div class="ag-cards">'
-        + '<div class="ag-card"><h3>9th Class: Brawler (December)</h3><p>Wields exclusive <strong>Gauntlets</strong> for fast, chained melee combos. Builds Rage on hits and unleashes a high-burst Rampage state. Listed in the December Season 2 column (Dec 16 earliest window).</p></div>'
-        + '<div class="ag-card"><h3>Abyss Middle Layer &amp; Outland (December)</h3><p><strong>Abyss Middle Layer</strong> introduces no-flight, higher-AP faction combat. <strong>Abyss Outland</strong> is a 100-player equalized-gear battle royale mode inside the Abyss.</p></div>'
-        + '<div class="ag-card"><h3>New December Dungeons</h3><p>Two new Expeditions — <strong>Dying Dramata\'s Nest</strong> and <strong>Cradle of Nihility</strong> (both Normal &amp; Hard) — plus <strong>Submerged Life Temple</strong> Transcendence Stages 1–4 with new Arcana cards.</p></div>'
-        + '<div class="ag-card"><h3>Housing &amp; January 2027 Wave</h3><p>Personal private-island <strong>Housing</strong> arrives in January 2027 alongside <strong>Chalice of Muspel Sanctuary</strong>, <strong>Hall of Illusion</strong>, <strong>Azure Breath Island</strong>, and <strong>Mirror of Scarlet Desire</strong> Transcendence.</p></div>'
-        + '</div></section>'
+        + '<div class="ag-card"><h3>Brawler (December 16)</h3><p>A pure melee damage dealer with <strong>Gauntlets</strong>. The preview shows Sever Bloodstream, Surging Cleave, Time Bomb, and Unstoppable. Every account will get a fifth free character slot, so you can start a Brawler without giving up a character. Purchased slots can raise the total to nine.</p></div>'
+        + '<div class="ag-card"><h3>December 16 dungeons and the Corridor</h3><p><strong>Cradle of Nihility</strong> opens Normal (180K) and Hard (220K) on day one. Hard adds a revive limit and a 240-second enrage. <strong>Submerged Life Temple</strong> opens Stages 1 and 2 (180K / 210K). Stage 3 (240K) follows later. The preview stops at Stage 3. <strong>Abyss Corridor</strong> changes the same day: artifact portals are removed, each faction enters from its own base, and rewards come from chests inside the Corridor.</p></div>'
+        + '<div class="ag-card"><h3>December 23 and December 30</h3><p><strong>Dying Dramata&rsquo;s Nest</strong> opens December 23 (Normal 180K / Hard 220K). <strong>Middle Abyss</strong> and <strong>Abyss Outland</strong> open December 30. Middle Abyss is ground combat with no flying (around 200K*). Outland is a 100-player battle royale for characters level 45 and up.</p></div>'
+        + '<div class="ag-card"><h3>January 13 through February 3</h3><p><strong>January 13:</strong> Hall of Illusion (200K* / 220K*), the Brooch slot, and Housing (1 million Bound Kina, no stats, no Combat Power). <strong>January 20:</strong> Azure Breath Island (200K* / 220K*), which also drops Brooches. <strong>January 27:</strong> Chalice of Muspel, a 10-player Sanctuary raid. Easy 280K* is the dated path entry; Normal 320K* and Hard 360K* are listed, and NCSoft will say when each mode opens. <strong>February 3:</strong> Mirror of Scarlet Desire Stages 1–2 (240K* / 270K*); Stage 3 (300K*) later.</p></div>'
+        + '</div>'
+        + '<p>* Planned entry Combat Power in the December 11 preview. Subject to change.</p>'
+        + f'<p>Also on December 16: <strong>Scales</strong>, a sixth Arcana slot. A four-piece set and a two-piece set can run together. New set effects are Frenzy, Purity, Punishment, Protection, and Indomitable. <strong>Growth Support</strong> starts the same day: three supports per account, once each, for a new character, your main, or split across both. Expeditions, Transcendence, the Sanctuary, and the Ascension Trial will check <strong>Combat Power</strong> instead of item level. The first dungeons open at 180K. Unclaimed Daeva Pass rewards arrive by mail in Season 2. Source: <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">Season 2 Preview</a>.</p>'
+        + '</section>'
 
-        + '<section class="ag-sec" id="brawler"><h2>3. New Class Spotlight: Brawler Mechanics &amp; Should You Reroll?</h2>'
-        + f'<p>Brawler (Korean: 권성) originally launched in Korea and Taiwan on July 1, 2026 and now joins Global in Season 2 (<a href="{TS_BRAWLER}" target="_blank" rel="noopener noreferrer">Timesaver.gg Brawler Breakdown</a>). Unlike cooldown-paced melee classes such as Gladiator or Templar, Brawler generates <strong>Rage</strong> through basic attacks and active chains, then triggers <strong>Rampage</strong> for self-paced burst windows.</p>'
-        + '<ul><li><strong>No Class Change Ticket on Global:</strong> Neither Global nor KR/TW currently offers a class change ticket (NCSoft paused the KR ticket in October 2026 after a 52.4% player poll vote against it). Playing Brawler requires creating a new character.</li>'
-        + '<li><strong>Don\'t delete your geared main:</strong> Keep your existing main to farm weekly Kinah, Conquest dungeons, and raid lockouts. Level Brawler as an alt to 45 via yellow Episode story quests first, test Rage/Rampage feel, and only then commit upgrade materials.</li>'
-        + '<li><strong>Don\'t confuse Brawler Wings:</strong> The 800,000 AP "Brawler Wings" in the Abyss Shop are cosmetic wings — they do not unlock the Brawler class.</li></ul></section>'
+        + '<section class="ag-sec" id="brawler"><h2>3. New Class Spotlight: Brawler and the Fifth Slot</h2>'
+        + f'<p>The December 11 preview calls Brawler a pure melee fighter with Gauntlets: stay in range and on your feet, and it hits hard. On the Korean and Taiwanese servers, where the class launched July 1, 2026, it builds <strong>Rage</strong> from attacks and spends it in <strong>Rampage</strong> (<a href="{TS_BRAWLER}" target="_blank" rel="noopener noreferrer">Timesaver.gg Brawler breakdown</a>). Full combat changes arrive with the Season 2 patch notes.</p>'
+        + '<ul><li><strong>Fifth free character slot:</strong> Every account will get one, so you can start a Brawler without giving up a character. With purchased slots, the limit is nine.</li>'
+        + '<li><strong>No class change ticket on Global:</strong> Global still has no class change ticket, and NCSoft paused the Korean ticket in October 2026 after a 52.4% player poll voted against it. Brawler means a new character, on the new slot.</li>'
+        + '<li><strong>Keep your geared main:</strong> Use it for weekly Kinah, Conquest, and raid lockouts. Level Brawler to 45 on the yellow Episode quests before you spend upgrade materials.</li>'
+        + '<li><strong>Brawler Wings are cosmetic:</strong> The 800,000 AP wings in the Abyss Shop do not unlock the class.</li></ul></section>'
 
-        + '<section class="ag-sec" id="prep"><h2>4. How to Prepare &amp; Play Day 1 (Interactive Checklist)</h2>'
-        + f'<p>Before the December 15/16 maintenance wipes Season 1 currencies and event timers (<a href="{TS_S2}" target="_blank" rel="noopener noreferrer">Season 2 prep guide</a> / <a href="{BB_S2}" target="_blank" rel="noopener noreferrer">BlazingBoost</a>), tick off these six high-priority tasks (progress saves locally in your browser):</p>'
+        + '<section class="ag-sec" id="prep"><h2>4. What Carries Over, and How to Prepare</h2>'
+        + f'<p>Characters, gear, Arcana, wings, skins, dungeon tickets, and charged Odyle Energy carry over. Keep charged Odyle Energy. Oath Coins and Daeva Pass Shop Coins reset, so spend them before December 16. Season 2 coins stay usable until March 10, 2027. Items that already have an expiry date still expire on schedule. Unclaimed Daeva Pass rewards arrive by mail in Season 2. You will be able to transfer Unique gear into Heroic gear, which enhances up to +20, and to turn wings, artwork, and Daevanion from Season 2 dungeons into Season 1 pieces you missed. Checklist progress saves in this browser. Source: <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 preview</a>.</p>'
         + f'<div class="ag-chk-list">{chk_html}</div>'
+        + '<h3>Gift code SEASON2CELEBRATION</h3>'
+        + '<p>Enter it in-game from December 11 until the March 10, 2027 maintenance. All of these rewards are bound:</p>'
+        + '<ul><li>Abyssal Forge Reward Voucher ×1</li><li>Resurrection Spiritstone ×25</li><li>Sync Stone (Unique) ×5</li><li>Wrath Materials Selection Chest ×1</li><li>Rare Theostone Selection Chest ×1</li><li>Key: Hidden Cube ×5</li><li>Growth Pet Chest ×20</li><li>Ascension Binding Chest ×20</li><li>Skin Chest (10 times) ×10</li></ul>'
         + '<div class="ag-tools">'
         + '<a class="ag-tool-link" href="/aion-2/daily-tracker/"><strong>AION 2 Daily &amp; Weekly Tracker →</strong><span>Live 07:00 UTC daily &amp; Wednesday weekly reset timers + Nov 25 Daily Dungeon checklist.</span></a>'
         + '<a class="ag-tool-link" href="/aion-2/market-tax-calculator/"><strong>World Market 20% Tax Calculator →</strong><span>Calculate exact 20% World Market / Exchange fees, net Kinah payout &amp; flip profit margins.</span></a>'
@@ -171,16 +182,22 @@ def build_en():
         + '<tr><td><strong>Nov 11, 2026</strong></td><td>Expedition Hard modes (Fire Temple / Ferocious Horn Den)</td><td><strong>1st Anniversary Update live:</strong> Chapter 1 Part 2 "Boundary of Light and Veil", Level Cap 50 → 55, Housing, Urugugu Canyon rework, Nightmare Floor V &amp; solo dungeon options.</td></tr>'
         + '<tr><td><strong>Nov 25, 2026</strong></td><td>World Market &amp; Exchange (20% tax), new Daily Dungeon (~300k bound Kinah), 5 Stigma slots, 14-Day Attendance event.</td><td>Ongoing Anniversary &amp; Winter progression events.</td></tr>'
         + f'<tr><td><strong>Dec 2, 2026</strong></td><td><strong>Atreia’s Winter Welcome</strong> (after maintenance Dec 2, before maintenance Dec 15 PST / Dec 16 CET): Snowman merchant in Verteron and Altgard, higher Hidden Cube spawns, Large Hidden Cubes (5 keys), Expedition/Transcendence cube opens raised (Membership inactive x1→x2, active x2→x3), and Daeva Pass: Pledge of Dawn. <a href="{NC_DEC2}" target="_blank" rel="noopener noreferrer">NC Dec 2 notes</a>.</td><td><strong>Ludra Challenge Event</strong> launches.</td></tr>'
-        + '<tr><td><strong>Dec 16, 2026</strong></td><td><strong>Season 2 Launch:</strong> Brawler (Dec window), Abyss Middle Layer &amp; Outland, Dying Dramata\'s Nest, Cradle of Nihility, Submerged Life Temple 1–4.</td><td>Pre-Christmas build-up.</td></tr>'
-        + '<tr><td><strong>Dec 23, 2026</strong></td><td>Season 2 live progression.</td><td><strong>Winter Wave 2:</strong> Void Arkanis Expedition, Frostwind Valley Transcendence, Nightmare Floor VI &amp; Christmas Event.</td></tr>'
-        + '<tr><td><strong>Jan 2027</strong></td><td>Housing (private islands), Chalice of Muspel Sanctuary, Hall of Illusion, Azure Breath Island, Mirror of Scarlet Desire.</td><td><strong>Jan 20, 2027:</strong> Ascension Fortress Sanctuary Raid + 3 Q1 IP collaborations.</td></tr>'
-        + '</tbody></table></div></section>'
+        + '<tr><td><strong>Dec 16, 2026</strong></td><td><strong>Season 2 starts:</strong> Brawler, Cradle of Nihility (Normal 180K / Hard 220K), Submerged Life Temple Stages 1–2 (Stage 3 later; the preview stops at Stage 3), Scales, Growth Support, Abyss Corridor changes. Entry checks Combat Power.</td><td>Pre-Christmas build-up.</td></tr>'
+        + '<tr><td><strong>Dec 23, 2026</strong></td><td><strong>Dying Dramata&rsquo;s Nest</strong> (Normal 180K / Hard 220K).</td><td><strong>Winter Wave 2:</strong> Void Arkanis Expedition, Frostwind Valley Transcendence, Nightmare Floor VI &amp; Christmas Event.</td></tr>'
+        + '<tr><td><strong>Dec 30, 2026</strong></td><td><strong>Middle Abyss</strong> (around 200K*) and <strong>Abyss Outland</strong> (100-player battle royale, level 45+). Open times for Outland come closer to December 30.</td><td>Outside this Global preview.</td></tr>'
+        + '<tr><td><strong>Jan 13, 2027</strong></td><td><strong>Hall of Illusion</strong> (200K* / 220K*), Brooch, Housing.</td><td>Outside this Global preview.</td></tr>'
+        + '<tr><td><strong>Jan 20, 2027</strong></td><td><strong>Azure Breath Island</strong> (200K* / 220K*). Brooches also drop here.</td><td><strong>Ascension Fortress</strong> Sanctuary Raid + 3 Q1 IP collaborations.</td></tr>'
+        + '<tr><td><strong>Jan 27, 2027</strong></td><td><strong>Chalice of Muspel</strong>, a 10-player Sanctuary raid. Easy 280K* is the dated path entry. Normal 320K* and Hard 360K* are listed; mode open times come closer to release.</td><td>Outside this Global preview.</td></tr>'
+        + '<tr><td><strong>Feb 3, 2027</strong></td><td><strong>Mirror of Scarlet Desire</strong> Stages 1–2 (240K* / 270K*). Stage 3 (300K*) later.</td><td>Outside this Global preview.</td></tr>'
+        + '</tbody></table></div>'
+        + f'<p>* Planned entry Combat Power in the <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 preview</a>. Subject to change. KR/TW notes on the new Global dates are outside that preview; the earlier KR/TW rows still follow the anniversary coverage linked above.</p></section>'
 
         + '<section class="ag-sec" id="ingame-ui"><h2>Season Missions UI Reference (Official KR Layout)</h2><figure style="margin:12px 0 0;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:12px;overflow:hidden;max-width:860px"><img src="/assets/aion-2/season-missions-kr-ui.webp" alt="Official AION 2 KR Season Missions UI layout showing Abyss, Arena, Transcendence, Nightmare, and Challenge tabs plus Season and Weekly progress rings" width="977" height="545" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:11px 14px;font-size:13px;line-height:1.55;color:#475569"><strong style="display:block;color:#0f172a;margin-bottom:3px">Official KR Season Missions Interface (Categories ①–⑤)</strong>Reference layout from the Korean client showing ① Activity tabs (Abyss, Arena, Transcendence, Nightmare, Challenge) with Season vs. Weekly sub-tabs, ② mission cards, ③ completion rings, ④ weekly point track, and ⑤ Claim All.</figcaption></figure></section>'
         + '<section class="ag-sec ag-faq" id="faq"><h2>6. Frequently Asked Questions</h2>'
-        + '<details open><summary>Does Global Season 2 raise the level cap to 55 like Korea?</summary><p>No. Global launched at level 45 and NCSoft\'s November 23 Season 2 roadmap does not include Korea\'s November 11 Level 55 update yet. KR/TW runs roughly 10.5 months ahead on a separate content schedule.</p></details>'
-        + '<details><summary>Is Brawler guaranteed to unlock on December 16?</summary><p>NCSoft placed Brawler in the December column of the Season 2 roadmap (which begins December 16) and describes it as "coming soon." Treat December 16 as the earliest likely date until final patch notes confirm the exact unlock day.</p></details>'
-        + '<details><summary>What expires when Season 1 ends?</summary><p>Season 1 seasonal coins, Season 1 Odyle Energy, and the Corroded Decontamination Facility weekly event caps expire at the December 15/16 maintenance.</p></details>'
+        + '<details open><summary>Does Global Season 2 raise the level cap to 55 like Korea?</summary><p>Global stays at level 45 in the December 11 preview. Korea&rsquo;s November 11 level 55 update remains on the KR/TW schedule, about 10.5 months ahead.</p></details>'
+        + '<details><summary>Does Brawler arrive on December 16?</summary><p>The December 11 preview presents Brawler with the December 16 season start, and a fifth free character slot so you can make one without giving up a character. NCSoft has not published an exact unlock hour, and the preview can still change. Season 2 is not live yet.</p></details>'
+        + '<details><summary>What carries over when Season 1 ends?</summary><p>Charged Odyle Energy and dungeon tickets carry over, along with characters, gear, Arcana, wings, and skins. Oath Coins and Daeva Pass Shop Coins reset, so spend them before December 16. Season 2 coins stay usable until March 10, 2027. Items that already have an expiry date still expire on schedule. Unclaimed Daeva Pass rewards arrive by mail in Season 2.</p></details>'
+        + '<details><summary>When do Middle Abyss and Abyss Outland open?</summary><p>December 30. On December 16, Abyss Corridor changes: the artifact portals are removed, each faction enters from its own base, and rewards come from chests inside the Corridor. Middle Abyss is a ground layer with no flying (planned entry around 200K). Abyss Outland is a 100-player battle royale. Everyone starts equalized at level 1 with the same stats, it opens to characters level 45 and up, and the schedule comes closer to December 30. Abyss Points for Stigma stay the same, and you can still earn them in PvE. The new Middle Abyss boss is Enraged Guardian Lord Nahma.</p></details>'
         + '</section></main>'
     )
 
@@ -189,7 +206,7 @@ def build_en():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-06",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-13",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
@@ -214,14 +231,14 @@ def build_ru():
     canon = "/ru/aion-2/season-2-guide/"
     alt = {"en": "/aion-2/season-2-guide/", "ru": "/ru/aion-2/season-2-guide/"}
     title = "Гайд по 2 сезону AION 2 (16 декабря 2026): класс Brawler, дорожная карта, подготовка и обновления KR/TW — BuffForge"
-    desc = "Полный гайд по 2 сезону AION 2 Global (старт 16 декабря 2026): новый класс Brawler с перчатками, Бездны Middle Layer и Outland, новые подземелья, дома в январе 2027 и зимняя дорожная карта KR/TW (55 уровень)."
+    desc = "2 сезон AION 2 Global стартует 16 декабря 2026 и ещё не начался. Brawler, Cradle of Nihility и Scales — 16 декабря. Dying Dramata's Nest — 23 декабря. Middle Abyss и Outland — 30 декабря."
 
     checks = [
-        ("c1", "Потратьте все сезонные монеты 1 сезона до техработ 15/16 декабря."),
-        ("c2", "Израсходуйте энергию Season 1 Odyle Energy (сгорает 16 декабря)."),
-        ("c3", "Закройте недельные лимиты ивента Corroded Decontamination Facility до конца 1 сезона."),
-        ("c4", "Оставьте 1 свободный слот персонажа на основном сервере под Brawler (билета смены класса нет)."),
-        ("c5", "Придержите лишние ресурсы заточки до выхода полных патчноутов 16 декабря."),
+        ("c1", "Потратьте Oath Coins и Daeva Pass Shop Coins до 16 декабря. Монеты 2 сезона действуют до 10 марта 2027."),
+        ("c2", "Заряженная Odyle Energy и билеты в подземелья переносятся. Предметы с датой окончания сгорают по расписанию."),
+        ("c3", "Введите код SEASON2CELEBRATION в игре. Он действует с 11 декабря до техработ 10 марта 2027. Все награды привязаны."),
+        ("c4", "Каждый аккаунт получит пятый бесплатный слот: Brawler можно начать, не расставаясь с персонажем. С купленными слотами лимит — девять."),
+        ("c5", "Придержите лишние материалы заточки до патчноутов 2 сезона, если ещё выбираете основного персонажа."),
         ("c6", "Учитывайте комиссию 20% при выставлении лотов на World Market и World Exchange."),
     ]
     chk_html = "".join(f'<label class="ag-chk"><input type="checkbox" data-s2c="{k}"><span>{txt}</span></label>' for k, txt in checks)
@@ -230,43 +247,50 @@ def build_ru():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("ru", [("AION 2", "/ru/aion-2/"), ("Гайд по 2 сезону (16 дек 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">ОФИЦИАЛЬНАЯ ДОРОЖНАЯ КАРТА · 16 ДЕК 2026</span><span class="ag-pill date">Проверено 6 дек 2026</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">ОФИЦИАЛЬНОЕ ПРЕВЬЮ · СТАРТ 16 ДЕК 2026</span><span class="ag-pill date">Проверено 13 дек 2026</span></div>'
         + '<h1>Гайд по 2 сезону AION 2: дата выхода, класс Brawler, как подготовиться и обновления KR/TW</h1>'
-        + '<p class="lede">NCSoft официально подтвердила: <strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после плановых техработ. Разбираем все новинки декабря и января, механики нового класса Brawler, чек-лист завершения 1 сезона и параллельное зимнее обновление серверов Кореи и Тайваня.</p>'
-        + '<div class="ag-cd-box"><span>Ориентировочный отсчёт до старта 16 декабря 2026 (ср)</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
-        + f'<div class="ag-signals"><a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Анонс Season 2 в Steam ↗</a>'
+        + f'<p class="lede">2 сезон ещё не начался. В <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a> NCSoft пишет: <strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после техработ. Точный час старта не опубликован. Ниже — что переносится, даты с декабря по февраль, класс Brawler и зимний трек KR/TW. NCSoft может изменить это превью.</p>'
+        + '<div class="ag-cd-box"><span>Отсчёт до опубликованного дедлайна: 16 декабря 2026, 10:00 МСК (15 декабря, 23:00 PST). Это не подтверждённый час старта.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
+        + f'<div class="ag-signals"><a class="ag-sig" href="{NC_S2}" target="_blank" rel="noopener noreferrer">Превью 2 сезона от 11 дек ↗</a>'
+        + f'<a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Анонс Season 2 в Steam ↗</a>'
         + f'<a class="ag-sig" href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Видео Tico Direct ↗</a>'
-        + f'<a class="ag-sig" href="{TS_S2}" target="_blank" rel="noopener noreferrer">Разбор сроков 2 сезона ↗</a>'
         + f'<a class="ag-sig" href="{TS_KR}" target="_blank" rel="noopener noreferrer">Зимняя карта KR/TW ↗</a></div></section>'
         + '<nav class="ag-toc"><h2>Содержание гайда</h2><div class="ag-toc-grid">'
-        + '<a href="#when">1. Дата выхода и официальное видео</a>'
-        + '<a href="#dec-jan">2. Что нового во 2 сезоне (декабрь и январь)</a>'
-        + '<a href="#brawler">3. Новый класс Brawler и стратегия реролла</a>'
-        + '<a href="#prep">4. Как играть и чек-лист перед 16 декабря</a>'
+        + '<a href="#when">1. Дата выхода и официальное превью</a>'
+        + '<a href="#dec-jan">2. Что нового во 2 сезоне (декабрь — февраль)</a>'
+        + '<a href="#brawler">3. Класс Brawler и слот персонажа</a>'
+        + '<a href="#prep">4. Что переносится и чек-лист</a>'
         + '<a href="#krtw">5. Что нового на серверах Кореи и Тайваня</a>'
         + '<a href="#faq">6. Частые вопросы</a></div></nav>'
 
         + '<section class="ag-sec" id="when"><h2>1. Когда выходит 2 сезон AION 2 Global?</h2>'
-        + f'<p>Согласно <a href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">официальному анонсу в Steam от 23 ноября</a> и обращению <a href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct</a>, <strong>2 сезон AION 2 Global начнётся в среду, 16 декабря 2026 года</strong> сразу после планового обслуживания. Первый сезон завершится с началом техработ 15 декабря (PST) / 16 декабря (CET). Точный час открытия серверов NCSoft объявит ближе к патчу.</p>'
+        + f'<p>Дата 16 декабря была названа в <a href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">анонсе Steam от 23 ноября</a> и на <a href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct</a>, а состав обновления расписан в <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a>. <strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после техработ. Опубликованный дедлайн — 15 декабря 2026, 23:00 PST (16 декабря, 10:00 МСК). Это дедлайн, а не подтверждённый час открытия сезона. Отсчёт выше считает до него.</p>'
         + '<div class="ag-video"><iframe src="https://www.youtube.com/embed/aY4wguoKvX4" title="AION 2 Tico Direct" loading="lazy" allowfullscreen></iframe></div></section>'
 
-        + '<section class="ag-sec" id="dec-jan"><h2>2. Главные новинки 2 сезона Global (декабрь 2026 — январь 2027)</h2>'
+        + '<section class="ag-sec" id="dec-jan"><h2>2. Главные новинки 2 сезона Global (декабрь 2026 — февраль 2027)</h2>'
         + '<div class="ag-cards">'
-        + '<div class="ag-card"><h3>9-й класс Brawler (декабрь)</h3><p>Боец ближнего боя с эксклюзивным оружием <strong>перчатки (Gauntlets)</strong>. Накапливает ярость (Rage) сериями ударов и входит в разрушительное состояние Rampage.</p></div>'
-        + '<div class="ag-card"><h3>Бездны Middle Layer и Outland (декабрь)</h3><p><strong>Abyss Middle Layer</strong> — зона без полётов с повышенным фармом AP. <strong>Abyss Outland</strong> — королевская битва на 100 игроков с уравненной экипировкой.</p></div>'
-        + '<div class="ag-card"><h3>Декабрьские подземелья</h3><p>Две новые экспедиции — <strong>Dying Dramata\'s Nest</strong> и <strong>Cradle of Nihility</strong> (Normal и Hard), плюс <strong>Submerged Life Temple</strong> (Transcendence 1–4) с новыми картами Arcana.</p></div>'
-        + '<div class="ag-card"><h3>Дома (Housing) и волна января 2027</h3><p>В январе появятся личные острова <strong>Housing</strong>, <strong>Chalice of Muspel Sanctuary</strong>, экспедиции <strong>Hall of Illusion</strong> и <strong>Azure Breath Island</strong>, а также <strong>Mirror of Scarlet Desire</strong>.</p></div>'
-        + '</div></section>'
+        + '<div class="ag-card"><h3>Brawler (16 декабря)</h3><p>Чистый боец ближнего боя с <strong>перчатками (Gauntlets)</strong>. В превью показаны Sever Bloodstream, Surging Cleave, Time Bomb и Unstoppable. Каждый аккаунт получит пятый бесплатный слот, так что Brawler можно начать, не расставаясь с персонажем. С купленными слотами лимит — девять.</p></div>'
+        + '<div class="ag-card"><h3>Подземелья 16 декабря и Corridor</h3><p><strong>Cradle of Nihility</strong> открывается в Normal (180K) и Hard (220K) в первый день. На Hard — лимит воскрешений и энрейдж 240 секунд. <strong>Submerged Life Temple</strong> открывает стадии 1 и 2 (180K / 210K). Стадия 3 (240K) — позже. В превью указаны три стадии. В тот же день меняется <strong>Abyss Corridor</strong>: порталы у артефактов убирают, каждая фракция входит со своей базы, награды — из сундуков внутри Corridor.</p></div>'
+        + '<div class="ag-card"><h3>23 и 30 декабря</h3><p><strong>Dying Dramata&rsquo;s Nest</strong> открывается 23 декабря (Normal 180K / Hard 220K). <strong>Middle Abyss</strong> и <strong>Abyss Outland</strong> открываются 30 декабря. Middle Abyss — бой на земле без полёта (около 200K*). Outland — королевская битва на 100 игроков для персонажей от 45 уровня.</p></div>'
+        + '<div class="ag-card"><h3>С 13 января по 3 февраля</h3><p><strong>13 января:</strong> Hall of Illusion (200K* / 220K*), слот Brooch и Housing (имение за 1 миллион привязанной Кинары, без характеристик и без Combat Power). <strong>20 января:</strong> Azure Breath Island (200K* / 220K*), оттуда тоже падает Brooch. <strong>27 января:</strong> Chalice of Muspel, рейд Sanctuary на 10 игроков. На датированном пути — Easy 280K*; Normal 320K* и Hard 360K* указаны, а когда откроется каждый режим, NCSoft сообщит ближе к релизу. <strong>3 февраля:</strong> Mirror of Scarlet Desire, стадии 1–2 (240K* / 270K*); стадия 3 (300K*) позже.</p></div>'
+        + '</div>'
+        + '<p>* Запланированная боевая мощь (Combat Power) из превью 11 декабря. Может измениться.</p>'
+        + f'<p>Тоже 16 декабря: шестой слот аркан <strong>Scales</strong>. Можно одновременно носить сет из четырёх и сет из двух. Новые эффекты сетов: Frenzy, Purity, Punishment, Protection и Indomitable. В тот же день стартует <strong>Growth Support</strong>: три поддержки на аккаунт, каждая один раз, на нового персонажа, на мейна или с разделением. Экспедиции, Transcendence, Sanctuary и Ascension Trial будут проверять <strong>Combat Power</strong>, а не уровень предметов. Первые подземелья открываются на 180K. Незабранные награды пропуска дэва придут почтой во 2 сезоне. Источник: <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью 2 сезона</a>.</p>'
+        + '</section>'
 
-        + '<section class="ag-sec" id="brawler"><h2>3. Класс Brawler: механики и стоит ли менять мейна</h2>'
-        + f'<p>Brawler вышел на серверах Кореи и Тайваня 1 июля 2026 года и теперь добирается до Global (<a href="{TS_BRAWLER}" target="_blank" rel="noopener noreferrer">подробный разбор Timesaver.gg</a>). В отличие от Гладиатора и Стража, зависящих от кулдаунов, Brawler сам формирует окна бурста через набор <strong>Rage</strong> и переход в <strong>Rampage</strong>.</p>'
-        + '<ul><li><strong>Билета смены класса нет:</strong> на Global нет функции смены класса, а в Корее NCSoft заморозила её в октябре 2026 после опроса игроков (52,4% против). Придётся создавать нового персонажа.</li>'
-        + '<li><strong>Не удаляйте основного персонажа:</strong> оставьте мейна для фарма Кинары и рейдов, а Brawler сначала прокачайте как твинка до 45 уровня по жёлтым сюжетным квестам.</li>'
-        + '<li><strong>Крылья Brawler Wings в магазине Бездны:</strong> это просто косметика за 800 000 AP — класс они не открывают.</li></ul></section>'
+        + '<section class="ag-sec" id="brawler"><h2>3. Класс Brawler и пятый слот</h2>'
+        + f'<p>В превью от 11 декабря Brawler — чистый боец ближнего боя на перчатках: пока вы в радиусе и на ногах, удары сильные. На серверах Кореи и Тайваня, где класс вышел 1 июля 2026, он копит <strong>Rage</strong> ударами и тратит её в <strong>Rampage</strong> (<a href="{TS_BRAWLER}" target="_blank" rel="noopener noreferrer">разбор Timesaver.gg</a>). Полные боевые изменения выйдут в патчноутах 2 сезона.</p>'
+        + '<ul><li><strong>Пятый бесплатный слот:</strong> его получит каждый аккаунт, так что Brawler можно начать, не расставаясь с персонажем. С купленными слотами лимит — девять.</li>'
+        + '<li><strong>Билета смены класса на Global нет:</strong> смены класса по-прежнему нет, а корейский билет NCSoft заморозила в октябре 2026 после опроса (52,4% против). Brawler — это новый персонаж на новом слоте.</li>'
+        + '<li><strong>Оставьте одетого мейна:</strong> он нужен для еженедельной Кинары, Conquest и рейдов. Brawler сначала доведите до 45 уровня жёлтыми сюжетными квестами, и только потом тратьте материалы заточки.</li>'
+        + '<li><strong>Крылья Brawler Wings — косметика:</strong> крылья за 800 000 AP в магазине Бездны класс не открывают.</li></ul></section>'
 
-        + '<section class="ag-sec" id="prep"><h2>4. Чек-лист подготовки к 2 сезону (сохраняется в браузере)</h2>'
-        + f'<p>Успейте закрыть эти 6 пунктов до техработ 15/16 декабря (<a href="{TS_S2}" target="_blank" rel="noopener noreferrer">гайд по срокам</a> / <a href="{BB_S2}" target="_blank" rel="noopener noreferrer">BlazingBoost</a>):</p>'
+        + '<section class="ag-sec" id="prep"><h2>4. Что переносится и как подготовиться</h2>'
+        + f'<p>Персонажи, экипировка, Arcana, крылья, облики, билеты в подземелья и заряженная Odyle Energy переносятся. Заряженную Odyle Energy сохраняйте. Oath Coins и Daeva Pass Shop Coins сбрасываются — потратьте их до 16 декабря. Монеты 2 сезона действуют до 10 марта 2027. Предметы, у которых уже есть дата окончания, сгорают по расписанию. Незабранные награды пропуска дэва придут почтой во 2 сезоне. Уникальную экипировку можно будет перенести в героическую, которая точится до +20, а крылья, иллюстрации и Daevanion из подземелий 2 сезона — обменять на пропущенные предметы 1 сезона. Отметки чек-листа хранятся в этом браузере. Источник: <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a>.</p>'
         + f'<div class="ag-chk-list">{chk_html}</div>'
+        + '<h3>Подарочный код SEASON2CELEBRATION</h3>'
+        + '<p>Вводится в игре с 11 декабря до техработ 10 марта 2027. Все награды привязаны:</p>'
+        + '<ul><li>Abyssal Forge Reward Voucher ×1</li><li>Resurrection Spiritstone ×25</li><li>Sync Stone (Unique) ×5</li><li>Wrath Materials Selection Chest ×1</li><li>Rare Theostone Selection Chest ×1</li><li>Key: Hidden Cube ×5</li><li>Growth Pet Chest ×20</li><li>Ascension Binding Chest ×20</li><li>Skin Chest (10 times) ×10</li></ul>'
         + '<div class="ag-tools">'
         + '<a class="ag-tool-link" href="/ru/aion-2/daily-tracker/"><strong>Трекер сбросов AION 2 →</strong><span>Живые таймеры сброса в 10:00 МСК и в среду + новый Daily Dungeon от 25 ноября.</span></a>'
         + '<a class="ag-tool-link" href="/ru/aion-2/market-tax-calculator/"><strong>Калькулятор налога 20% рынка →</strong><span>Точный расчёт комиссии World Market / Exchange, чистой выручки и цены безубыточности.</span></a>'
@@ -278,16 +302,22 @@ def build_ru():
         + '<tr><td><strong>11 ноя 2026</strong></td><td>Hard-режимы Fire Temple и Ferocious Horn Den.</td><td><strong>Юбилейный патч уже вышел:</strong> Глава 1 Часть 2 «Boundary of Light and Veil», кап уровня 50 → 55, Housing, обновлённый Urugugu Canyon, Nightmare Floor V и соло-режимы.</td></tr>'
         + '<tr><td><strong>25 ноя 2026</strong></td><td>World Market / Exchange (налог 20%), новый Daily Dungeon (~300k привязанной Кинары), 5 слотов стигм, ивент на 14 дней.</td><td>Юбилейные события и ускорение прокачки.</td></tr>'
         + f'<tr><td><strong>2 дек 2026</strong></td><td><strong>Зимнее приветствие Атреи</strong> (после техработ 2 декабря, до техработ 15 декабря PST / 16 декабря CET): торговец Снеговик в Вертероне и Альтгарде, чаще скрытые кубы, большие скрытые кубы (5 ключей), больше открытий кубов экспедиций и превосходства (без подписки x1→x2, с подпиской x2→x3) и пропуск дэва «Клятва рассвета». <a href="{NC_DEC2}" target="_blank" rel="noopener noreferrer">Патчноуты NC от 2 декабря</a>.</td><td>Старт события <strong>Ludra Challenge</strong>.</td></tr>'
-        + '<tr><td><strong>16 дек 2026</strong></td><td><strong>Старт 2 сезона:</strong> Brawler (окно декабря), Abyss Middle Layer и Outland, Dying Dramata\'s Nest, Cradle of Nihility, Submerged Life Temple 1–4.</td><td>Подготовка к рождественской волне.</td></tr>'
-        + '<tr><td><strong>23 дек 2026</strong></td><td>Прогресс 2 сезона.</td><td><strong>Зимняя волна 2:</strong> экспедиция Void Arkanis, Frostwind Valley Transcendence, Nightmare Floor VI и рождественский ивент.</td></tr>'
-        + '<tr><td><strong>Янв 2027</strong></td><td>Housing (личные острова), Chalice of Muspel Sanctuary, Hall of Illusion, Azure Breath Island, Mirror of Scarlet Desire.</td><td><strong>20 января 2027:</strong> новый рейд Ascension Fortress + 3 коллаборации в Q1 2027.</td></tr>'
-        + '</tbody></table></div></section>'
+        + '<tr><td><strong>16 дек 2026</strong></td><td><strong>Старт 2 сезона:</strong> Brawler, Cradle of Nihility (Normal 180K / Hard 220K), Submerged Life Temple стадии 1–2 (стадия 3 позже; в превью указаны три стадии), Scales, Growth Support, изменения Abyss Corridor. Вход проверяет Combat Power.</td><td>Подготовка к рождественской волне.</td></tr>'
+        + '<tr><td><strong>23 дек 2026</strong></td><td><strong>Dying Dramata&rsquo;s Nest</strong> (Normal 180K / Hard 220K).</td><td><strong>Зимняя волна 2:</strong> экспедиция Void Arkanis, Frostwind Valley Transcendence, Nightmare Floor VI и рождественский ивент.</td></tr>'
+        + '<tr><td><strong>30 дек 2026</strong></td><td><strong>Middle Abyss</strong> (около 200K*) и <strong>Abyss Outland</strong> (королевская битва на 100 игроков, от 45 уровня). Расписание Outland объявят ближе к 30 декабря.</td><td>Этого превью Global не касается.</td></tr>'
+        + '<tr><td><strong>13 янв 2027</strong></td><td><strong>Hall of Illusion</strong> (200K* / 220K*), Brooch, Housing.</td><td>Этого превью Global не касается.</td></tr>'
+        + '<tr><td><strong>20 янв 2027</strong></td><td><strong>Azure Breath Island</strong> (200K* / 220K*). Brooch падает и здесь.</td><td>Рейд Sanctuary <strong>Ascension Fortress</strong> и 3 коллаборации в Q1 2027.</td></tr>'
+        + '<tr><td><strong>27 янв 2027</strong></td><td><strong>Chalice of Muspel</strong>, рейд Sanctuary на 10 игроков. На датированном пути — Easy 280K*. Normal 320K* и Hard 360K* указаны; время открытия режимов объявят ближе к релизу.</td><td>Этого превью Global не касается.</td></tr>'
+        + '<tr><td><strong>3 фев 2027</strong></td><td><strong>Mirror of Scarlet Desire</strong>, стадии 1–2 (240K* / 270K*). Стадия 3 (300K*) позже.</td><td>Этого превью Global не касается.</td></tr>'
+        + '</tbody></table></div>'
+        + f'<p>* Запланированная боевая мощь (Combat Power) из <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью 11 декабря</a>. Может измениться. Пометки KR/TW на новых датах Global в это превью не входят; более ранние строки KR/TW по-прежнему опираются на юбилейные материалы по ссылкам выше.</p></section>'
 
         + '<section class="ag-sec" id="ingame-ui"><h2>Интерфейс сезонных миссий (официальная схема KR)</h2><figure style="margin:12px 0 0;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:12px;overflow:hidden;max-width:860px"><img src="/assets/aion-2/season-missions-kr-ui.webp" alt="Официальная схема интерфейса сезонных миссий AION 2 KR: вкладки Бездны, Арены, Превосходства, Кошмара и Испытаний" width="977" height="545" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:11px 14px;font-size:13px;line-height:1.55;color:#475569"><strong style="display:block;color:#0f172a;margin-bottom:3px">Официальный интерфейс сезонных миссий KR (блоки ①–⑤)</strong>Схема корейского клиента: ① вкладки активностей (Бездна, Арена, Превосходство, Кошмар, Испытания) с переключением Сезон/Неделя, ② карточки задач, ③ кольца прогресса, ④ шкала недельных наград и ⑤ «Забрать всё».</figcaption></figure></section>'
         + '<section class="ag-sec ag-faq" id="faq"><h2>6. Частые вопросы</h2>'
-        + '<details open><summary>Поднимут ли кап уровня до 55 на Global во 2 сезоне?</summary><p>Нет. Global стартовал с 45-м уровнем, и в дорожной карте 2 сезона от 23 ноября корейский апдейт 55 уровня пока не заявлен.</p></details>'
-        + '<details><summary>Точно ли Brawler выйдет именно 16 декабря?</summary><p>NCSoft поставила Brawler в декабрьский блок 2 сезона (старт 16 декабря) с пометкой «скоро». Считайте 16 декабря самой ранней датой до выхода финальных патчноутов.</p></details>'
-        + '<details><summary>Что сгорит в конце 1 сезона?</summary><p>Монеты 1 сезона, энергия Season 1 Odyle Energy и недельные лимиты ивента Corroded Decontamination Facility сгорят на техработах 15/16 декабря.</p></details>'
+        + '<details open><summary>Поднимут ли кап уровня до 55 на Global во 2 сезоне?</summary><p>В превью от 11 декабря Global остаётся на 45 уровне. Корейское обновление 55 уровня от 11 ноября остаётся в расписании KR/TW, примерно на 10,5 месяцев впереди.</p></details>'
+        + '<details><summary>Brawler выходит 16 декабря?</summary><p>Превью от 11 декабря ставит Brawler на старт сезона 16 декабря и даёт пятый бесплатный слот, чтобы завести его, не расставаясь с персонажем. Точный час открытия NCSoft не публиковала, и превью ещё может измениться. 2 сезон ещё не начался.</p></details>'
+        + '<details><summary>Что переносится в конце 1 сезона?</summary><p>Заряженная Odyle Energy и билеты в подземелья переносятся, как и персонажи, экипировка, Arcana, крылья и облики. Oath Coins и Daeva Pass Shop Coins сбрасываются — потратьте их до 16 декабря. Монеты 2 сезона действуют до 10 марта 2027. Предметы с уже назначенной датой окончания сгорают по расписанию. Незабранные награды пропуска дэва придут почтой во 2 сезоне.</p></details>'
+        + '<details><summary>Когда откроются Middle Abyss и Abyss Outland?</summary><p>30 декабря. 16 декабря меняется Abyss Corridor: порталы у артефактов убирают, каждая фракция входит со своей базы, а награды идут из сундуков внутри Corridor. Middle Abyss — наземный слой без полёта (запланированный вход около 200K). Abyss Outland — королевская битва на 100 игроков. Все начинают уравненными на 1 уровне с одинаковыми характеристиками, режим открыт персонажам от 45 уровня, а расписание объявят ближе к 30 декабря. Очки Бездны на стигмы остаются прежними, и их по-прежнему можно получать в PvE. Новый босс Middle Abyss — Enraged Guardian Lord Nahma.</p></details>'
         + '</section></main>'
     )
 
@@ -296,7 +326,7 @@ def build_ru():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-06",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-13",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
