@@ -77,6 +77,7 @@ CHECKLIST_EN = [
     ["Act 5", "Gemcrust Skull", "Blighted Crypt", "Spirit +40", 0, 40],
     ["Act 5", "Mysterious Vial", "Cisterns (Elwynian)", "Maximum life +5%", 0, 0],
     ["Act 6", "Oriana, the Fractured", "Oriana\u2019s Dream", "Weapon-set points +2", 2, 0],
+    ["Act 6", "The Beast (speak to Doryani)", "The Ziggurat Refuge", "Weapon-set points +2", 2, 0],
 ]
 
 # Same rows, Russian act names and reward strings.
@@ -106,6 +107,7 @@ CHECKLIST_RU = [
     ["Акт 5", "Gemcrust Skull", "Blighted Crypt", "Дух +40", 0, 40],
     ["Акт 5", "Mysterious Vial", "Cisterns (Elwynian)", "Максимум жизни +5%", 0, 0],
     ["Акт 6", "Oriana, the Fractured", "Oriana\u2019s Dream", "Очки комплектов оружия +2", 2, 0],
+    ["Акт 6", "The Beast (Doryani)", "The Ziggurat Refuge", "Очки комплектов оружия +2", 2, 0],
 ]
 
 # Class data: [name, combat, weapon, pace, ease, mobility, impact, blurb].
@@ -150,7 +152,7 @@ PENALTIES_RU = [
 POE = {
     "en": {
         "eyebrow": "Path of Exile 2 / Interactive game tools",
-        "reviewed": "Data reviewed 12 Dec 2026 · Content Update 1.0.0",
+        "reviewed": "Data reviewed 15 Dec 2026 · Patch 1.0.0b Hotfix",
         "sources_h": "Sources",
         "explore_h": "Explore more tools",
         "countdown": {
@@ -159,7 +161,7 @@ POE = {
             "h1": "Path of Exile 2 Release Date and Download Size",
             "lede": "Path of Exile 2 1.0 is live. It launched on 11 Dec 2026 at 11:00 AM PST (3:00 AM on 12 Dec in Beijing) and is free to play.",
             "card_title": "PoE 2 Launch Info",
-            "reviewed": "Data reviewed 12 Dec 2026 · Official 1.0.0 patch notes and the Steam store page.",
+            "reviewed": "Data reviewed 15 Dec 2026 · Official 1.0.0 / 1.0.0b Hotfix notes and Steam store page.",
             "pills": ["1.0 is live", "11 Dec 2026, 11:00 AM PST", "Free to play"],
             "date_label": "Release date",
             "date_val": "Dec 11, 2026",
@@ -171,7 +173,7 @@ POE = {
             "window_p": "Launch was 11:00 AM PST on 11 Dec, which is 3:00 AM on 12 Dec in Beijing. Realms closed at 11:00 PM PST on 10 Dec (3:00 PM on 11 Dec in Beijing). The menu below shows both instants in the zone you pick.",
             "zone_label": "Time zone",
             "what_h": "What\u2019s changing in 1.0?",
-            "what_p": "Content Update 1.0.0 adds Acts 5–6 (24 areas, 18 bosses; Interludes removed), Duelist and Shadow (The Knight, The Master at Arms, Assassin, Infiltrator), a free Passive Tree refund, 6 Charm Slots, Exposure −30%, 50% max item quality, the Forgemaster\u2019s Bench, and a Core Atlas Tree that takes 75 points to fill.",
+            "what_p": "Post-launch Patch 1.0.0b + Hotfix (Dec 14–15) enables respawning to reattempt Conquerors battles in Endgame Maps, nerfs Act 5 Lumerius Phase-2 damage and Gemling Mage Lightning Slam (−75%), and fixes The Mutable Star armour bug. Content Update 1.0.0 adds Acts 5–6 (24 areas, 18 bosses; Interludes removed), Duelist and Shadow (The Knight, The Master at Arms, Assassin, Infiltrator), a free Passive Tree refund, 6 Charm Slots, Exposure −30%, 50% max item quality, the Forgemaster\u2019s Bench, and a Core Atlas Tree that takes 75 points to fill.",
             "steam_link": "Steam FAQ: 1.0 full release (7 Dec 2026)",
             "faq": [
                 ("When did Path of Exile 2 1.0 come out?",
@@ -303,7 +305,7 @@ POE = {
 
     "ru": {
         "eyebrow": "Path of Exile 2 / Интерактивные инструменты",
-        "reviewed": "Данные сверены 12 декабря 2026 · Обновление 1.0.0",
+        "reviewed": "Данные сверены 15 декабря 2026 · Патч 1.0.0b Hotfix",
         "sources_h": "Источники",
         "explore_h": "Другие инструменты",
         "countdown": {
@@ -312,7 +314,7 @@ POE = {
             "h1": "Path of Exile 2: дата выхода и размер загрузки",
             "lede": "Path of Exile 2 1.0 уже вышла. Запуск был 11 декабря 2026 в 11:00 PST (3:00 12 декабря по Пекину). Игра бесплатная.",
             "card_title": "PoE 2: дата выхода",
-            "reviewed": "Данные сверены 12 декабря 2026 · Официальные патчноуты 1.0.0 и страница Steam.",
+            "reviewed": "Данные сверены 15 декабря 2026 · Официальные патчноуты 1.0.0 / 1.0.0b Hotfix и Steam.",
             "pills": ["1.0 уже вышла", "11 декабря 2026, 11:00 PST", "Бесплатно"],
             "date_label": "Дата выхода",
             "date_val": "11 декабря 2026",
@@ -324,7 +326,7 @@ POE = {
             "window_p": "Запуск был в 11:00 PST 11 декабря — это 3:00 12 декабря по Пекину. Миры закрыли в 23:00 PST 10 декабря (15:00 11 декабря по Пекину). Меню ниже показывает оба момента в выбранном поясе.",
             "zone_label": "Часовой пояс",
             "what_h": "Что меняется в 1.0?",
-            "what_p": "Обновление 1.0.0 добавляет акты 5–6 (24 зоны, 18 боссов; интерлюдии удалены), Дуэлянта и Тень (The Knight, The Master at Arms, Assassin, Infiltrator), бесплатный возврат очков дерева, 6 ячеек амулетов, Exposure −30%, качество до 50%, Forgemaster\u2019s Bench и дерево Атласа на 75 очков.",
+            "what_p": "Хотфикс 1.0.0b (14–15 дек) разрешил возрождаться и повторять бои Conquerors на картах эндгейма, снизил урон 2-й фазы Lumerius и Lightning Slam (−75%) и исправил баг The Mutable Star. Обновление 1.0.0 добавляет акты 5–6 (24 зоны, 18 боссов; интерлюдии удалены), Дуэлянта и Тень (The Knight, The Master at Arms, Assassin, Infiltrator), бесплатный возврат очков дерева, 6 ячеек амулетов, Exposure −30%, качество до 50%, Forgemaster\u2019s Bench и дерево Атласа на 75 очков.",
             "steam_link": "Steam FAQ: полный выход 1.0 (7 декабря 2026)",
             "faq": [
                 ("Когда вышла Path of Exile 2 1.0?",

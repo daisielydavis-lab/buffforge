@@ -126,7 +126,7 @@ def build_en():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("en", [("AION 2", "/aion-2/"), ("Season 2 Guide (Dec 16, 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">OFFICIAL PREVIEW · STARTS DEC 16, 2026</span><span class="ag-pill date">Verified Dec 13, 2026</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">OFFICIAL PREVIEW · STARTS DEC 16, 2026</span><span class="ag-pill date">Verified Dec 15, 2026 · Launches Tomorrow</span></div>'
         + '<h1>AION 2 Season 2 Complete Guide: Release Date, Brawler, How to Prepare &amp; KR/TW Winter Update</h1>'
         + f'<p class="lede">Season 2 has not started. NCSoft&rsquo;s <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 Season 2 Preview</a> says <strong>AION 2 Global Season 2 starts Wednesday, December 16, 2026</strong> after maintenance. NCSoft has not published an exact start hour. This page follows that preview: what carries over, the December-to-February dates, Brawler, and the KR/TW winter track. NCSoft says the preview can still change.</p>'
         + '<div class="ag-cd-box"><span>Countdown to the published cutoff: Dec 15, 2026, 11:00 PM PST (Dec 16, 07:00 UTC). Not a confirmed start hour.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
@@ -168,7 +168,7 @@ def build_en():
         + '<section class="ag-sec" id="prep"><h2>4. What Carries Over, and How to Prepare</h2>'
         + f'<p>Characters, gear, Arcana, wings, skins, dungeon tickets, and charged Odyle Energy carry over. Keep charged Odyle Energy. Oath Coins and Daeva Pass Shop Coins reset, so spend them before December 16. Season 2 coins stay usable until March 10, 2027. Items that already have an expiry date still expire on schedule. Unclaimed Daeva Pass rewards arrive by mail in Season 2. You will be able to transfer Unique gear into Heroic gear, which enhances up to +20, and to turn wings, artwork, and Daevanion from Season 2 dungeons into Season 1 pieces you missed. Checklist progress saves in this browser. Source: <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 preview</a>.</p>'
         + f'<div class="ag-chk-list">{chk_html}</div>'
-        + '<h3>Gift code SEASON2CELEBRATION</h3>'
+        + "<h3>Gift code SEASON2CELEBRATION <button type=\"button\" onclick=\"navigator.clipboard&amp;&amp;navigator.clipboard.writeText('SEASON2CELEBRATION');this.textContent='Copied!'\" style=\"margin-left:8px;padding:3px 10px;border-radius:999px;border:1px solid #FDA4AF;background:#FFF1F2;color:#BE123C;font-size:12px;font-weight:700;cursor:pointer;vertical-align:middle\">Copy code</button></h3>"
         + '<p>Enter it in-game from December 11 until the March 10, 2027 maintenance. All of these rewards are bound:</p>'
         + '<ul><li>Abyssal Forge Reward Voucher ×1</li><li>Resurrection Spiritstone ×25</li><li>Sync Stone (Unique) ×5</li><li>Wrath Materials Selection Chest ×1</li><li>Rare Theostone Selection Chest ×1</li><li>Key: Hidden Cube ×5</li><li>Growth Pet Chest ×20</li><li>Ascension Binding Chest ×20</li><li>Skin Chest (10 times) ×10</li></ul>'
         + '<div class="ag-tools">'
@@ -206,7 +206,7 @@ def build_en():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-13",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-15",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
@@ -247,7 +247,7 @@ def build_ru():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("ru", [("AION 2", "/ru/aion-2/"), ("Гайд по 2 сезону (16 дек 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">ОФИЦИАЛЬНОЕ ПРЕВЬЮ · СТАРТ 16 ДЕК 2026</span><span class="ag-pill date">Проверено 13 дек 2026</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">ОФИЦИАЛЬНОЕ ПРЕВЬЮ · СТАРТ 16 ДЕК 2026</span><span class="ag-pill date">Проверено 15 дек 2026 · Старт завтра</span></div>'
         + '<h1>Гайд по 2 сезону AION 2: дата выхода, класс Brawler, как подготовиться и обновления KR/TW</h1>'
         + f'<p class="lede">2 сезон ещё не начался. В <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a> NCSoft пишет: <strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после техработ. Точный час старта не опубликован. Ниже — что переносится, даты с декабря по февраль, класс Brawler и зимний трек KR/TW. NCSoft может изменить это превью.</p>'
         + '<div class="ag-cd-box"><span>Отсчёт до опубликованного дедлайна: 16 декабря 2026, 10:00 МСК (15 декабря, 23:00 PST). Это не подтверждённый час старта.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
@@ -288,7 +288,7 @@ def build_ru():
         + '<section class="ag-sec" id="prep"><h2>4. Что переносится и как подготовиться</h2>'
         + f'<p>Персонажи, экипировка, Arcana, крылья, облики, билеты в подземелья и заряженная Odyle Energy переносятся. Заряженную Odyle Energy сохраняйте. Oath Coins и Daeva Pass Shop Coins сбрасываются — потратьте их до 16 декабря. Монеты 2 сезона действуют до 10 марта 2027. Предметы, у которых уже есть дата окончания, сгорают по расписанию. Незабранные награды пропуска дэва придут почтой во 2 сезоне. Уникальную экипировку можно будет перенести в героическую, которая точится до +20, а крылья, иллюстрации и Daevanion из подземелий 2 сезона — обменять на пропущенные предметы 1 сезона. Отметки чек-листа хранятся в этом браузере. Источник: <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a>.</p>'
         + f'<div class="ag-chk-list">{chk_html}</div>'
-        + '<h3>Подарочный код SEASON2CELEBRATION</h3>'
+        + "<h3>Подарочный код SEASON2CELEBRATION <button type=\"button\" onclick=\"navigator.clipboard&amp;&amp;navigator.clipboard.writeText('SEASON2CELEBRATION');this.textContent='Скопировано!'\" style=\"margin-left:8px;padding:3px 10px;border-radius:999px;border:1px solid #FDA4AF;background:#FFF1F2;color:#BE123C;font-size:12px;font-weight:700;cursor:pointer;vertical-align:middle\">Копировать</button></h3>"
         + '<p>Вводится в игре с 11 декабря до техработ 10 марта 2027. Все награды привязаны:</p>'
         + '<ul><li>Abyssal Forge Reward Voucher ×1</li><li>Resurrection Spiritstone ×25</li><li>Sync Stone (Unique) ×5</li><li>Wrath Materials Selection Chest ×1</li><li>Rare Theostone Selection Chest ×1</li><li>Key: Hidden Cube ×5</li><li>Growth Pet Chest ×20</li><li>Ascension Binding Chest ×20</li><li>Skin Chest (10 times) ×10</li></ul>'
         + '<div class="ag-tools">'
@@ -326,7 +326,7 @@ def build_ru():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-13",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-15",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
