@@ -224,12 +224,14 @@ PLANNED_HOME = {
 }
 GO_LABELS = {
     "dps-fuse-salvage-calculator": {"en": "Open the calculator", "ru": "Открыть калькулятор"},
+    "dps-supply-rush-calculator": {"en": "Plan Supply Rush", "ru": "Открыть планировщик"},
     "aion-2-daily-tracker": {"en": "Open the tracker", "ru": "Открыть трекер"},
     "gta-6-storage-check": {"en": "Open the checker", "ru": "Открыть проверку"},
     "gta-6-launch-countdown": {"en": "Open the countdown", "ru": "Открыть отсчёт"},
 }
 ICONS = {
     "dps-fuse-salvage-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+    "dps-supply-rush-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
     "dps-wiki-search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     "aion-2-daily-tracker": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     "gta-6-launch-countdown": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
@@ -2918,6 +2920,16 @@ def not_found_page(lang="en"):
 
 CHANGELOG_ENTRIES = [
     {
+        "date": "2026-12-16",
+        "game": "Multi-game",
+        "en": ("AION 2 Season 2 Launch + DPS v1.0.10 Supply Rush Calculator + ROB RUN Solo Mode",
+               "Switched AION 2 Season 2 Guide & Daily Tracker to Dec 16 launch status with Season 2 milestones (Dying Dramata's Nest Dec 23, Middle Abyss Dec 30, SEASON2CELEBRATION code). Launched the Desktop Pension Squad v1.0.10 Supply Rush Calculator (720 Rush Points cap overflow, Gift Chests & Rudy 3,000-pt pet planner). Added ROB RUN's Dec 9 Experimental Solo Mode update and synced PoE 2 1.0.0b sitemap dates."),
+        "ru": ("Старт 2 сезона AION 2 + калькулятор Supply Rush DPS v1.0.10 + соло-режим ROB RUN",
+               "Перевели гайд и трекер AION 2 на статус старта 2 сезона (16 дек) с вехами сезона (Dying Dramata's Nest 23 дек, Middle Abyss 30 дек, код SEASON2CELEBRATION). Запустили калькулятор Supply Rush для Desktop Pension Squad v1.0.10 (кап 720 Rush Points, сундуки и срок открытия питомца Rudy). Добавили заметку о соло-режиме ROB RUN от 9 декабря и синхронизировали даты PoE 2 1.0.0b в sitemap."),
+        "url_en": "/desktop-pension-squad/supply-rush-calculator/",
+        "url_ru": "/ru/desktop-pension-squad/supply-rush-calculator/",
+    },
+    {
         "date": "2026-12-13",
         "game": "AION 2",
         "en": ("Season 2 guide checked against the Dec 11 preview",
@@ -3073,7 +3085,7 @@ def changelog_page(lang):
         {
             "@context": "https://schema.org", "@type": "WebPage",
             "name": h1, "description": desc, "url": BASE + canon, "inLanguage": lang,
-            "dateModified": "2026-12-13",
+            "dateModified": "2026-12-16",
             "author": {"@type": "Person", "name": EDITOR_NAME, "url": EDITOR_URL, "sameAs": [EDITOR_URL]},
         },
     ]
@@ -3090,14 +3102,15 @@ def sitemap_xml():
 
     # Homepage directory cards and the AION 2 hub card were re-checked
     # against the Dec 11 Season 2 preview on 2026-12-13.
-    add("/", "weekly", "1.0", "2026-12-13")
-    add("/ru/", "weekly", "1.0", "2026-12-13")
-    add("/about/", "monthly", "0.6", "2026-12-09")
-    add("/ru/about/", "monthly", "0.6", "2026-12-09")
-    add("/changelog/", "weekly", "0.6", "2026-12-13")
-    add("/ru/changelog/", "weekly", "0.6", "2026-12-13")
+    add("/", "weekly", "1.0", "2026-12-16")
+    add("/ru/", "weekly", "1.0", "2026-12-16")
+    add("/about/", "monthly", "0.6", "2026-12-15")
+    add("/ru/about/", "monthly", "0.6", "2026-12-15")
+    add("/changelog/", "weekly", "0.6", "2026-12-16")
+    add("/ru/changelog/", "weekly", "0.6", "2026-12-16")
     for g in SITE["games"]:
-        hub_mod = "2026-12-13" if g["slug"] == "aion-2" else "2026-12-02"
+        g_dates = [x.get("updated") for x in (TOOLS + GUIDES) if x.get("game") == g["id"] and x.get("updated")]
+        hub_mod = max(g_dates) if g_dates else "2026-12-02"
         add("/%s/" % g["slug"], "weekly", "0.8", hub_mod)
         add("/ru/%s/" % g["slug"], "weekly", "0.8", hub_mod)
     for t in TOOLS:

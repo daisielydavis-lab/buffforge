@@ -89,7 +89,13 @@ SCRIPT = """<script>
   function tick(){
     var d=Math.max(0,TARGET-Date.now());
     var el=document.getElementById('ag-s2-cd');
-    if(el) el.textContent=Math.floor(d/86400000)+'d '+pad(Math.floor((d%86400000)/3600000))+'h '+pad(Math.floor((d%3600000)/60000))+'m '+pad(Math.floor((d%60000)/1000))+'s';
+    if(el){
+      if(d<=0){
+        el.textContent=document.documentElement.lang==='ru'?'Дедлайн 1 сезона пройден · Старт 16 дек':'Season 1 Cutoff Reached · Launch Day (Dec 16)';
+      }else{
+        el.textContent=Math.floor(d/86400000)+'d '+pad(Math.floor((d%86400000)/3600000))+'h '+pad(Math.floor((d%3600000)/60000))+'m '+pad(Math.floor((d%60000)/1000))+'s';
+      }
+    }
   }
   tick(); setInterval(tick,1000);
   var K='bf_aion_s2_prep_v2', saved={};
@@ -110,7 +116,7 @@ def build_en():
     canon = "/aion-2/season-2-guide/"
     alt = {"en": "/aion-2/season-2-guide/", "ru": "/ru/aion-2/season-2-guide/"}
     title = "AION 2 Season 2 Guide (Dec 16): Brawler & Roadmap — BuffForge"
-    desc = "AION 2 Global Season 2 starts Dec 16, 2026 and is not live yet. Brawler, Cradle of Nihility, and Scales on Dec 16. Dramata's Nest Dec 23. Middle Abyss and Outland Dec 30."
+    desc = "AION 2 Global Season 2 launches Dec 16, 2026: Brawler, 5th free character slot, Cradle of Nihility, Submerged Life Temple, Combat Power entry, and Scales. Dramata's Nest Dec 23; Middle Abyss Dec 30."
 
     checks = [
         ("c1", "Spend Oath Coins and Daeva Pass Shop Coins before December 16. Season 2 coins stay usable until March 10, 2027."),
@@ -126,9 +132,9 @@ def build_en():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("en", [("AION 2", "/aion-2/"), ("Season 2 Guide (Dec 16, 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">OFFICIAL PREVIEW · STARTS DEC 16, 2026</span><span class="ag-pill date">Verified Dec 15, 2026 · Launches Tomorrow</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">SEASON 2 LAUNCH · DEC 16, 2026</span><span class="ag-pill date">Updated Dec 16, 2026 · Launch Day</span></div>'
         + '<h1>AION 2 Season 2 Complete Guide: Release Date, Brawler, How to Prepare &amp; KR/TW Winter Update</h1>'
-        + f'<p class="lede">Season 2 has not started. NCSoft&rsquo;s <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 Season 2 Preview</a> says <strong>AION 2 Global Season 2 starts Wednesday, December 16, 2026</strong> after maintenance. NCSoft has not published an exact start hour. This page follows that preview: what carries over, the December-to-February dates, Brawler, and the KR/TW winter track. NCSoft says the preview can still change.</p>'
+        + f'<p class="lede"><strong>AION 2 Global Season 2 launches Wednesday, December 16, 2026</strong> after maintenance (<a href="{NC_S2}" target="_blank" rel="noopener noreferrer">NCSoft Season 2 Preview</a>). NCSoft has not published an exact start hour. This page follows that preview: what carries over, the December-to-February dates, Brawler, and the KR/TW winter track. NCSoft says the preview can still change.</p>'
         + '<div class="ag-cd-box"><span>Countdown to the published cutoff: Dec 15, 2026, 11:00 PM PST (Dec 16, 07:00 UTC). Not a confirmed start hour.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
         + f'<div class="ag-signals"><a class="ag-sig" href="{NC_S2}" target="_blank" rel="noopener noreferrer">Dec 11 Season 2 Preview ↗</a>'
         + f'<a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Official Steam Roadmap ↗</a>'
@@ -172,7 +178,7 @@ def build_en():
         + '<p>Enter it in-game from December 11 until the March 10, 2027 maintenance. All of these rewards are bound:</p>'
         + '<ul><li>Abyssal Forge Reward Voucher ×1</li><li>Resurrection Spiritstone ×25</li><li>Sync Stone (Unique) ×5</li><li>Wrath Materials Selection Chest ×1</li><li>Rare Theostone Selection Chest ×1</li><li>Key: Hidden Cube ×5</li><li>Growth Pet Chest ×20</li><li>Ascension Binding Chest ×20</li><li>Skin Chest (10 times) ×10</li></ul>'
         + '<div class="ag-tools">'
-        + '<a class="ag-tool-link" href="/aion-2/daily-tracker/"><strong>AION 2 Daily &amp; Weekly Tracker →</strong><span>Live 07:00 UTC daily &amp; Wednesday weekly reset timers + Nov 25 Daily Dungeon checklist.</span></a>'
+        + '<a class="ag-tool-link" href="/aion-2/daily-tracker/"><strong>AION 2 Daily &amp; Weekly Tracker →</strong><span>Updated for Season 2 (Dec 16): live 07:00 UTC daily &amp; Wednesday weekly reset timers + S2 milestones.</span></a>'
         + '<a class="ag-tool-link" href="/aion-2/market-tax-calculator/"><strong>World Market 20% Tax Calculator →</strong><span>Calculate exact 20% World Market / Exchange fees, net Kinah payout &amp; flip profit margins.</span></a>'
         + '</div></section>'
 
@@ -206,7 +212,7 @@ def build_en():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-15",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-16",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
@@ -231,7 +237,7 @@ def build_ru():
     canon = "/ru/aion-2/season-2-guide/"
     alt = {"en": "/aion-2/season-2-guide/", "ru": "/ru/aion-2/season-2-guide/"}
     title = "Гайд по 2 сезону AION 2 (16 декабря 2026): класс Brawler, дорожная карта, подготовка и обновления KR/TW — BuffForge"
-    desc = "2 сезон AION 2 Global стартует 16 декабря 2026 и ещё не начался. Brawler, Cradle of Nihility и Scales — 16 декабря. Dying Dramata's Nest — 23 декабря. Middle Abyss и Outland — 30 декабря."
+    desc = "2 сезон AION 2 Global стартует 16 декабря 2026: класс Brawler, 5-й бесплатный слот, Cradle of Nihility, Submerged Life Temple, вход по Combat Power и слот Scales. Dying Dramata's Nest — 23 декабря; Middle Abyss — 30 декабря."
 
     checks = [
         ("c1", "Потратьте Oath Coins и Daeva Pass Shop Coins до 16 декабря. Монеты 2 сезона действуют до 10 марта 2027."),
@@ -247,9 +253,9 @@ def build_ru():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("ru", [("AION 2", "/ru/aion-2/"), ("Гайд по 2 сезону (16 дек 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">ОФИЦИАЛЬНОЕ ПРЕВЬЮ · СТАРТ 16 ДЕК 2026</span><span class="ag-pill date">Проверено 15 дек 2026 · Старт завтра</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">2 СЕЗОН · СТАРТ 16 ДЕК 2026</span><span class="ag-pill date">Обновлено 16 дек 2026 · День запуска</span></div>'
         + '<h1>Гайд по 2 сезону AION 2: дата выхода, класс Brawler, как подготовиться и обновления KR/TW</h1>'
-        + f'<p class="lede">2 сезон ещё не начался. В <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a> NCSoft пишет: <strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после техработ. Точный час старта не опубликован. Ниже — что переносится, даты с декабря по февраль, класс Brawler и зимний трек KR/TW. NCSoft может изменить это превью.</p>'
+        + f'<p class="lede"><strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после техработ (<a href="{NC_S2}" target="_blank" rel="noopener noreferrer">официальное превью NCSoft</a>). Точный час старта не опубликован. Ниже — что переносится, даты с декабря по февраль, класс Brawler и зимний трек KR/TW. NCSoft может изменить это превью.</p>'
         + '<div class="ag-cd-box"><span>Отсчёт до опубликованного дедлайна: 16 декабря 2026, 10:00 МСК (15 декабря, 23:00 PST). Это не подтверждённый час старта.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
         + f'<div class="ag-signals"><a class="ag-sig" href="{NC_S2}" target="_blank" rel="noopener noreferrer">Превью 2 сезона от 11 дек ↗</a>'
         + f'<a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Анонс Season 2 в Steam ↗</a>'
@@ -292,7 +298,7 @@ def build_ru():
         + '<p>Вводится в игре с 11 декабря до техработ 10 марта 2027. Все награды привязаны:</p>'
         + '<ul><li>Abyssal Forge Reward Voucher ×1</li><li>Resurrection Spiritstone ×25</li><li>Sync Stone (Unique) ×5</li><li>Wrath Materials Selection Chest ×1</li><li>Rare Theostone Selection Chest ×1</li><li>Key: Hidden Cube ×5</li><li>Growth Pet Chest ×20</li><li>Ascension Binding Chest ×20</li><li>Skin Chest (10 times) ×10</li></ul>'
         + '<div class="ag-tools">'
-        + '<a class="ag-tool-link" href="/ru/aion-2/daily-tracker/"><strong>Трекер сбросов AION 2 →</strong><span>Живые таймеры сброса в 10:00 МСК и в среду + новый Daily Dungeon от 25 ноября.</span></a>'
+        + '<a class="ag-tool-link" href="/ru/aion-2/daily-tracker/"><strong>Трекер сбросов AION 2 →</strong><span>Обновлено под 2 сезон (16 дек): живые таймеры сброса в 10:00 МСК и в среду + вехи Season 2.</span></a>'
         + '<a class="ag-tool-link" href="/ru/aion-2/market-tax-calculator/"><strong>Калькулятор налога 20% рынка →</strong><span>Точный расчёт комиссии World Market / Exchange, чистой выручки и цены безубыточности.</span></a>'
         + '</div></section>'
 
@@ -326,7 +332,7 @@ def build_ru():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-15",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-16",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
