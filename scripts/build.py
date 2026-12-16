@@ -2074,6 +2074,7 @@ def tool_by_id(tool_id):
 
 
 HUB_GUIDE_COVERS = {
+    "silver-palace-pc-fps-stutter-guide": "/assets/silver-palace/keyart-launch.webp",
     "poe2-1-0-full-release-guide": "/assets/games/path-of-exile-2-wide.jpg",
     "gta-6-ps5-frame-interpolation": "/assets/games/gta-6-wide.jpg",
     "rob-run-kak-ubrat-lagi": "/assets/rob-run/lag-hero.webp",
@@ -3029,9 +3030,9 @@ CHANGELOG_ENTRIES = [
     {
         "date": "2026-12-16",
         "game": "Silver Palace",
-        "en": ("New Game Hub: Silver Palace 1.0 (Gacha Pity Calculator + All 36 Safe Codes Finder)",
+        "en": ("New Game Hub: Silver Palace 1.0 (Gacha Calculator, 36 Safe Codes & PC FPS Guide)",
                "Launched the Silver Palace hub (EN + RU) with official Elementa Games launch artwork, a confirmed hard-pity calculator for all 5 banners (100 Limited Character / 80 Motive & Standard / 50 Debut), and a searchable district-by-district database of all 36 Challenger's Lockbox, Sewer, Quest, and Note safe codes."),
-        "ru": ("Новый раздел: Silver Palace 1.0 (калькулятор гаранта + все 36 кодов сейфов)",
+        "ru": ("Новый раздел: Silver Palace 1.0 (гарант, все 36 сейфов и гайд по FPS на ПК)",
                "Запустили игровой хаб Silver Palace (EN + RU) с официальным артом Elementa Games, калькулятором жёсткого гаранта для всех 5 баннеров (100 персонаж / 80 мотив и стандарт / 50 новичок) и базой всех 36 кодов сейфов с фильтром по районам и локальным трекером."),
         "url_en": "/silver-palace/",
         "url_ru": "/ru/silver-palace/",
