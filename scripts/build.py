@@ -193,13 +193,13 @@ ARROW_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
              'stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 
 GAME_CLS = {"desktop-pension-squad": "dps", "aion-2": "aion", "gta-6": "gta",
-            "rob-run": "rob", "path-of-exile-2": "poe", "dawn-of-war-4": "poe"}
+            "rob-run": "rob", "path-of-exile-2": "poe", "dawn-of-war-4": "poe", "silver-palace": "aion"}
 FEATURE_ART = {"desktop-pension-squad": DPS_FEATURE, "aion-2": AION_FEATURE,
                "gta-6": GTA_FEATURE, "rob-run": ROB_FEATURE,
-               "path-of-exile-2": POE2_FEATURE, "dawn-of-war-4": POE2_FEATURE}
+               "path-of-exile-2": POE2_FEATURE, "dawn-of-war-4": POE2_FEATURE, "silver-palace": AION_FEATURE}
 COVER_ART = {"desktop-pension-squad": DPS_COVER, "aion-2": AION_COVER,
              "gta-6": GTA_COVER, "rob-run": ROB_COVER,
-             "path-of-exile-2": POE2_COVER, "dawn-of-war-4": POE2_COVER}
+             "path-of-exile-2": POE2_COVER, "dawn-of-war-4": POE2_COVER, "silver-palace": AION_COVER}
 # Publishers already named in the footer. Official art needs a visible credit.
 ART_OWNER = {
     "desktop-pension-squad": "storytaco",
@@ -208,6 +208,7 @@ ART_OWNER = {
     "rob-run": "Kefir",
     "path-of-exile-2": "Grinding Gear Games",
     "dawn-of-war-4": "Games Workshop / Deep Silver",
+    "silver-palace": "Elementa Games",
 }
 GSUB = {
     "desktop-pension-squad": {"en": "Steam — Free to play", "ru": "Steam — бесплатно"},
@@ -216,6 +217,7 @@ GSUB = {
     "rob-run": {"en": "Steam Early Access — free", "ru": "Ранний доступ Steam — бесплатно"},
     "path-of-exile-2": {"en": "Steam — 1.0 live since 11&nbsp;Dec&nbsp;2026", "ru": "Steam — 1.0 вышла 11&nbsp;декабря&nbsp;2026"},
     "dawn-of-war-4": {"en": "Steam — out since 3&nbsp;Dec&nbsp;2026", "ru": "Steam — вышла 3&nbsp;декабря&nbsp;2026"},
+    "silver-palace": {"en": "PC / PS5 / Mobile — out since 14&nbsp;Dec&nbsp;2026", "ru": "ПК / PS5 / Моб. — вышла 14&nbsp;декабря&nbsp;2026"},
 }
 PLANNED_HOME = {
     "desktop-pension-squad": {
@@ -228,6 +230,8 @@ GO_LABELS = {
     "aion-2-daily-tracker": {"en": "Open the tracker", "ru": "Открыть трекер"},
     "gta-6-storage-check": {"en": "Open the checker", "ru": "Открыть проверку"},
     "gta-6-launch-countdown": {"en": "Open the countdown", "ru": "Открыть отсчёт"},
+    "silver-palace-pity-calculator": {"en": "Open pity calculator", "ru": "Открыть калькулятор"},
+    "silver-palace-safe-codes": {"en": "Search 36 safe codes", "ru": "Найти код сейфа"},
 }
 ICONS = {
     "dps-fuse-salvage-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
@@ -250,6 +254,8 @@ ICONS = {
     "poe2-class-selector": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 3.5-5 7-5s6 1.5 7 5"/></svg>',
     "poe2-resistance-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
     "dow4-last-stand-xp-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>',
+    "silver-palace-pity-calculator": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    "silver-palace-safe-codes": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
     "poe2-campaign-checklist": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11l2 2 4-4"/></svg>',
 }
 CHIP_ICONS = [
@@ -375,7 +381,7 @@ def home_page(lang):
         and lang in (g.get("title") or {})
     ]
 
-    preferred_order = ["dawn-of-war-4", "path-of-exile-2", "gta-6", "rob-run", "desktop-pension-squad", "aion-2"]
+    preferred_order = ["silver-palace", "path-of-exile-2", "aion-2", "desktop-pension-squad", "rob-run", "gta-6", "dawn-of-war-4"]
     games_sorted = sorted(
         game_order(lang),
         key=lambda g: preferred_order.index(g["id"]) if g["id"] in preferred_order else 99
@@ -565,7 +571,7 @@ def home_page(lang):
     )
 
     bento_html = (
-        '<section id="bf-recent-bar" class="wrap" style="display:none;margin:18px auto 0"><div style="padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line,#e2e8f0);box-shadow:0 2px 8px rgba(15,23,42,.04);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#e11d48)" id="bf-recent-lbl"></span><div id="bf-recent-links" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><button type="button" id="bf-recent-clear" style="background:none;border:none;color:var(--muted,#64748b);font-size:12px;cursor:pointer;text-decoration:underline"></button></div></section><script>(function(){try{var lang=location.pathname.indexOf("/ru/")===0?"ru":"en";var raw=JSON.parse(localStorage.getItem("bf_recent_tools_v1")||"[]");if(!Array.isArray(raw))return;var items=raw.filter(function(x){return x&&x.l===lang;}).slice(0,4);if(!items.length)return;var bar=document.getElementById("bf-recent-bar"),box=document.getElementById("bf-recent-links"),lbl=document.getElementById("bf-recent-lbl"),clr=document.getElementById("bf-recent-clear");if(!bar||!box)return;lbl.textContent=lang==="ru"?"Недавно открытые:":"Recently used:";clr.textContent=lang==="ru"?"Очистить":"Clear";box.innerHTML=items.map(function(x){return \'<a href="\'+x.p+\'" style="display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#f8fafc;border:1px solid #cbd5e1;font-size:13px;font-weight:600;color:#0f172a;text-decoration:none">\'+x.t+\' \u2192</a>\';}).join("");bar.style.display="block";clr.addEventListener("click",function(){localStorage.removeItem("bf_recent_tools_v1");bar.style.display="none";});}catch(e){}})();</script><section class="v3-bento" id="featured">'
+        '<section id="bf-recent-bar" style="display:none;margin:0 0 20px"><div style="padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line,#e2e8f0);box-shadow:0 2px 8px rgba(15,23,42,.04);display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#e11d48);white-space:nowrap" id="bf-recent-lbl"></span><div id="bf-recent-links" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><button type="button" id="bf-recent-clear" style="flex-shrink:0;background:none;border:none;color:var(--muted,#64748b);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px 2px;white-space:nowrap"></button></div></section><script>(function(){try{var lang=location.pathname.indexOf("/ru/")===0?"ru":"en";var raw=JSON.parse(localStorage.getItem("bf_recent_tools_v1")||"[]");if(!Array.isArray(raw))return;var items=raw.filter(function(x){return x&&x.l===lang;}).slice(0,4);if(!items.length)return;var bar=document.getElementById("bf-recent-bar"),box=document.getElementById("bf-recent-links"),lbl=document.getElementById("bf-recent-lbl"),clr=document.getElementById("bf-recent-clear");if(!bar||!box)return;lbl.textContent=lang==="ru"?"Недавно открытые:":"Recently used:";clr.textContent=lang==="ru"?"Очистить":"Clear";box.innerHTML=items.map(function(x){return \'<a href="\'+x.p+\'" style="display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#f8fafc;border:1px solid #cbd5e1;font-size:13px;font-weight:600;color:#0f172a;text-decoration:none">\'+x.t+\' \u2192</a>\';}).join("");bar.style.display="block";clr.addEventListener("click",function(){localStorage.removeItem("bf_recent_tools_v1");bar.style.display="none";});}catch(e){}})();</script><section class="v3-bento" id="featured">'
         '<article class="v3-card"><div class="v3-card-hd"><h2>%s</h2><span class="sub" id="v3-sidx">01 / 03</span></div>'
         '<div class="v3-spot-media"><img id="v3-simg" src="%s" alt="%s"><span class="v3-spot-tag" id="v3-stag">%s</span>'
         '<span class="v3-img-credit" id="v3-scredit">%s</span>'
@@ -1269,6 +1275,22 @@ HUB_COPY = {
             "tools_h": "Инструменты", "guides_h": "Гайды",
         },
     },
+    "silver-palace": {
+        "en": {
+            "title": "Silver Palace tools and guides — BuffForge",
+            "desc": "Silver Palace 1.0 tools: Gacha & Hard Pity Calculator (100/80 pulls, Reactor Crystals) and All 36 Safe Codes Finder by district with local progress tracking. No login, no ads.",
+            "h1": "Silver Palace tools and guides",
+            "lede": "Silver Palace launched globally on 14 Dec 2026 on PC, PS5, iOS, and Android. Calculate exact pulls and Reactor Crystals for confirmed 100/80 hard pity, or search all 36 Challenger's Lockbox, Sewer, and Quest safe codes across Silvernia.",
+            "tools_h": "Tools", "guides_h": "Guides",
+        },
+        "ru": {
+            "title": "Silver Palace: инструменты и гайды — BuffForge",
+            "desc": "Инструменты для Silver Palace 1.0: калькулятор жёсткого гаранта 100/80 и Кристаллов реактора, а также поиск всех 36 кодов сейфов по районам Сильвернии с трекером прогресса.",
+            "h1": "Инструменты и гайды по Silver Palace",
+            "lede": "Silver Palace вышла глобально 14 декабря 2026 года на ПК, PS5, iOS и Android с полной поддержкой русского языка. Рассчитайте точный остаток Кристаллов реактора до жёсткого гаранта 100/80 или найдите любой из 36 кодов сейфов Сильвернии.",
+            "tools_h": "Инструменты", "guides_h": "Гайды",
+        },
+    },
     "dawn-of-war-4": {
         "en": {
             "title": "Dawn of War IV tools and guides — BuffForge",
@@ -1501,6 +1523,32 @@ HUB_BODY = {
                       ("инструменты и гайды по ROB RUN", "/ru/rob-run/")],
         },
     },
+    "silver-palace": {
+        "en": {
+            "guides_h": "Guides",
+            "guides_note": "More Silver Palace 1.0 guides coming soon.",
+            "faq_h": "Frequently asked questions",
+            "faq": [
+                ("What is the hard pity in Silver Palace 1.0?", "Limited-Time Repertoire guarantees the featured 5★ character within 100 pulls (16,000 Reactor Crystals). Limited-Time Monologue (Motive) and Standard banners guarantee a 5★ within 80 pulls (12,800 Crystals)."),
+                ("How many safe codes are in Silver Palace?", "There are 36 verified safe codes across Silvernia: 26 street Challenger's Lockboxes, 4 in the Toroid Spine Sewers, 4 unmarked Quest safes, and 2 in city notes."),
+                ("Does Silver Palace support Russian?", "Yes — Russian is one of the 12 official launch languages across PC, PS5, iOS, and Android."),
+            ],
+            "other_h": "Other games on BuffForge",
+            "other": [("AION 2 tools and guides", "/aion-2/"), ("Path of Exile 2 tools and guides", "/path-of-exile-2/"), ("Desktop Pension Squad tools", "/desktop-pension-squad/")],
+        },
+        "ru": {
+            "guides_h": "Гайды",
+            "guides_note": "Гайды по Silver Palace 1.0 скоро появятся.",
+            "faq_h": "Частые вопросы",
+            "faq": [
+                ("Какой жёсткий гарант в Silver Palace 1.0?", "Временный репертуар гарантирует лимитного 5★ персонажа за 100 круток (16 000 Кристаллов реактора), а Временный монолог (Мотив) и стандартные баннеры — за 80 круток (12 800 кристаллов)."),
+                ("Сколько всего кодов сейфов в Silver Palace?", "На релизе 1.0 проверено 36 кодов: 26 Ящиков испытателя на улицах города, 4 сейфа в канализации Центрального тороида, 4 квестовых сейфа и 2 кода из записок."),
+                ("Есть ли в Silver Palace русский язык?", "Да, русский входит в 12 официальных языков глобального релиза на ПК, PS5, iOS и Android."),
+            ],
+            "other_h": "Другие игры на BuffForge",
+            "other": [("Инструменты и гайды AION 2", "/ru/aion-2/"), ("Инструменты и гайды Path of Exile 2", "/ru/path-of-exile-2/"), ("Инструменты Desktop Pension Squad", "/ru/desktop-pension-squad/")],
+        },
+    },
     "dawn-of-war-4": {
         "en": {
             "guides_h": "Guides",
@@ -1688,6 +1736,20 @@ HUB_HERO = {
             "h2": "Хаб Path of Exile 2 1.0 — всё в одном месте.",
             "para": "Информация о вышедшей 1.0, подборщик всех 10 классов, калькулятор сопротивлений и чек-лист из 25 наград. Сверка 12 декабря 2026.",
             "wm": "wm-poe",
+        },
+    },
+    "silver-palace": {
+        "en": {
+            "pill": "GAME HUB · LAUNCHED DEC 14",
+            "h2": "Your Silver Palace 1.0 pity &amp; Silvernia safe toolkit.",
+            "para": "Confirmed 100/80 hard-pity &amp; Reactor Crystals calculator for all five banners plus a searchable database of all 36 Challenger's Lockbox, Sewer, and Quest safe codes.",
+            "wm": "wm-aion",
+        },
+        "ru": {
+            "pill": "ИГРОВОЙ ХАБ · РЕЛИЗ 14 ДЕК",
+            "h2": "Инструменты для Silver Palace 1.0: гарант и все 36 сейфов.",
+            "para": "Калькулятор жёсткого гаранта 100/80 и Кристаллов реактора по всем 5 баннерам, а также быстрый поиск всех 36 кодов сейфов Сильвернии по районам.",
+            "wm": "wm-aion",
         },
     },
     "dawn-of-war-4": {
@@ -1945,6 +2007,34 @@ HUB_PREVIEW = {
             "hint": "Попробуйте «отсчёт», «класс», «сопротивления» или «чек-лист».",
         },
     },
+    "silver-palace": {
+        "en": {
+            "side_h": "Two launch essentials. Zero invented soft-pity guesses.",
+            "bullets": [
+                ("100 / 80 Hard Pity Math", "Exact pulls and Reactor Crystals across all 5 launch 1.0 banners (Limited Character, Motive, Standard, Debut)."),
+                ("All 36 Safe Codes Verified", "Filter every street lockbox, Toroid Spine Sewer safe, Quest safe, and note code with 1-click copy."),
+                ("Local Progress Saving", "Check off opened safes and save your banner pity counts privately in your browser."),
+            ],
+            "widget_title": "Silver Palace 1.0 Pity &amp; Safes",
+            "widget_small": "100/80 hard pity · 36 verified safe codes",
+            "cta": "Open Pity Calculator",
+            "cta_tool": "silver-palace-pity-calculator",
+            "hint": "Try “pity”, “100”, “safe”, “0004” or “sewers”.",
+        },
+        "ru": {
+            "side_h": "Два главных инструмента релиза. Без выдуманного софт-пити.",
+            "bullets": [
+                ("Точный жёсткий гарант 100 / 80", "Расчёт круток и Кристаллов реактора для всех 5 баннеров 1.0 (Репертуар, Монолог, Стандарт, Новичок)."),
+                ("Все 36 кодов сейфов Сильвернии", "Поиск по районам, канализации, квестам и запискам с копированием пароля в 1 клик."),
+                ("Локальный трекер прогресса", "Отмечайте открытые сейфы и сохраняйте счётчик круток прямо в браузере."),
+            ],
+            "widget_title": "Гарант 100/80 и все 36 сейфов",
+            "widget_small": "Релиз 1.0 · EN + RU база данных",
+            "cta": "Открыть калькулятор гаранта",
+            "cta_tool": "silver-palace-pity-calculator",
+            "hint": "Попробуйте «гарант», «сейфы», «0004» или «канализация».",
+        },
+    },
     "dawn-of-war-4": {
         "en": {
             "side_h": "One mode. Every level threshold checked.",
@@ -1984,6 +2074,7 @@ def tool_by_id(tool_id):
 
 
 HUB_GUIDE_COVERS = {
+    "silver-palace-pc-fps-stutter-guide": "/assets/silver-palace/keyart-launch.webp",
     "poe2-1-0-full-release-guide": "/assets/games/path-of-exile-2-wide.jpg",
     "gta-6-ps5-frame-interpolation": "/assets/games/gta-6-wide.jpg",
     "rob-run-kak-ubrat-lagi": "/assets/rob-run/lag-hero.webp",
@@ -2433,7 +2524,7 @@ def hub_js(game_id, lang):
                            "released": pv["released"]},
                           ensure_ascii=False)
         js += HUB_WIDGET_POE2.replace("__WIDGET_STR__", wstr)
-    elif game_id == "dawn-of-war-4":
+    elif game_id in ("dawn-of-war-4", "silver-palace"):
         pass
     else:
         wstr = json.dumps({"leftoverOne": pv["leftover_one"],
@@ -2511,7 +2602,7 @@ def hub_page(game_id, lang):
     cover_img = "/assets/games/%s-wide.jpg" % game["slug"]
     thumb_img = "/assets/games/%s-cover.jpg" % game["slug"]
     prefix = "" if lang == "en" else "/ru"
-    sw_order = [("dawn-of-war-4", "Dawn of War IV"), ("path-of-exile-2", "Path of Exile 2"), ("gta-6", "GTA 6"), ("rob-run", "ROB RUN"), ("desktop-pension-squad", "DPS"), ("aion-2", "AION 2")]
+    sw_order = [("silver-palace", "Silver Palace"), ("path-of-exile-2", "Path of Exile 2"), ("aion-2", "AION 2"), ("desktop-pension-squad", "DPS"), ("rob-run", "ROB RUN"), ("gta-6", "GTA 6"), ("dawn-of-war-4", "Dawn of War IV")]
     gtabs = "".join(
         '<a class="v3-gtab%s" href="%s/%s/"><img src="/assets/games/%s-cover.jpg" alt="">%s</a>'
         % (" active" if gid == game_id else "", prefix, gid, gid, lbl)
@@ -2595,6 +2686,23 @@ def hub_page(game_id, lang):
         widget = preview_widget_rob(lang, ui, pv)
     elif game_id == "path-of-exile-2":
         widget = preview_widget_poe2(lang, ui, pv)
+    elif game_id == "silver-palace":
+        _t = tool_by_id(pv["cta_tool"])
+        _t2 = tool_by_id("silver-palace-safe-codes")
+        widget = (
+            '<div class="hub-calc"><div class="hub-calc-head">'
+            '<div class="hub-calc-icon" aria-hidden="true">%s</div>'
+            '<div><h3>%s</h3><small>%s</small></div></div>'
+            '<div class="countdown-big">100 / 80 · 36</div>'
+            '<p class="hub-note">%s</p>'
+            '<p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">'
+            '<a class="btn btn-primary" href="%s">%s %s</a>'
+            '<a class="btn btn-secondary" href="%s">%s</a></p></div>'
+            % (ICONS["silver-palace-pity-calculator"], pv["widget_title"], pv["widget_small"],
+               "Hard pity: 100 Character / 80 Motive · All 36 Safe Codes indexed" if lang == "en" else "Жёсткий гарант: 100 персонаж / 80 мотив · Все 36 кодов сейфов",
+               tool_url(lang, _t), pv["cta"], ARROW_SVG,
+               tool_url(lang, _t2), "All 36 Safe Codes" if lang == "en" else "Все 36 кодов сейфов")
+        )
     elif game_id == "dawn-of-war-4":
         _t = tool_by_id(pv["cta_tool"])
         widget = (
@@ -2825,7 +2933,7 @@ def not_found_entries(lang):
         {"name": c["about_name"], "type": c["about_type"], "href": "/%sabout/" % prefix,
          "key": c["about_key"]},
     ]
-    for gid in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"):
+    for gid in ("silver-palace", "desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"):
         live = [t for t in tools_for(gid) if t["status"] == "live"]
         entries.append({
             "name": HUB_COPY[gid][lang]["h1"], "type": c["hub_type"],
@@ -2919,6 +3027,16 @@ def not_found_page(lang="en"):
 # ---------------------------------------------------------------- sitemap / robots / headers
 
 CHANGELOG_ENTRIES = [
+    {
+        "date": "2026-12-16",
+        "game": "Silver Palace",
+        "en": ("New Game Hub: Silver Palace 1.0 (Gacha Calculator, 36 Safe Codes & PC FPS Guide)",
+               "Launched the Silver Palace hub (EN + RU) with official Elementa Games launch artwork, a confirmed hard-pity calculator for all 5 banners (100 Limited Character / 80 Motive & Standard / 50 Debut), and a searchable district-by-district database of all 36 Challenger's Lockbox, Sewer, Quest, and Note safe codes."),
+        "ru": ("Новый раздел: Silver Palace 1.0 (гарант, все 36 сейфов и гайд по FPS на ПК)",
+               "Запустили игровой хаб Silver Palace (EN + RU) с официальным артом Elementa Games, калькулятором жёсткого гаранта для всех 5 баннеров (100 персонаж / 80 мотив и стандарт / 50 новичок) и базой всех 36 кодов сейфов с фильтром по районам и локальным трекером."),
+        "url_en": "/silver-palace/",
+        "url_ru": "/ru/silver-palace/",
+    },
     {
         "date": "2026-12-16",
         "game": "Multi-game",
@@ -3149,7 +3267,7 @@ def main():
     write("ru/about/index.html", about_page("ru"))
     write("changelog/index.html", changelog_page("en"))
     write("ru/changelog/index.html", changelog_page("ru"))
-    for gid in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"):
+    for gid in ("silver-palace", "desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"):
         write("%s/index.html" % gid, hub_page(gid, "en"))
         write("ru/%s/index.html" % gid, hub_page(gid, "ru"))
     write("404.html", not_found_page("en"))
