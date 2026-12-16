@@ -192,7 +192,7 @@ def head(lang, title, desc, canon_path=None, alternates=None, jsonld=None, noind
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<link rel="stylesheet" href="/assets/fonts.css">',
-        '<link rel="stylesheet" href="/assets/site.css?v=de61a6b">',
+        '<link rel="stylesheet" href="/assets/site.css?v=6e23ad7">',
     ]
     if alternates:
         for hl, p in sorted(alternates.items()):
