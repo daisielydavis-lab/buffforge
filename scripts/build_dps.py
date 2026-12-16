@@ -88,6 +88,9 @@ COPY = {
              "Salvaging converts 1–9 unequipped items into Soul equal to their sell prices. Fusing only wins on raw Soul if expected output sell value exceeds 9× the input sell price. Even when direct salvage pays more Soul, fusing can still be worthwhile when you need the higher-rarity item itself."),
         ],
         "more_h": "More Desktop Pension Squad tools",
+        "more_sr_href": "/desktop-pension-squad/supply-rush-calculator/",
+        "more_sr_t": "Supply Rush Calculator (v1.0.10)",
+        "more_sr_p": "Plan 720 Rush Points cap overflow, Gift Chests (5 pts/run) & Rudy 3,000-pt pet unlock ETA.",
         "more_wiki_href": "/desktop-pension-squad/wiki/",
         "more_wiki_t": "Wiki search",
         "more_wiki_p": "Search characters, skills, gear, and stages across the DPSquad fan wiki extract.",
@@ -210,6 +213,9 @@ COPY = {
              "Разбор превращает 1–9 снятых предметов в Soul по их цене продажи. Слияние выигрывает по Soul только если ожидаемая стоимость выхода выше девяти цен входа. Даже если прямой разбор даёт больше Soul, слияние может быть полезно ради самого предмета более высокой редкости."),
         ],
         "more_h": "Другие инструменты по Desktop Pension Squad",
+        "more_sr_href": "/ru/desktop-pension-squad/supply-rush-calculator/",
+        "more_sr_t": "Калькулятор Supply Rush (v1.0.10)",
+        "more_sr_p": "Расчёт капа 720 Rush Points, подарочных сундуков (5 очк./забег) и срока открытия питомца Rudy.",
         "more_wiki_href": "/ru/desktop-pension-squad/wiki/",
         "more_wiki_t": "Поиск по вики",
         "more_wiki_p": "Персонажи, навыки, снаряжение и этапы из выгрузки фанатской вики DPSquad.",
@@ -762,6 +768,7 @@ def dps_page(lang):
         )
         + '<section class="faq" id="faq" style="padding-top:0"><p class="sec-label">%s</p><h2>%s</h2>%s</section>' % (c["faq_kicker"], c["faq_h"], faq_html)
         + '<section class="related"><h2>%s</h2><div class="related-grid">' % c["more_h"]
+        + '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (c["more_sr_href"], c["more_sr_t"], c["more_sr_p"])
         + '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (c["more_wiki_href"], c["more_wiki_t"], c["more_wiki_p"])
         + '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (c["more_hub_href"], c["more_hub_t"], c["more_hub_p"])
         + '</div></section>'

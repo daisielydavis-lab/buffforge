@@ -33,6 +33,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shell import BASE, breadcrumb_jsonld, crumbs_html, page  # noqa: E402
 
+NEWS_DEC9 = "https://store.steampowered.com/news/app/4262460/view/712293302073822080"
 NEWS_EU = "https://store.steampowered.com/news/app/4262460/view/717921532895036325"
 NEWS_FAQ = "https://store.steampowered.com/news/app/4262460/view/717921532895036113"
 NEWS_SCHED = "https://store.steampowered.com/news/app/4262460/view/712291399099220569"
@@ -666,7 +667,17 @@ def render(lang):
         _a(HC_ERR[lang], "error codes" if lang == "en" else "коды ошибок"),
         _a(HC_COMM[lang], "communities" if lang == "en" else "сообщества"),
     ]
-    hand = (
+    dec9_box = (
+        '<article class="note-box"><h3>%s</h3><p>%s</p><p>%s</p></article>'
+        % (
+            ("Dec 9, 2026 Experimental Update · Temporary Solo Mode" if lang == "en"
+             else "Экспериментальное обновление от 9 декабря 2026 · Временный соло-режим"),
+            ("Kefir added a temporary Solo mode in the city that players in a party cannot join. Earlier in December (Dec 1), separate restricted servers launched requiring either 500+ years of jail time or $17.99 in purchases plus TPM 2.0 and Secure Boot." if lang == "en"
+             else "Kefir добавил в город временный соло-режим (Solo mode), в который нельзя войти в составе отряда. Ранее (1 декабря) открылись отдельные ограниченные серверы с допуском от 500 лет срока или $17.99 покупок, плюс TPM 2.0 и Secure Boot."),
+            _a(NEWS_DEC9, "Open the Dec 2026 Steam update notes" if lang == "en" else "Открыть заметки об обновлении в Steam (дек 2026)")
+        )
+    )
+    hand = dec9_box + (
         '<article class="note-box"><h3>%s</h3><p>%s</p><p>%s</p><p>%s</p></article>'
         % (c["eu_name"], c["eu_ann"], c["us_ann"], _a(NEWS_EU, c["open_ann"]))
     )
