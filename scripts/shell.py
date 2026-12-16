@@ -69,6 +69,15 @@ GAMES = {
             "ru": "Warhammer 40,000: Dawn of War IV — товарный знак Games Workshop / KING Art Games / Deep Silver.",
         },
     },
+    "silver-palace": {
+        "name": "Silver Palace",
+        "short": "Silver Palace",
+        "hub": {"en": "/silver-palace/", "ru": "/ru/silver-palace/"},
+        "tm": {
+            "en": "Silver Palace is developed and published by Elementa Games. Not affiliated with or endorsed by Elementa Games.",
+            "ru": "Silver Palace разработана и издаётся Elementa Games. Сайт не связан с Elementa Games и не одобрен ею.",
+        },
+    },
 }
 
 ANVIL_SVG = (
@@ -259,11 +268,12 @@ def header_html(lang, current_path, switch_path):
         "rob-run": "rob",
         "path-of-exile-2": "poe",
         "dawn-of-war-4": "poe",
+        "silver-palace": "aion",
     }
     games_links = "".join(
         '<a href="%s"><span class="dot dot-%s"></span>%s</a>'
         % (GAMES[g]["hub"][lang], dots[g], GAMES[g]["name"])
-        for g in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"))
+        for g in ("silver-palace", "desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"))
     en_href = current_path if lang == "en" else switch_path
     ru_href = switch_path if lang == "en" else current_path
     return (
@@ -313,7 +323,7 @@ def footer_html(lang, games, current_path=None, switch_path=None):
     ru_href = switch_path if lang == "en" else current_path
     game_links = "".join(
         '<a href="%s">%s</a>' % (GAMES[g]["hub"][lang], GAMES[g]["name"])
-        for g in ("desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"))
+        for g in ("silver-palace", "desktop-pension-squad", "aion-2", "gta-6", "rob-run", "path-of-exile-2", "dawn-of-war-4"))
     if lang == "en":
         lang_items = ('<a href="%s" class="current" aria-current="true">English</a>'
                       '<a href="%s">Русская версия</a>' % (en_href, ru_href))
