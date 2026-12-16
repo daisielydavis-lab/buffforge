@@ -2480,8 +2480,8 @@ section h2:not(:first-child) {
 }
 .v3-mq-card:hover { transform: translateY(-3px); border-color: var(--coral); box-shadow: var(--shadow); }
 .v3-mq-card img { width: 100%; height: 112px; object-fit: cover; display: block; }
-.v3-mq-b { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.v3-mq-b strong { font-size: 14px; color: var(--ink); }
+.v3-mq-b { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v3-mq-b strong { font-size: 14px; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v3-mq-b span {
   font-family: var(--mono);
   font-size: 11px;
@@ -2490,6 +2490,8 @@ section h2:not(:first-child) {
   background: var(--coral-soft);
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ===== Tracker.gg 3-Column Bento Dashboard ===== */
