@@ -116,7 +116,7 @@ def build_en():
     canon = "/aion-2/season-2-guide/"
     alt = {"en": "/aion-2/season-2-guide/", "ru": "/ru/aion-2/season-2-guide/"}
     title = "AION 2 Season 2 Guide (Dec 16): Brawler & Roadmap — BuffForge"
-    desc = "AION 2 Global Season 2 launches Dec 16, 2026: Brawler, 5th free character slot, Cradle of Nihility, Submerged Life Temple, Combat Power entry, and Scales. Dramata's Nest Dec 23; Middle Abyss Dec 30."
+    desc = "AION 2 Season 2 is live (Dec 16, 34.9 GB patch): Brawler, 5th free slot, new dungeons, Dec 17 known issues, and Dec 23–30 roadmap."
 
     checks = [
         ("c1", "Spend Oath Coins and Daeva Pass Shop Coins before December 16. Season 2 coins stay usable until March 10, 2027."),
@@ -236,8 +236,8 @@ def build_en():
 def build_ru():
     canon = "/ru/aion-2/season-2-guide/"
     alt = {"en": "/aion-2/season-2-guide/", "ru": "/ru/aion-2/season-2-guide/"}
-    title = "Гайд по 2 сезону AION 2 (16 декабря 2026): класс Brawler, дорожная карта, подготовка и обновления KR/TW — BuffForge"
-    desc = "2 сезон AION 2 Global стартует 16 декабря 2026: класс Brawler, 5-й бесплатный слот, Cradle of Nihility, Submerged Life Temple, вход по Combat Power и слот Scales. Dying Dramata's Nest — 23 декабря; Middle Abyss — 30 декабря."
+    title = "Гайд по 2 сезону AION 2: Brawler и дорожная карта | BuffForge"
+    desc = "2 сезон AION 2 запущен 16 декабря (патч 34,9 ГБ): Brawler, 5-й слот, подземелья, известные баги на 17 декабря и план на 23–30 дек."
 
     checks = [
         ("c1", "Потратьте Oath Coins и Daeva Pass Shop Coins до 16 декабря. Монеты 2 сезона действуют до 10 марта 2027."),

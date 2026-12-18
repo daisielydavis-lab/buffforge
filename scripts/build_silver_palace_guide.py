@@ -95,7 +95,7 @@ SCRIPT = """<script>
 def build_en():
     canon = "/silver-palace/pc-fps-stutter-guide/"
     alt = {"en": canon, "ru": "/ru/silver-palace/pc-fps-stutter-guide/"}
-    title = "Silver Palace PC FPS Drops & Stutter Fix: Benchmarks & Settings — BuffForge"
+    title = "Silver Palace PC FPS & Stutter Fix (Benchmarks) | BuffForge"
     desc = "Fix Silver Palace PC FPS drops, Silvernia city CPU stutter, flying mount frame dips (30–45 FPS), and post-patch shader hitches using real Dec 14–16 hardware reports."
 
     checks = [
@@ -255,7 +255,7 @@ def build_en():
 def build_ru():
     canon = "/ru/silver-palace/pc-fps-stutter-guide/"
     alt = {"en": "/silver-palace/pc-fps-stutter-guide/", "ru": canon}
-    title = "Silver Palace на ПК: как убрать фризы и падения FPS — настройки и тесты — BuffForge"
+    title = "Silver Palace: фризы и падения FPS на ПК | BuffForge"
     desc = "Реальные тесты ПК в Silver Palace (14–16 дек 2026): почему падает FPS в Сильвернии и на летающем маунте (30–45 FPS), фризы после патча и оптимальные настройки графики."
 
     checks = [

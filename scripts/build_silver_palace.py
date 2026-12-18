@@ -256,7 +256,7 @@ COMMON_STYLE = """<style>
 # ---------------------------------------------------------------------------
 PITY_COPY = {
     "en": {
-        "title": "Silver Palace Gacha & Pity Calculator (100 / 80 Hard Pity + 146 Free Pulls) — BuffForge",
+        "title": "Silver Palace Pity Calculator (100 / 80 Hard Pity) | BuffForge",
         "desc": "Calculate exact pulls and Reactor Crystals for Silver Palace 1.0 hard pity (100 Limited Character, 80 Motive/Standard, 50 Debut), add unclaimed 146 launch free pulls, and check Cinderella / Red Rose banner carry-over rules.",
         "crumb": "Gacha & Pity Calculator",
         "pill1": "LAUNCH 1.0 RULES · HARD PITY ONLY",
@@ -345,7 +345,7 @@ PITY_COPY = {
         },
     },
     "ru": {
-        "title": "Калькулятор гаранта и круток Silver Palace (100 / 80 + 146 бесплатных круток) — BuffForge",
+        "title": "Калькулятор гаранта Silver Palace (100 / 80) | BuffForge",
         "desc": "Точный калькулятор круток и Кристаллов реактора до жёсткого гаранта Silver Palace 1.0 (100 персонаж, 80 мотив/стандарт, 50 новичок), разбор 146 стартовых круток и расписание баннеров Золушки и Красной Розы.",
         "crumb": "Калькулятор гаранта и круток",
         "pill1": "ПРАВИЛА РЕЛИЗА 1.0 · ТОЛЬКО ЖЁСТКИЙ ГАРАНТ",
@@ -682,7 +682,7 @@ def build_pity(lang):
 # ---------------------------------------------------------------------------
 SAFE_COPY = {
     "en": {
-        "title": "Silver Palace Safe Codes Finder: All 36 Lockbox, Sewer & Quest Codes — BuffForge",
+        "title": "Silver Palace Safe Codes (All 36 Locations) | BuffForge",
         "desc": "All 36 Silver Palace safe codes by district (Morgue Street, Four Crowns Street, Dayfair Way, Sewers, Quest & Note safes) with 1-click copy, traversal requirements, riddle solutions, and local exploration checklist.",
         "crumb": "Safe Codes Finder (All 36)",
         "pill1": "ALL 36 SAFE CODES · VERIFIED 1.0",
@@ -778,7 +778,7 @@ SAFE_COPY = {
         ],
     },
     "ru": {
-        "title": "Все 36 кодов сейфов Silver Palace: районы, канализация и решения — BuffForge",
+        "title": "Все 36 кодов сейфов Silver Palace по районам | BuffForge",
         "desc": "Полная база всех 36 кодов сейфов (Ящиков испытателя) в Silver Palace 1.0: Улица Морга, Четыре короны, Dayfair Way, канализация и квесты. Копирование в 1 клик, требования по доступу и разбор сложных загадок.",
         "crumb": "Коды сейфов (все 36)",
         "pill1": "ВСЕ 36 КОДОВ СЕЙФОВ · РЕЛИЗ 1.0",

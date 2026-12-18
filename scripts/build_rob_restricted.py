@@ -391,7 +391,7 @@ def build_en():
 def build_ru():
     canon = "/ru/rob-run/restricted-servers/"
     alt = {"en": "/rob-run/restricted-servers/", "ru": "/ru/rob-run/restricted-servers/"}
-    title = "Ограниченные серверы ROB RUN: требования и как зайти (500 лет, $17.99, TPM 2.0) — BuffForge"
+    title = "Ограниченные серверы ROB RUN: условия входа | BuffForge"
     desc = "Как зайти на ограниченные серверы (Restricted Servers) в ROB RUN: проверьте требования по сроку 500 лет или покупкам от $17.99, а также статус TPM 2.0 и Secure Boot."
 
     checker_html = (
