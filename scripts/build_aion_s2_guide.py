@@ -91,7 +91,7 @@ SCRIPT = """<script>
     var el=document.getElementById('ag-s2-cd');
     if(el){
       if(d<=0){
-        el.textContent=document.documentElement.lang==='ru'?'Дедлайн 1 сезона пройден · Старт 16 дек':'Season 1 Cutoff Reached · Launch Day (Dec 16)';
+        el.textContent=document.documentElement.lang==='ru'?'2 сезон уже запущен (16 дек 2026)':'Season 2 is LIVE (Launched Dec 16, 2026)';
       }else{
         el.textContent=Math.floor(d/86400000)+'d '+pad(Math.floor((d%86400000)/3600000))+'h '+pad(Math.floor((d%3600000)/60000))+'m '+pad(Math.floor((d%60000)/1000))+'s';
       }
@@ -132,9 +132,9 @@ def build_en():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("en", [("AION 2", "/aion-2/"), ("Season 2 Guide (Dec 16, 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">SEASON 2 LAUNCH · DEC 16, 2026</span><span class="ag-pill date">Updated Dec 16, 2026 · Launch Day</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">SEASON 2 LIVE · LAUNCHED DEC 16</span><span class="ag-pill date">Updated Dec 17, 2026 · Patch 34.9 GB + Known Issues</span></div>'
         + '<h1>AION 2 Season 2 Complete Guide: Release Date, Brawler, How to Prepare &amp; KR/TW Winter Update</h1>'
-        + f'<p class="lede"><strong>AION 2 Global Season 2 launches Wednesday, December 16, 2026</strong> after maintenance (<a href="{NC_S2}" target="_blank" rel="noopener noreferrer">NCSoft Season 2 Preview</a>). NCSoft has not published an exact start hour. This page follows that preview: what carries over, the December-to-February dates, Brawler, and the KR/TW winter track. NCSoft says the preview can still change.</p>'
+        + f'<p class="lede"><strong>AION 2 Global Season 2 is live</strong> (launched Dec 16 with a 34.9 GB patch; brief Dec 17 emergency maintenance completed with mail compensation) (<a href="{NC_S2}" target="_blank" rel="noopener noreferrer">NCSoft Season 2 Preview</a>). NCSoft has not published an exact start hour. This page follows that preview: what carries over, the December-to-February dates, Brawler, and the KR/TW winter track. NCSoft says the preview can still change.</p>'
         + '<div class="ag-cd-box"><span>Countdown to the published cutoff: Dec 15, 2026, 11:00 PM PST (Dec 16, 07:00 UTC). Not a confirmed start hour.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
         + f'<div class="ag-signals"><a class="ag-sig" href="{NC_S2}" target="_blank" rel="noopener noreferrer">Dec 11 Season 2 Preview ↗</a>'
         + f'<a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Official Steam Roadmap ↗</a>'
@@ -150,7 +150,7 @@ def build_en():
 
         + '<section class="ag-sec" id="when"><h2>1. When Does AION 2 Season 2 Launch?</h2>'
         + f'<p>The December 16 date was set in the <a href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">November 23 Steam roadmap</a> and the <a href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct briefing</a>, then spelled out in the <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">December 11 preview</a>. <strong>AION 2 Global Season 2 starts Wednesday, December 16, 2026</strong> after maintenance. The published cutoff is December 15, 2026, 11:00 PM PST (December 16, 07:00 UTC). That clock is the cutoff, not a confirmed season start hour. The countdown above uses it.</p>'
-        + '<div class="ag-video"><iframe src="https://www.youtube.com/embed/aY4wguoKvX4" title="AION 2 Tico Direct - What\'s Changing and What\'s Next" loading="lazy" allowfullscreen></iframe></div>'
+        + '<div style="background:#FFF1F2;border:1px solid rgba(225,29,72,.22);border-left:4px solid #E11D48;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14.5px;line-height:1.6;color:#1E293B"><strong>Live Launch Notes &amp; Dec 17 Known Issues (34.9 GB Patch):</strong> Season 2 went live Dec 16 with <strong>5 equipment/skill presets</strong> (up from 3), the <strong>Snowfield of the Sleeping Storm</strong> CTF battlefield, dynamic exchange price limits, negative-Kinah leaderboard exclusion, Holiday Advent Calendar, and Twitch Drops. Following brief Dec 17 emergency maintenance (check in-game mail for compensation), NCSoft tracks three main issues: (1) <em>Outer Reshanta Commands</em> do not count toward the weekly Abyss command mission; (2) <em>Fire Temple (Conquest) Normal</em> temporarily requires both <strong>80,000 CP and 2,100 Item Level</strong>; (3) players holding <strong>500+ Arcana</strong> cannot transmute until spending some first.</div><div class="ag-video"><iframe src="https://www.youtube.com/embed/aY4wguoKvX4" title="AION 2 Tico Direct - What\'s Changing and What\'s Next" loading="lazy" allowfullscreen></iframe></div>'
         + '</section>'
 
         + '<section class="ag-sec" id="dec-jan"><h2>2. What Is Coming in Global Season 2 (December 2026 – February 2027)</h2>'
@@ -201,7 +201,7 @@ def build_en():
         + '<section class="ag-sec" id="ingame-ui"><h2>Season Missions UI Reference (Official KR Layout)</h2><figure style="margin:12px 0 0;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:12px;overflow:hidden;max-width:860px"><img src="/assets/aion-2/season-missions-kr-ui.webp" alt="Official AION 2 KR Season Missions UI layout showing Abyss, Arena, Transcendence, Nightmare, and Challenge tabs plus Season and Weekly progress rings" width="977" height="545" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:11px 14px;font-size:13px;line-height:1.55;color:#475569"><strong style="display:block;color:#0f172a;margin-bottom:3px">Official KR Season Missions Interface (Categories ①–⑤)</strong>Reference layout from the Korean client showing ① Activity tabs (Abyss, Arena, Transcendence, Nightmare, Challenge) with Season vs. Weekly sub-tabs, ② mission cards, ③ completion rings, ④ weekly point track, and ⑤ Claim All.</figcaption></figure></section>'
         + '<section class="ag-sec ag-faq" id="faq"><h2>6. Frequently Asked Questions</h2>'
         + '<details open><summary>Does Global Season 2 raise the level cap to 55 like Korea?</summary><p>Global stays at level 45 in the December 11 preview. Korea&rsquo;s November 11 level 55 update remains on the KR/TW schedule, about 10.5 months ahead.</p></details>'
-        + '<details><summary>Does Brawler arrive on December 16?</summary><p>The December 11 preview presents Brawler with the December 16 season start, and a fifth free character slot so you can make one without giving up a character. NCSoft has not published an exact unlock hour, and the preview can still change. Season 2 is not live yet.</p></details>'
+        + '<details><summary>Does Brawler arrive on December 16?</summary><p>The December 11 preview presents Brawler with the December 16 season start, and a fifth free character slot so you can make one without giving up a character. NCSoft has not published an exact unlock hour, and the preview can still change. Season 2 launched December 16, 2026 (34.9 GB client patch) and Brawler is live.</p></details>'
         + '<details><summary>What carries over when Season 1 ends?</summary><p>Charged Odyle Energy and dungeon tickets carry over, along with characters, gear, Arcana, wings, and skins. Oath Coins and Daeva Pass Shop Coins reset, so spend them before December 16. Season 2 coins stay usable until March 10, 2027. Items that already have an expiry date still expire on schedule. Unclaimed Daeva Pass rewards arrive by mail in Season 2.</p></details>'
         + '<details><summary>When do Middle Abyss and Abyss Outland open?</summary><p>December 30. On December 16, Abyss Corridor changes: the artifact portals are removed, each faction enters from its own base, and rewards come from chests inside the Corridor. Middle Abyss is a ground layer with no flying (planned entry around 200K). Abyss Outland is a 100-player battle royale. Everyone starts equalized at level 1 with the same stats, it opens to characters level 45 and up, and the schedule comes closer to December 30. Abyss Points for Stigma stay the same, and you can still earn them in PvE. The new Middle Abyss boss is Enraged Guardian Lord Nahma.</p></details>'
         + '</section></main>'
@@ -212,7 +212,7 @@ def build_en():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-16",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-17",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
@@ -253,9 +253,9 @@ def build_ru():
         f'{STYLE}<main id="main" class="ag-wrap">'
         + crumbs_html("ru", [("AION 2", "/ru/aion-2/"), ("Гайд по 2 сезону (16 дек 2026)", None)])
         + '<section class="ag-hero">'
-        + '<div class="ag-meta"><span class="ag-pill">2 СЕЗОН · СТАРТ 16 ДЕК 2026</span><span class="ag-pill date">Обновлено 16 дек 2026 · День запуска</span></div>'
+        + '<div class="ag-meta"><span class="ag-pill">2 СЕЗОН ЗАПУЩЕН · 16 ДЕК 2026</span><span class="ag-pill date">Обновлено 17 дек 2026 · Патч 34,9 ГБ + известные баги</span></div>'
         + '<h1>Гайд по 2 сезону AION 2: дата выхода, класс Brawler, как подготовиться и обновления KR/TW</h1>'
-        + f'<p class="lede"><strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после техработ (<a href="{NC_S2}" target="_blank" rel="noopener noreferrer">официальное превью NCSoft</a>). Точный час старта не опубликован. Ниже — что переносится, даты с декабря по февраль, класс Brawler и зимний трек KR/TW. NCSoft может изменить это превью.</p>'
+        + f'<p class="lede"><strong>2 сезон AION 2 Global уже запущен</strong> (релиз 16 декабря, патч 34,9 ГБ; экстренные техработы 17 декабря завершены, компенсация на почте) (<a href="{NC_S2}" target="_blank" rel="noopener noreferrer">официальное превью NCSoft</a>). Точный час старта не опубликован. Ниже — что переносится, даты с декабря по февраль, класс Brawler и зимний трек KR/TW. NCSoft может изменить это превью.</p>'
         + '<div class="ag-cd-box"><span>Отсчёт до опубликованного дедлайна: 16 декабря 2026, 10:00 МСК (15 декабря, 23:00 PST). Это не подтверждённый час старта.</span><strong id="ag-s2-cd">--d --h --m --s</strong></div>'
         + f'<div class="ag-signals"><a class="ag-sig" href="{NC_S2}" target="_blank" rel="noopener noreferrer">Превью 2 сезона от 11 дек ↗</a>'
         + f'<a class="ag-sig" href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">Анонс Season 2 в Steam ↗</a>'
@@ -270,8 +270,8 @@ def build_ru():
         + '<a href="#faq">6. Частые вопросы</a></div></nav>'
 
         + '<section class="ag-sec" id="when"><h2>1. Когда выходит 2 сезон AION 2 Global?</h2>'
-        + f'<p>Дата 16 декабря была названа в <a href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">анонсе Steam от 23 ноября</a> и на <a href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct</a>, а состав обновления расписан в <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a>. <strong>2 сезон AION 2 Global стартует в среду, 16 декабря 2026 года</strong> после техработ. Опубликованный дедлайн — 15 декабря 2026, 23:00 PST (16 декабря, 10:00 МСК). Это дедлайн, а не подтверждённый час открытия сезона. Отсчёт выше считает до него.</p>'
-        + '<div class="ag-video"><iframe src="https://www.youtube.com/embed/aY4wguoKvX4" title="AION 2 Tico Direct" loading="lazy" allowfullscreen></iframe></div></section>'
+        + f'<p>Дата 16 декабря была названа в <a href="{STEAM_S2}" target="_blank" rel="noopener noreferrer">анонсе Steam от 23 ноября</a> и на <a href="{TICO_YT}" target="_blank" rel="noopener noreferrer">Tico Direct</a>, а состав обновления расписан в <a href="{NC_S2}" target="_blank" rel="noopener noreferrer">превью от 11 декабря</a>. <strong>2 сезон AION 2 Global уже запущен</strong> (релиз 16 декабря, патч 34,9 ГБ; экстренные техработы 17 декабря завершены, компенсация на почте). Опубликованный дедлайн — 15 декабря 2026, 23:00 PST (16 декабря, 10:00 МСК). Это дедлайн, а не подтверждённый час открытия сезона. Отсчёт выше считает до него.</p>'
+        + '<div style="background:#FFF1F2;border:1px solid rgba(225,29,72,.22);border-left:4px solid #E11D48;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14.5px;line-height:1.6;color:#1E293B"><strong>Итоги старта и известные баги на 17 декабря (патч 34,9 ГБ):</strong> 2 сезон открылся 16 декабря: добавили <strong>5 пресетов экипировки/умений</strong> (вместо 3), поле боя <strong>Snowfield of the Sleeping Storm</strong>, динамические лимиты цен на бирже, исключение аккаунтов с отрицательной киной из рейтингов, адвент-календарь и Twitch Drops. После утренних экстренных техработ 17 декабря на почту выслана компенсация. Актуальные баги NCSoft: (1) <em>Outer Reshanta Commands</em> не засчитываются в недельный квест Abyss; (2) <em>Fire Temple (Conquest) Normal</em> временно требует сразу <strong>80 000 CP и 2 100 уровня предметов</strong>; (3) при наличии <strong>более 500 Arcana</strong> трансмутация не срабатывает, пока часть не потратить.</div><div class="ag-video"><iframe src="https://www.youtube.com/embed/aY4wguoKvX4" title="AION 2 Tico Direct" loading="lazy" allowfullscreen></iframe></div></section>'
 
         + '<section class="ag-sec" id="dec-jan"><h2>2. Главные новинки 2 сезона Global (декабрь 2026 — февраль 2027)</h2>'
         + '<div class="ag-cards">'
@@ -321,7 +321,7 @@ def build_ru():
         + '<section class="ag-sec" id="ingame-ui"><h2>Интерфейс сезонных миссий (официальная схема KR)</h2><figure style="margin:12px 0 0;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:12px;overflow:hidden;max-width:860px"><img src="/assets/aion-2/season-missions-kr-ui.webp" alt="Официальная схема интерфейса сезонных миссий AION 2 KR: вкладки Бездны, Арены, Превосходства, Кошмара и Испытаний" width="977" height="545" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:11px 14px;font-size:13px;line-height:1.55;color:#475569"><strong style="display:block;color:#0f172a;margin-bottom:3px">Официальный интерфейс сезонных миссий KR (блоки ①–⑤)</strong>Схема корейского клиента: ① вкладки активностей (Бездна, Арена, Превосходство, Кошмар, Испытания) с переключением Сезон/Неделя, ② карточки задач, ③ кольца прогресса, ④ шкала недельных наград и ⑤ «Забрать всё».</figcaption></figure></section>'
         + '<section class="ag-sec ag-faq" id="faq"><h2>6. Частые вопросы</h2>'
         + '<details open><summary>Поднимут ли кап уровня до 55 на Global во 2 сезоне?</summary><p>В превью от 11 декабря Global остаётся на 45 уровне. Корейское обновление 55 уровня от 11 ноября остаётся в расписании KR/TW, примерно на 10,5 месяцев впереди.</p></details>'
-        + '<details><summary>Brawler выходит 16 декабря?</summary><p>Превью от 11 декабря ставит Brawler на старт сезона 16 декабря и даёт пятый бесплатный слот, чтобы завести его, не расставаясь с персонажем. Точный час открытия NCSoft не публиковала, и превью ещё может измениться. 2 сезон ещё не начался.</p></details>'
+        + '<details><summary>Brawler выходит 16 декабря?</summary><p>Превью от 11 декабря ставит Brawler на старт сезона 16 декабря и даёт пятый бесплатный слот, чтобы завести его, не расставаясь с персонажем. Точный час открытия NCSoft не публиковала, и превью ещё может измениться. 2 сезон стартовал 16 декабря 2026 (патч 34,9 ГБ), класс Brawler уже доступен.</p></details>'
         + '<details><summary>Что переносится в конце 1 сезона?</summary><p>Заряженная Odyle Energy и билеты в подземелья переносятся, как и персонажи, экипировка, Arcana, крылья и облики. Oath Coins и Daeva Pass Shop Coins сбрасываются — потратьте их до 16 декабря. Монеты 2 сезона действуют до 10 марта 2027. Предметы с уже назначенной датой окончания сгорают по расписанию. Незабранные награды пропуска дэва придут почтой во 2 сезоне.</p></details>'
         + '<details><summary>Когда откроются Middle Abyss и Abyss Outland?</summary><p>30 декабря. 16 декабря меняется Abyss Corridor: порталы у артефактов убирают, каждая фракция входит со своей базы, а награды идут из сундуков внутри Corridor. Middle Abyss — наземный слой без полёта (запланированный вход около 200K). Abyss Outland — королевская битва на 100 игроков. Все начинают уравненными на 1 уровне с одинаковыми характеристиками, режим открыт персонажам от 45 уровня, а расписание объявят ближе к 30 декабря. Очки Бездны на стигмы остаются прежними, и их по-прежнему можно получать в PvE. Новый босс Middle Abyss — Enraged Guardian Lord Nahma.</p></details>'
         + '</section></main>'
@@ -332,7 +332,7 @@ def build_ru():
         {
             "@context": "https://schema.org", "@type": "Article",
             "headline": title, "description": desc,
-            "datePublished": "2026-11-29", "dateModified": "2026-12-16",
+            "datePublished": "2026-11-29", "dateModified": "2026-12-17",
             "author": {"@type": "Organization", "name": "BuffForge"},
             "mainEntityOfPage": BASE + canon,
         },
