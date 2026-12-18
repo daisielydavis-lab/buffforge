@@ -3028,6 +3028,16 @@ def not_found_page(lang="en"):
 
 CHANGELOG_ENTRIES = [
     {
+        "date": "2026-12-17",
+        "game": "Multi-game",
+        "en": ("PoE 2 1.0.0c + Hotfixes, AION 2 Season 2 Live & Known Issues, DPS v1.0.11 & 7 Silver Palace Codes",
+               "Updated Path of Exile 2 for Patch 1.0.0c + Dec 17 Hotfixes 1–3 (10 Act 5 Endgame maps, half-price Conquerors troops, Veteran/Elite units). Switched AION 2 Season 2 Guide to live status (34.9 GB patch, 5 presets, Dec 17 maintenance compensation & known issues). Added all 7 active Silver Palace launch codes (SILVERPALACE1214 expires Dec 21) and noted Desktop Pension Squad v1.0.11 Equipment Slot Enhancement (new Soul sink) + Dec 24/31 roadmap."),
+        "ru": ("PoE 2 1.0.0c + хотфиксы, старт 2 сезона AION 2, DPS v1.0.11 и 7 промокодов Silver Palace",
+               "Обновили Path of Exile 2 под патч 1.0.0c и 3 хотфикса от 17 дек (10 карт 5 акта, войска за полцены, Veteran/Elite). Перевели гайд 2 сезона AION 2 на статус запуска (патч 34,9 ГБ, 5 пресетов, компенсация 17 дек и известные баги). Добавили все 7 активных промокодов Silver Palace (SILVERPALACE1214 до 21 дек) и отметили обновление DPS v1.0.11 (усиление слотов за Soul) и дорожную карту на 24/31 дек."),
+        "url_en": "/aion-2/season-2-guide/",
+        "url_ru": "/ru/aion-2/season-2-guide/",
+    },
+    {
         "date": "2026-12-16",
         "game": "Silver Palace",
         "en": ("New Game Hub: Silver Palace 1.0 (Gacha Calculator, 36 Safe Codes & PC FPS Guide)",

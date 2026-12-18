@@ -311,7 +311,7 @@ PITY_COPY = {
             ("Debut Performance", "Simulation Shots", "50 pulls (40 shots)", "6,400 eq.", "20% off (8 shots per 10-pull). Closes after 50 pulls; does NOT carry over."),
         ],
         "code_h": "Launch Redeem Code (Expires Dec 21, 2026)",
-        "code_p": 'Enter <code>SILVERPALACE1214</code> in-game before <strong>December 21, 2026 (23:59 UTC+8)</strong> for <strong>1,600 Reactor Crystals</strong> (10 pulls), 30,000 Ounces, and 40× The Science of All Things Vol. I. <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Copied!\'">Copy code</button>',
+        "code_p": '<strong>7 Active Launch Codes (Checked Dec 17, 2026):</strong> Redeem <code>SILVERPALACE1214</code> before <strong>Dec 21, 2026</strong> for <strong>1,600 Reactor Crystals</strong> (10 pulls), 30,000 Ounces, and Everburning Chainsword <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Copied!\'">Copy SILVERPALACE1214</button>. Plus 6 bonus resource codes (20,000 Ounces + EXP books/bookmarks each): <code>JPOOH</code>, <code>SP1214</code>, <code>SP777</code>, <code>SP888</code>, <code>SILVERGIFT</code>, and <code>SILVERPALACESPB</code>. Also check Mailbox for the <strong>11M-Downloads Welcome Gift</strong> (20 Judgement + 10 Deduction Shots mailed Dec 15–17).',
         "src_h": "Verified Data Sources",
         "src_li": (
             '<li>Elementa Games Official Launch Banner Notices (Dec 12–14, 2026) — 100/80 hard pity, 0.4%/1.4%/1.5% rates, and carry-over rules.</li>'
@@ -400,7 +400,7 @@ PITY_COPY = {
             ("Новичок «Поднимается занавес»", "Выстрелы симуляции", "50 круток (40 выстр.)", "экв. 6 400", "Скидка 20% (8 билетов за 10 круток). Закрывается после 50 круток, не переносится."),
         ],
         "code_h": "Стартовый промокод (действует до 21 декабря 2026)",
-        "code_p": 'Активируйте <code>SILVERPALACE1214</code> до <strong>21 декабря 2026 (23:59 UTC+8)</strong> и получите <strong>1 600 Кристаллов реактора</strong> (10 круток), 30 000 унций и 40 книг опыта. <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Скопировано!\'">Копировать код</button>',
+        "code_p": '<strong>7 активных промокодов (проверено 17 дек 2026):</strong> введите <code>SILVERPALACE1214</code> до <strong>21 декабря 2026</strong> ради <strong>1 600 Кристаллов реактора</strong> (10 круток), 30 000 унций и Everburning Chainsword <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Скопировано!\'">Копировать SILVERPALACE1214</button>. Ещё 6 кодов на ресурсы (по 20 000 унций + книги опыта и закладки): <code>JPOOH</code>, <code>SP1214</code>, <code>SP777</code>, <code>SP888</code>, <code>SILVERGIFT</code> и <code>SILVERPALACESPB</code>. Также заберите на почте <strong>подарок за 11 млн загрузок</strong> (20 Выстрелов суждения + 10 Выстрелов дедукции за 15–17 декабря).',
         "src_h": "Проверенные источники данных",
         "src_li": (
             '<li>Официальные уведомления Elementa Games о баннерах релиза 1.0 (12–14 дек 2026) — гаранты 100/80, шансы 0,4%/1,4%/1,5% и перенос.</li>'
