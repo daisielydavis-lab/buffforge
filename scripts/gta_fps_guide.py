@@ -137,7 +137,7 @@ def en():
         "art_cap": "Official key art. © Rockstar Games. Not a gameplay frame, and not a frame-rate test.",
         "who_h": "Only a TV, or a Windows PC?",
         "bridge": (
-            'PS5 can run the game. The console list is the <a href="/gta-6/compatibility/">compatibility check</a>. '
+            'PS5 can run the game. The console list is the <a href="/gta-6/storage-check/">compatibility check</a>. '
             'The other GTA 6 tools are on the <a href="/gta-6/">GTA 6 hub</a>.'
         ),
         "path_aria": "Diagram. PS5 sends real frames at 30. Remote Play carries a 1080p stream. Windows draws extra frames. The monitor shows 60.",
@@ -273,7 +273,7 @@ def ru():
         "art_cap": "Официальный постер. © Rockstar Games. Это не кадр из игры и не замер частоты.",
         "who_h": "Только телевизор или компьютер?",
         "bridge": (
-            'PS5 игру запускает. Полный список приставок — на <a href="/ru/gta-6/compatibility/">проверке совместимости</a>. '
+            'PS5 игру запускает. Полный список приставок — на <a href="/ru/gta-6/storage-check/">проверке совместимости</a>. '
             'Остальные инструменты — на <a href="/ru/gta-6/">хабе GTA 6</a>.'
         ),
         "path_aria": "Схема. PS5 отдаёт настоящие кадры с целью 30. Remote Play несёт поток 1080p. Windows дорисовывает кадры. Монитор может показать 60.",
