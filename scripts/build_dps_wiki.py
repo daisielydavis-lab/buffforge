@@ -4,10 +4,11 @@
 The data is the GPT-supplied dump, verified against dpsquad.wiki
 (characters / skills / pets / stages / equipment / faq / updates) and
 SteamDB (app 5135440) on 2026-11-15: 403 entries, 0 value corrections
-needed. Two verified additions live in the stored data: the boss-stage
+needed. Verified additions live in the stored data: the boss-stage
 mechanic now notes that a boss stage needs a map (ninth stage, first
-clear), and the page FAQ notes the tenth pet, Worn Compass, which v1.0.3
-hides until its pack is out.
+clear); Gift Box and Rudy from the v1.0.10 Supply Rush notes; and Worn
+Compass, which remains hidden and not obtainable. Official notes checked
+20 Dec 2026 are v1.0.11.
 
 Layout and interaction follow the GPT single-page search (search box with
 multi-word AND matching, category tabs, hero / difficulty filters, first
@@ -113,9 +114,10 @@ EN = {
     "copyP": ("This search covers five heroes in the files. Geumeum shipped as a "
               "character DLC with v1.0.7; these skill rows still predate that and "
               "the later notes. Chopper is the Character Pack DLC. Also here: 40 "
-              "active skill names, nine obtainable pets, 160 stage identifiers, "
-              "180 equipment tiers and the rules we have checked. Worn Compass "
-              "stays hidden. Character pages and player-save access are not required."),
+              "active skill names, 11 obtainable pets, 160 stage identifiers, "
+              "180 equipment tiers and the rules we have checked. Gift Box and "
+              "Rudy unlock from Supply Rush. Worn Compass stays hidden. Character "
+              "pages and player-save access are not required."),
     "faqKicker": "Questions",
     "faqH2": "Frequently asked questions",
     "faq": [
@@ -137,28 +139,34 @@ EN = {
         ("Where does the game data come from?",
          "The rows were taken from public reports of v1.0.3 (Steam build 26637932) "
          "on 15 Nov 2026. They were not extracted again from the current client. "
-         "Official notes are now v1.0.9. v1.0.7 shipped the Geumeum DLC. v1.0.8 "
-         "changes when Geumeum’s Welcoming Guests fires (a shield created or "
+         "Official notes checked 20 Dec 2026 are v1.0.11. v1.0.7 shipped the Geumeum DLC. "
+         "v1.0.8 changes when Geumeum’s Welcoming Guests fires (a shield created or "
          "refreshed). v1.0.9 rolls Minos’s level growth back and changes the "
-         "passive to Tenacity. Those later rows are not in this extract. Event "
-         "Stages are previewed for 10 Dec; no stage table was published. The "
-         "wiki is a fan site, not official."),
-        ("Why are there only nine pets?",
-         "Worn Compass is in the files and hidden until its pack is out. The v1.0.6 "
-         "wiki page, checked 22 Nov 2026, still says nobody can unlock or equip it, "
-         "so it is not one of the nine obtainable pets. Search still finds it, marked "
-         "not obtainable."),
+         "passive to Tenacity. v1.0.10 launched Supply Rush (the live version of the "
+         "earlier Event Stages preview) and added pets Gift Box and Rudy. v1.0.11 added "
+         "Gear Slot Enhancement (Soul cost, 10 slots per character, up to +30), three "
+         "free Christmas skins, and removed the low-stage EXP and Soul penalties. "
+         "Those later skill and gear rows are not in this extract. Fusion rates are "
+         "unchanged in v1.0.10/v1.0.11. The wiki is a fan site, not official."),
+        ("How many pets are obtainable?",
+         "Eleven pets are obtainable. v1.0.10 added Gift Box (spend 1 Rush Point in "
+         "Supply Rush; Soul Gain +5%) and Rudy (spend 3,000 cumulative Rush Points; "
+         "Movement Speed +10%). Worn Compass is still in the files and hidden until "
+         "its pack is out, so it is not one of the 11 obtainable pets. Search still "
+         "finds it, marked not obtainable."),
     ],
     "dataLine": ("Extracted 15 Nov 2026 \u00b7 dataset v1.0.3 (build 26637932). "
-                 "Not a new extract. Official notes checked 7 Dec 2026 are v1.0.9. "
+                 "Not a new extract. Official notes checked 20 Dec 2026 are v1.0.11. "
                  "Geumeum DLC shipped with v1.0.7. v1.0.8 adjusts Welcoming Guests. "
                  "v1.0.9 rolls Minos level growth back and adds the Tenacity passive. "
-                 "Those later rows are not in this extract. Event Stages are "
-                 "previewed for 10 Dec; no stage table is listed here. Fan wiki, "
-                 "not official."),
+                 "v1.0.10 launched Supply Rush and added Gift Box and Rudy. v1.0.11 "
+                 "added Gear Slot Enhancement and removed low-stage EXP/Soul penalties. "
+                 "Those later rows are not in this extract. Fan wiki, not official."),
     "sourcesLabel": "Sources:",
     "sources": [
         ("Steam", STEAM_SEARCH),
+        ("v1.0.11 patch notes", "https://store.steampowered.com/news/app/5135440/view/1852363463727708"),
+        ("v1.0.10 Supply Rush notes", "https://store.steampowered.com/news/app/5135440/view/671762173709516966"),
         ("Character reference", WIKI_BASE + "/characters"),
         ("Skills reference", WIKI_BASE + "/skills"),
         ("Pets reference", WIKI_BASE + "/pets"),
@@ -205,7 +213,7 @@ RU = {
         "Community-reference checked": "\u041f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043e \u043f\u043e \u0441\u043f\u0440\u0430\u0432\u043a\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430",
         "Stage structure verified; individual rewards not reviewed": "\u0421\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u0430 \u044d\u0442\u0430\u043f\u043e\u0432 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430; \u043d\u0430\u0433\u0440\u0430\u0434\u044b \u043f\u043e \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u043b\u0438\u0441\u044c",
         "Wording checked on dpsquad.wiki 22 Nov 2026; not a new client extract": "\u0424\u043e\u0440\u043c\u0443\u043b\u0438\u0440\u043e\u0432\u043a\u0430 \u0441\u0432\u0435\u0440\u0435\u043d\u0430 \u0441 dpsquad.wiki 22 \u043d\u043e\u044f\u0431\u0440\u044f 2026; \u044d\u0442\u043e \u043d\u0435 \u043d\u043e\u0432\u0430\u044f \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0430",
-        "Skill rows are the older extract. Geumeum DLC shipped with v1.0.7; v1.0.8 and v1.0.9 notes are not in this row.": "\u0421\u0442\u0440\u043e\u043a\u0438 \u043d\u0430\u0432\u044b\u043a\u043e\u0432 \u2014 \u0441\u0442\u0430\u0440\u0430\u044f \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430. DLC Geumeum \u0432\u044b\u0448\u0435\u043b \u0441 v1.0.7; \u0437\u0430\u043c\u0435\u0442\u043e\u043a v1.0.8 \u0438 v1.0.9 \u0432 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u043e\u043a\u0435 \u043d\u0435\u0442.",
+        "Skill rows are the older extract. Geumeum DLC shipped with v1.0.7; v1.0.8 and v1.0.9 notes are not in this row.": "\u0421\u0442\u0440\u043e\u043a\u0438 \u043d\u0430\u0432\u044b\u043a\u043e\u0432 \u2014 \u0441\u0442\u0430\u0440\u0430\u044f \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430. DLC Geumeum \u0432\u044b\u0448\u0435\u043b \u0441 v1.0.7; \u0437\u0430\u043c\u0435\u0442\u043e\u043a v1.0.8, v1.0.9, v1.0.10 \u0438 v1.0.11 \u0432 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u043e\u043a\u0435 \u043d\u0435\u0442.",
         "Structure from the v1.0.3 extract. Difficulty note checked on dpsquad.wiki 22 Nov 2026; HP not re-extracted.": "\u0421\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u0430 \u0438\u0437 \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0438 v1.0.3. \u0417\u0430\u043c\u0435\u0442\u043a\u0430 \u043e \u0441\u043b\u043e\u0436\u043d\u043e\u0441\u0442\u0438 \u0441\u0432\u0435\u0440\u0435\u043d\u0430 \u0441 dpsquad.wiki 22 \u043d\u043e\u044f\u0431\u0440\u044f 2026; HP \u0437\u0430\u043d\u043e\u0432\u043e \u043d\u0435 \u0441\u043d\u0438\u043c\u0430\u043b\u0438.",
         "Hidden, not obtainable": "\u0421\u043a\u0440\u044b\u0442, \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043d\u0435\u043b\u044c\u0437\u044f",
         "Equipment tier catalog cross-checked; exact grade stats not independently verified": "\u041a\u0430\u0442\u0430\u043b\u043e\u0433 \u0442\u0438\u0440\u043e\u0432 \u0441\u0432\u0435\u0440\u0435\u043d; \u0442\u043e\u0447\u043d\u044b\u0435 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0438 \u0433\u0440\u0435\u0439\u0434\u043e\u0432 \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u044b",
@@ -272,9 +280,10 @@ RU = {
     "notObtainable": "\u0421\u043a\u0440\u044b\u0442. \u041f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043d\u0435\u043b\u044c\u0437\u044f.",
     "copyP": ("\u041f\u043e\u0438\u0441\u043a \u043e\u0445\u0432\u0430\u0442\u044b\u0432\u0430\u0435\u0442 \u043f\u044f\u0442\u044c \u0433\u0435\u0440\u043e\u0435\u0432 \u0432 \u0444\u0430\u0439\u043b\u0430\u0445. "
               "Geumeum \u0432\u044b\u0448\u0435\u043b \u043a\u0430\u043a DLC \u0441 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0435\u043c \u0432 v1.0.7; \u044d\u0442\u0438 \u0441\u0442\u0440\u043e\u043a\u0438 \u043d\u0430\u0432\u044b\u043a\u043e\u0432 \u0441\u0442\u0430\u0440\u0448\u0435 \u0438 \u043f\u043e\u0437\u0434\u043d\u0438\u0445 \u0437\u0430\u043c\u0435\u0442\u043e\u043a. Chopper \u2014 DLC Character Pack. "
-              "\u0415\u0449\u0451 \u0437\u0434\u0435\u0441\u044c: 40 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u0432\u044b\u043a\u043e\u0432, \u0434\u0435\u0432\u044f\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 "
+              "\u0415\u0449\u0451 \u0437\u0434\u0435\u0441\u044c: 40 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043d\u0430\u0432\u044b\u043a\u043e\u0432, 11 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 "
               "\u043f\u0438\u0442\u043e\u043c\u0446\u0435\u0432, 160 \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440\u043e\u0432 \u044d\u0442\u0430\u043f\u043e\u0432, 180 \u0442\u0438\u0440\u043e\u0432 "
-              "\u0441\u043d\u0430\u0440\u044f\u0436\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043d\u044b\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u0430. Worn Compass \u0441\u043a\u0440\u044b\u0442. "
+              "\u0441\u043d\u0430\u0440\u044f\u0436\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043d\u044b\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u0430. Gift Box \u0438 Rudy "
+              "\u043e\u0442\u043a\u0440\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u0432 Supply Rush. Worn Compass \u0441\u043a\u0440\u044b\u0442. "
               "\u041e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0435 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u044b \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0435\u0439 \u043d\u0435 \u043d\u0443\u0436\u043d\u044b."),
     "faqKicker": "\u0412\u043e\u043f\u0440\u043e\u0441\u044b",
     "faqH2": "\u0427\u0430\u0441\u0442\u044b\u0435 \u0432\u043e\u043f\u0440\u043e\u0441\u044b",
@@ -302,29 +311,37 @@ RU = {
         ("\u041e\u0442\u043a\u0443\u0434\u0430 \u0434\u0430\u043d\u043d\u044b\u0435 \u043e\u0431 \u0438\u0433\u0440\u0435?",
          "\u0421\u0442\u0440\u043e\u043a\u0438 \u0432\u0437\u044f\u0442\u044b \u0438\u0437 \u043e\u0442\u043a\u0440\u044b\u0442\u044b\u0445 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 \u043e v1.0.3 "
          "(\u0441\u0431\u043e\u0440\u043a\u0430 Steam 26637932) 15 \u043d\u043e\u044f\u0431\u0440\u044f 2026 \u0433\u043e\u0434\u0430. \u0418\u0437 \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u043a\u043b\u0438\u0435\u043d\u0442\u0430 "
-         "\u0438\u0445 \u0437\u0430\u043d\u043e\u0432\u043e \u043d\u0435 \u0441\u043d\u0438\u043c\u0430\u043b\u0438. \u0421\u0435\u0439\u0447\u0430\u0441 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0438 \u2014 v1.0.9. "
+         "\u0438\u0445 \u0437\u0430\u043d\u043e\u0432\u043e \u043d\u0435 \u0441\u043d\u0438\u043c\u0430\u043b\u0438. \u041e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0438 \u043d\u0430 20 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u2014 v1.0.11. "
          "\u0412 v1.0.7 \u0432\u044b\u0448\u0435\u043b DLC Geumeum. \u0412 v1.0.8 \u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f, \u043a\u043e\u0433\u0434\u0430 \u0441\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u0435\u0442 "
          "Welcoming Guests \u0443 Geumeum (\u0449\u0438\u0442 \u0441\u043e\u0437\u0434\u0430\u043d \u0438\u043b\u0438 \u043e\u0431\u043d\u043e\u0432\u043b\u0451\u043d). "
          "v1.0.9 \u043e\u0442\u043a\u0430\u0442\u044b\u0432\u0430\u0435\u0442 \u0440\u043e\u0441\u0442 \u0443\u0440\u043e\u0432\u043d\u0435\u0439 Minos \u0438 \u043c\u0435\u043d\u044f\u0435\u0442 \u043f\u0430\u0441\u0441\u0438\u0432 \u043d\u0430 Tenacity. "
-         "\u042d\u0442\u0438\u0445 \u043f\u043e\u0437\u0434\u043d\u0438\u0445 \u0441\u0442\u0440\u043e\u043a \u0432 \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0435 \u043d\u0435\u0442. Event Stages \u0430\u043d\u043e\u043d\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u044b "
-         "\u043d\u0430 10 \u0434\u0435\u043a\u0430\u0431\u0440\u044f; \u0442\u0430\u0431\u043b\u0438\u0446\u044b \u044d\u0442\u0430\u043f\u043e\u0432 \u043d\u0435 \u0431\u044b\u043b\u043e. \u0412\u0438\u043a\u0438 \u0444\u0430\u043d\u0430\u0442\u0441\u043a\u0430\u044f, \u043d\u0435 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u0430\u044f."),
-        ("\u041f\u043e\u0447\u0435\u043c\u0443 \u043f\u0438\u0442\u043e\u043c\u0446\u0435\u0432 \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u0435\u0432\u044f\u0442\u044c?",
-         "Worn Compass \u0435\u0441\u0442\u044c \u0432 \u0444\u0430\u0439\u043b\u0430\u0445 \u0438 \u0441\u043a\u0440\u044b\u0442 \u0434\u043e \u0432\u044b\u0445\u043e\u0434\u0430 \u043d\u0430\u0431\u043e\u0440\u0430. "
-         "\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430 \u0432\u0438\u043a\u0438 v1.0.6, \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043d\u0430\u044f 22 \u043d\u043e\u044f\u0431\u0440\u044f 2026, "
-         "\u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u043f\u0438\u0448\u0435\u0442, \u0447\u0442\u043e \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u0438 \u043d\u0430\u0434\u0435\u0442\u044c \u0435\u0433\u043e \u043d\u0435\u043b\u044c\u0437\u044f, "
-         "\u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0441\u0440\u0435\u0434\u0438 \u0434\u0435\u0432\u044f\u0442\u0438 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 \u043f\u0438\u0442\u043e\u043c\u0446\u0435\u0432 \u0435\u0433\u043e \u043d\u0435\u0442. "
+         "v1.0.10 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u043b\u0430 Supply Rush (\u0436\u0438\u0432\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f \u0440\u0430\u043d\u0435\u0435 \u0430\u043d\u043e\u043d\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0445 Event Stages) "
+         "\u0438 \u0434\u043e\u0431\u0430\u0432\u0438\u043b\u0430 \u043f\u0438\u0442\u043e\u043c\u0446\u0435\u0432 Gift Box \u0438 Rudy. v1.0.11 \u0434\u043e\u0431\u0430\u0432\u0438\u043b\u0430 \u0443\u0441\u0438\u043b\u0435\u043d\u0438\u0435 \u0441\u043b\u043e\u0442\u043e\u0432 \u0441\u043d\u0430\u0440\u044f\u0436\u0435\u043d\u0438\u044f "
+         "(\u0437\u0430 Soul, 10 \u0441\u043b\u043e\u0442\u043e\u0432 \u043d\u0430 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0430, \u0434\u043e +30), \u0442\u0440\u0438 \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u044b\u0445 \u0440\u043e\u0436\u0434\u0435\u0441\u0442\u0432\u0435\u043d\u0441\u043a\u0438\u0445 \u0441\u043a\u0438\u043d\u0430 "
+         "\u0438 \u0441\u043d\u044f\u043b\u0430 \u0448\u0442\u0440\u0430\u0444\u044b EXP \u0438 Soul \u043d\u0430 \u043d\u0438\u0437\u043a\u0438\u0445 \u044d\u0442\u0430\u043f\u0430\u0445. "
+         "\u042d\u0442\u0438\u0445 \u043f\u043e\u0437\u0434\u043d\u0438\u0445 \u0441\u0442\u0440\u043e\u043a \u043d\u0430\u0432\u044b\u043a\u043e\u0432 \u0438 \u0441\u043d\u0430\u0440\u044f\u0436\u0435\u043d\u0438\u044f \u0432 \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0435 \u043d\u0435\u0442. "
+         "\u0428\u0430\u043d\u0441\u044b \u0441\u043b\u0438\u044f\u043d\u0438\u044f \u0432 v1.0.10/v1.0.11 \u043d\u0435 \u043c\u0435\u043d\u044f\u043b\u0438\u0441\u044c. \u0412\u0438\u043a\u0438 \u0444\u0430\u043d\u0430\u0442\u0441\u043a\u0430\u044f, \u043d\u0435 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u0430\u044f."),
+        ("\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u043f\u0438\u0442\u043e\u043c\u0446\u0435\u0432 \u043c\u043e\u0436\u043d\u043e \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c?",
+         "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u044b 11 \u043f\u0438\u0442\u043e\u043c\u0446\u0435\u0432. \u0412 v1.0.10 \u0434\u043e\u0431\u0430\u0432\u0438\u043b\u0438 Gift Box "
+         "(\u043f\u043e\u0442\u0440\u0430\u0442\u0438\u0442\u044c 1 Rush Point \u0432 Supply Rush; Soul Gain +5%) \u0438 Rudy "
+         "(\u043f\u043e\u0442\u0440\u0430\u0442\u0438\u0442\u044c \u0432 \u0441\u0443\u043c\u043c\u0435 3 000 Rush Points; \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f +10%). "
+         "Worn Compass \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u0435\u0441\u0442\u044c \u0432 \u0444\u0430\u0439\u043b\u0430\u0445 \u0438 \u0441\u043a\u0440\u044b\u0442 \u0434\u043e \u0432\u044b\u0445\u043e\u0434\u0430 \u043d\u0430\u0431\u043e\u0440\u0430, "
+         "\u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0441\u0440\u0435\u0434\u0438 11 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 \u043f\u0438\u0442\u043e\u043c\u0446\u0435\u0432 \u0435\u0433\u043e \u043d\u0435\u0442. "
          "\u041f\u043e\u0438\u0441\u043a \u0435\u0433\u043e \u043d\u0430\u0445\u043e\u0434\u0438\u0442 \u0438 \u043f\u043e\u043c\u0435\u0447\u0430\u0435\u0442 \u043a\u0430\u043a \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0433\u043e."),
     ],
     "dataLine": ("\u0412\u044b\u0433\u0440\u0443\u0437\u043a\u0430 15 \u043d\u043e\u044f\u0431\u0440\u044f 2026 \u00b7 \u043d\u0430\u0431\u043e\u0440 v1.0.3 (\u0441\u0431\u043e\u0440\u043a\u0430 26637932). "
-                 "\u042d\u0442\u043e \u043d\u0435 \u043d\u043e\u0432\u0430\u044f \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430. \u041e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0438 \u043d\u0430 7 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u2014 v1.0.9. "
+                 "\u042d\u0442\u043e \u043d\u0435 \u043d\u043e\u0432\u0430\u044f \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430. \u041e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0438 \u043d\u0430 20 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u2014 v1.0.11. "
                  "DLC Geumeum \u0432\u044b\u0448\u0435\u043b \u0441 v1.0.7. v1.0.8 \u043c\u0435\u043d\u044f\u0435\u0442 Welcoming Guests. "
                  "v1.0.9 \u043e\u0442\u043a\u0430\u0442\u044b\u0432\u0430\u0435\u0442 \u0440\u043e\u0441\u0442 \u0443\u0440\u043e\u0432\u043d\u0435\u0439 Minos \u0438 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u043f\u0430\u0441\u0441\u0438\u0432 Tenacity. "
-                 "\u042d\u0442\u0438\u0445 \u043f\u043e\u0437\u0434\u043d\u0438\u0445 \u0441\u0442\u0440\u043e\u043a \u0432 \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0435 \u043d\u0435\u0442. Event Stages \u0430\u043d\u043e\u043d\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u044b "
-                 "\u043d\u0430 10 \u0434\u0435\u043a\u0430\u0431\u0440\u044f; \u0442\u0430\u0431\u043b\u0438\u0446\u044b \u044d\u0442\u0430\u043f\u043e\u0432 \u0437\u0434\u0435\u0441\u044c \u043d\u0435\u0442. "
+                 "v1.0.10 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u043b\u0430 Supply Rush \u0438 \u0434\u043e\u0431\u0430\u0432\u0438\u043b\u0430 Gift Box \u0438 Rudy. v1.0.11 "
+                 "\u0434\u043e\u0431\u0430\u0432\u0438\u043b\u0430 \u0443\u0441\u0438\u043b\u0435\u043d\u0438\u0435 \u0441\u043b\u043e\u0442\u043e\u0432 \u0438 \u0441\u043d\u044f\u043b\u0430 \u0448\u0442\u0440\u0430\u0444\u044b EXP/Soul \u043d\u0430 \u043d\u0438\u0437\u043a\u0438\u0445 \u044d\u0442\u0430\u043f\u0430\u0445. "
+                 "\u042d\u0442\u0438\u0445 \u043f\u043e\u0437\u0434\u043d\u0438\u0445 \u0441\u0442\u0440\u043e\u043a \u0432 \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0435 \u043d\u0435\u0442. "
                  "\u0424\u0430\u043d\u0430\u0442\u0441\u043a\u0430\u044f \u0432\u0438\u043a\u0438, \u043d\u0435 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u0430\u044f."),
     "sourcesLabel": "\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438:",
     "sources": [
         ("Steam", STEAM_SEARCH),
+        ("\u041f\u0430\u0442\u0447\u043d\u043e\u0443\u0442\u044b v1.0.11", "https://store.steampowered.com/news/app/5135440/view/1852363463727708"),
+        ("\u041f\u0430\u0442\u0447\u043d\u043e\u0443\u0442\u044b v1.0.10 Supply Rush", "https://store.steampowered.com/news/app/5135440/view/671762173709516966"),
         ("\u041f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0438", WIKI_BASE + "/characters"),
         ("\u041d\u0430\u0432\u044b\u043a\u0438", WIKI_BASE + "/skills"),
         ("\u041f\u0438\u0442\u043e\u043c\u0446\u044b", WIKI_BASE + "/pets"),

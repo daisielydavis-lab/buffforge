@@ -260,10 +260,10 @@ PITY_COPY = {
         "desc": "Calculate exact pulls and Reactor Crystals for Silver Palace 1.0 hard pity (100 Limited Character, 80 Motive/Standard, 50 Debut), add unclaimed 146 launch free pulls, and check Cinderella / Red Rose banner carry-over rules.",
         "crumb": "Gacha & Pity Calculator",
         "pill1": "LAUNCH 1.0 RULES · HARD PITY ONLY",
-        "pill2": "Updated Dec 16, 2026",
+        "pill2": "Updated Dec 20, 2026",
         "cap": "Official 1.0 launch cast artwork · Elementa Games",
         "h1": "Silver Palace Gacha &amp; Pity Calculator (1.0 Launch Rules)",
-        "lede": "Calculate exactly how many pulls and <strong>Reactor Crystals</strong> (160 per pull) you need for guaranteed hard pity across all five Silver Palace 1.0 banners — plus add any unclaimed <strong>146 launch free pulls</strong> to see if you can guarantee <strong>Cinderella</strong> before January 4, 2027. Strictly confirmed <strong>hard pity only</strong> (no invented soft-pity curve).",
+        "lede": "Calculate exactly how many pulls and <strong>Reactor Crystals</strong> (160 per pull) you need for guaranteed hard pity across all five Silver Palace 1.0 banners — plus add any unclaimed <strong>146 launch free pulls</strong> to see if you can guarantee <strong>Cinderella</strong> before January 4, 2027. The calculator still models worst-case <strong>hard pity</strong>. The Dec 19 official letter disclosed limited-character soft pity from pull 66, reaching 30% at pull 99.",
         "sec_h": "1. Hard Pity &amp; Reactor Crystals Calculator",
         "banners": [
             {"id": "lim_char", "name": "Limited Character (100)", "full": "Limited-Time Repertoire — The Ant's Revenge (Cinderella)", "max": 100, "cost": 160, "shot": "Judgement Shots", "rate": "0.4% featured / 1.4% overall 5★ · 100 hard pity · carries over"},
@@ -275,7 +275,7 @@ PITY_COPY = {
         "freebies_h": "Add Unclaimed 1.0 Launch Freebies (Optional)",
         "freebies_sub": "Tick rewards you haven't claimed yet — only currency valid for your selected banner is added automatically.",
         "freebies": [
-            {"id": "f_code", "label": "Launch Code SILVERPALACE1214", "sub": "+1,600 Reactor Crystals (10 pulls · expires Dec 21, 2026)", "crys": 1600, "j": 0, "s": 0},
+            {"id": "f_code", "label": "Launch Code SILVERPALACE1214", "sub": "+1,600 Reactor Crystals (10 pulls · expires Dec 21, 2026, 23:59 UTC+8)", "crys": 1600, "j": 0, "s": 0},
             {"id": "f_open", "label": "Opening Sign In (Login Event)", "sub": "+10 Judgement Shots (Limited Character only)", "crys": 0, "j": 10, "s": 0},
             {"id": "f_fort", "label": "Fortnight of Deduction", "sub": "+10 Judgement Shots + 20 Simulation Shots (+ free 5★ Cynthia II)", "crys": 0, "j": 10, "s": 20},
             {"id": "f_grow", "label": "A Tale of Growth (Progression)", "sub": "+1,200 Reactor Crystals + 50 Simulation Shots", "crys": 1200, "j": 0, "s": 50},
@@ -311,10 +311,11 @@ PITY_COPY = {
             ("Debut Performance", "Simulation Shots", "50 pulls (40 shots)", "6,400 eq.", "20% off (8 shots per 10-pull). Closes after 50 pulls; does NOT carry over."),
         ],
         "code_h": "Launch Redeem Code (Expires Dec 21, 2026)",
-        "code_p": '<strong>7 Active Launch Codes (Checked Dec 17, 2026):</strong> Redeem <code>SILVERPALACE1214</code> before <strong>Dec 21, 2026</strong> for <strong>1,600 Reactor Crystals</strong> (10 pulls), 30,000 Ounces, and Everburning Chainsword <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Copied!\'">Copy SILVERPALACE1214</button>. Plus 6 bonus resource codes (20,000 Ounces + EXP books/bookmarks each): <code>JPOOH</code>, <code>SP1214</code>, <code>SP777</code>, <code>SP888</code>, <code>SILVERGIFT</code>, and <code>SILVERPALACESPB</code>. Also check Mailbox for the <strong>11M-Downloads Welcome Gift</strong> (20 Judgement + 10 Deduction Shots mailed Dec 15–17).',
+        "code_p": '<strong>7 Active Launch Codes (Checked Dec 20, 2026):</strong> Redeem <code>SILVERPALACE1214</code> before <strong>Dec 21, 2026, 23:59 UTC+8</strong> for <strong>1,600 Reactor Crystals</strong> (10 pulls), 30,000 Ounces, and Everburning Chainsword <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Copied!\'">Copy SILVERPALACE1214</button>. Plus 6 bonus resource codes (20,000 Ounces + EXP books/bookmarks each): <code>JPOOH</code>, <code>SP1214</code>, <code>SP777</code>, <code>SP888</code>, <code>SILVERGIFT</code>, and <code>SILVERPALACESPB</code>. Also check Mailbox for the <strong>11M-Downloads Welcome Gift</strong> (20 Judgement + 10 Deduction Shots mailed Dec 15–17). The Dec 19 letter also mailed pity-bug compensation (10 Judgement, 10 Deduction, and 10 Simulation Shots) plus 5★ Assistant Résumé Folder and 5★ Mysteries of the Unwitting.',
         "src_h": "Verified Data Sources",
         "src_li": (
             '<li>Elementa Games Official Launch Banner Notices (Dec 12–14, 2026) — 100/80 hard pity, 0.4%/1.4%/1.5% rates, and carry-over rules.</li>'
+            '<li><a href="https://dotgg.gg/silver-palace/silver-palace-a-letter-from-silver-studio/" target="_blank" rel="noopener noreferrer">A Letter from Silver Studio</a> (Dec 19, 2026) — limited-character soft pity from pull 66 to 30% at pull 99; hard pity remains 100 / 80. Pity-counter bug fix and mail compensation.</li>'
             '<li>Prydwen Silver Palace Banner Schedule (Dec 12, 2026) — Phase 1 Cinderella (Dec 14 – Jan 4) and Debut Performance 5★ pool.</li>'
             '<li>Showgamer RU Gacha Guide &amp; TOPUPlive / LDShop Launch Breakdown (Dec 11–14, 2026) — 146 free launch pulls itemized by currency type.</li>'
         ),
@@ -325,8 +326,8 @@ PITY_COPY = {
         "more_2_p": "All BuffForge Silver Palace tools and launch notes in one place.",
         "faq_h": "4. Gacha &amp; Pity FAQ",
         "faq": [
-            ("Why did players say soft pity was removed at launch?",
-             "Several beta-era guides cited an 80-pull character guarantee or soft-pity ramp. In the official Dec 12–14 global launch notices, Elementa confirmed a 100-pull hard pity for Limited Characters (0.4% base / 1.4% overall) and 80-pull hard pity for Motives, with no published soft-pity ramp. Always budget for full hard pity."),
+            ("Is there a published soft-pity ramp?",
+             "Yes. Elementa's Dec 19, 2026 letter from Silver Studio says the mechanics have been in effect since launch: starting at pull 66 of each Limited-Time Repertoire cycle, the base rate for the current limited 5★ increases with each pull and reaches 30% at pull 99. Hard pity remains 100 for the limited character and 80 for Motive and standard banners. This calculator still models worst-case hard pity. The same letter fixed a bug that set the limited pity counter to 90 / 70 in some cases and started mail compensation on Dec 19."),
             ("Does losing 50/50 reset the 100-pull counter?",
              "No. Pulling an off-banner 5★ does not reset your 100-pull (character) or 80-pull (Motive) guarantee counter — it only resets when you obtain the featured 5★."),
             ("Can I use Simulation Shots on Cinderella's banner?",
@@ -349,10 +350,10 @@ PITY_COPY = {
         "desc": "Точный калькулятор круток и Кристаллов реактора до жёсткого гаранта Silver Palace 1.0 (100 персонаж, 80 мотив/стандарт, 50 новичок), разбор 146 стартовых круток и расписание баннеров Золушки и Красной Розы.",
         "crumb": "Калькулятор гаранта и круток",
         "pill1": "ПРАВИЛА РЕЛИЗА 1.0 · ТОЛЬКО ЖЁСТКИЙ ГАРАНТ",
-        "pill2": "Обновлено 16 дек 2026",
+        "pill2": "Обновлено 20 дек 2026",
         "cap": "Официальный арт релиза 1.0 · Elementa Games",
         "h1": "Калькулятор гаранта и круток Silver Palace (правила релиза 1.0)",
-        "lede": "Рассчитайте точное число круток и <strong>Кристаллов реактора</strong> (160 за крутку) до жёсткого гаранта во всех пяти баннерах Silver Palace 1.0 — и добавьте ещё не собранные награды из <strong>146 стартовых круток</strong>, чтобы проверить, хватит ли на <strong>Золушку (Cinderella)</strong> до 4 января 2027. Считается только подтверждённый <strong>жёсткий гарант</strong> без выдуманного софт-пити.",
+        "lede": "Рассчитайте точное число круток и <strong>Кристаллов реактора</strong> (160 за крутку) до жёсткого гаранта во всех пяти баннерах Silver Palace 1.0 — и добавьте ещё не собранные награды из <strong>146 стартовых круток</strong>, чтобы проверить, хватит ли на <strong>Золушку (Cinderella)</strong> до 4 января 2027. Калькулятор по-прежнему считает худший случай <strong>жёсткого гаранта</strong>. Письмо от 19 декабря раскрыло софт-пити лимитного персонажа с 66-й крутки до 30% на 99-й.",
         "sec_h": "1. Калькулятор жёсткого гаранта и Кристаллов реактора",
         "banners": [
             {"id": "lim_char", "name": "Временный репертуар (100)", "full": "Временный репертуар — Месть муравья (Золушка / Cinderella)", "max": 100, "cost": 160, "shot": "Выстрелы суждения", "rate": "0,4% лимит / 1,4% итог 5★ · гарант 100 · переносится"},
@@ -364,7 +365,7 @@ PITY_COPY = {
         "freebies_h": "Добавить ещё не собранные стартовые награды 1.0 (по желанию)",
         "freebies_sub": "Отметьте источники, которые ещё не забрали — в расчёт добавится только валюта, подходящая для выбранного баннера.",
         "freebies": [
-            {"id": "f_code", "label": "Промокод SILVERPALACE1214", "sub": "+1 600 Кристаллов реактора (10 круток · до 21 дек 2026)", "crys": 1600, "j": 0, "s": 0},
+            {"id": "f_code", "label": "Промокод SILVERPALACE1214", "sub": "+1 600 Кристаллов реактора (10 круток · до 21 дек 2026, 23:59 UTC+8)", "crys": 1600, "j": 0, "s": 0},
             {"id": "f_open", "label": "Opening Sign In (вход в игру)", "sub": "+10 Выстрелов суждения (только лимитный персонаж)", "crys": 0, "j": 10, "s": 0},
             {"id": "f_fort", "label": "Fortnight of Deduction (14 дней)", "sub": "+10 Выстрелов суждения + 20 симуляции (+ бесплатная 5★ Синтия II)", "crys": 0, "j": 10, "s": 20},
             {"id": "f_grow", "label": "A Tale of Growth (прогресс)", "sub": "+1 200 Кристаллов реактора + 50 Выстрелов симуляции", "crys": 1200, "j": 0, "s": 50},
@@ -400,10 +401,11 @@ PITY_COPY = {
             ("Новичок «Поднимается занавес»", "Выстрелы симуляции", "50 круток (40 выстр.)", "экв. 6 400", "Скидка 20% (8 билетов за 10 круток). Закрывается после 50 круток, не переносится."),
         ],
         "code_h": "Стартовый промокод (действует до 21 декабря 2026)",
-        "code_p": '<strong>7 активных промокодов (проверено 17 дек 2026):</strong> введите <code>SILVERPALACE1214</code> до <strong>21 декабря 2026</strong> ради <strong>1 600 Кристаллов реактора</strong> (10 круток), 30 000 унций и Everburning Chainsword <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Скопировано!\'">Копировать SILVERPALACE1214</button>. Ещё 6 кодов на ресурсы (по 20 000 унций + книги опыта и закладки): <code>JPOOH</code>, <code>SP1214</code>, <code>SP777</code>, <code>SP888</code>, <code>SILVERGIFT</code> и <code>SILVERPALACESPB</code>. Также заберите на почте <strong>подарок за 11 млн загрузок</strong> (20 Выстрелов суждения + 10 Выстрелов дедукции за 15–17 декабря).',
+        "code_p": '<strong>7 активных промокодов (проверено 20 дек 2026):</strong> введите <code>SILVERPALACE1214</code> до <strong>21 декабря 2026, 23:59 UTC+8</strong> ради <strong>1 600 Кристаллов реактора</strong> (10 круток), 30 000 унций и Everburning Chainsword <button type="button" class="sp-copy" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText(\'SILVERPALACE1214\');this.textContent=\'Скопировано!\'">Копировать SILVERPALACE1214</button>. Ещё 6 кодов на ресурсы (по 20 000 унций + книги опыта и закладки): <code>JPOOH</code>, <code>SP1214</code>, <code>SP777</code>, <code>SP888</code>, <code>SILVERGIFT</code> и <code>SILVERPALACESPB</code>. Также заберите на почте <strong>подарок за 11 млн загрузок</strong> (20 Выстрелов суждения + 10 Выстрелов дедукции за 15–17 декабря). Письмо от 19 декабря также выслало компенсацию за баг гаранта (по 10 Выстрелов суждения, дедукции и симуляции) плюс 5★ Assistant Résumé Folder и 5★ Mysteries of the Unwitting.',
         "src_h": "Проверенные источники данных",
         "src_li": (
             '<li>Официальные уведомления Elementa Games о баннерах релиза 1.0 (12–14 дек 2026) — гаранты 100/80, шансы 0,4%/1,4%/1,5% и перенос.</li>'
+            '<li><a href="https://dotgg.gg/silver-palace/silver-palace-a-letter-from-silver-studio/" target="_blank" rel="noopener noreferrer">Письмо Silver Studio</a> (19 дек 2026) — софт-пити лимитного персонажа с 66-й крутки до 30% на 99-й; жёсткий гарант остаётся 100 / 80. Исправление бага счётчика и компенсация почтой.</li>'
             '<li>Prydwen Silver Palace Banners (12 дек 2026) — сроки Фазы 1 (Золушка, 14 дек — 4 янв) и пул баннера новичка.</li>'
             '<li>Showgamer RU («Гарант в Silver Palace», 14 дек 2026) и разбор 146 стартовых круток TOPUPlive / LDShop.</li>'
         ),
@@ -414,8 +416,8 @@ PITY_COPY = {
         "more_2_p": "Все инструменты BuffForge для Silver Palace на одной странице.",
         "faq_h": "4. Частые вопросы о гаче и гаранте",
         "faq": [
-            ("Почему на релизе обсуждают пропавший софт-пити?",
-             "В гайдах с беты фигурировал гарант 80 круток и мягкий гарант. В финальных правилах релиза 14 декабря Elementa закрепила жёсткий гарант 100 круток на лимитного персонажа (0,4% база / 1,4% итог) и 80 на мотив без подтверждённого софт-пити."),
+            ("Есть ли опубликованный софт-пити?",
+             "Да. В письме Silver Studio от 19 декабря 2026 Elementa пишет, что правила действуют с запуска: начиная с 66-й крутки каждого цикла Временного репертуара базовый шанс текущего лимитного 5★ растёт с каждой круткой и достигает 30% на 99-й. Жёсткий гарант остаётся 100 на лимитного персонажа и 80 на мотив и стандарт. Этот калькулятор по-прежнему считает худший случай жёсткого гаранта. В том же письме исправили баг, из-за которого счётчик лимитного гаранта в некоторых случаях ставился на 90 / 70, и с 19 декабря начали рассылать компенсацию почтой."),
             ("Сбрасывается ли счётчик 100 круток при проигрыше 50/50?",
              "Нет. Выпадение стандартного 5★ не сбрасывает прогресс к целевому лимитному герою или мотиву — счётчик обнуляется только при получении эксклюзивного 5★."),
             ("Можно ли крутить Золушку за Выстрелы симуляции?",
@@ -665,7 +667,7 @@ def build_pity(lang):
             "name": c["title"], "description": c["desc"],
             "url": BASE + canon, "inLanguage": lang,
             "applicationCategory": "GameApplication", "operatingSystem": "Any modern browser",
-            "datePublished": "2026-12-16", "dateModified": "2026-12-16",
+            "datePublished": "2026-12-16", "dateModified": "2026-12-20",
             "offers": {"@type": "Offer", "price": "0"},
         },
     ]
