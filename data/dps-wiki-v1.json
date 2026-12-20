@@ -572,6 +572,28 @@
    "status": "Community-reference checked"
   },
   {
+   "id": "pet-gift-box",
+   "type": "Pet",
+   "name": "Gift Box",
+   "effect": "Soul Gain",
+   "value": "+5%",
+   "unlock": "Spend 1 Rush Point in Supply Rush (v1.0.10).",
+   "source": "https://store.steampowered.com/news/app/5135440/view/671762173709516966",
+   "version": "v1.0.10",
+   "status": "Official Steam patch notes, checked 20 Dec 2026"
+  },
+  {
+   "id": "pet-rudy",
+   "type": "Pet",
+   "name": "Rudy",
+   "effect": "Movement Speed",
+   "value": "+10%",
+   "unlock": "Spend a total of 3,000 Rush Points in Supply Rush (v1.0.10).",
+   "source": "https://store.steampowered.com/news/app/5135440/view/671762173709516966",
+   "version": "v1.0.10",
+   "status": "Official Steam patch notes, checked 20 Dec 2026"
+  },
+  {
    "id": "stage-normal-1-1",
    "type": "Stage",
    "name": "Normal 1-1",
@@ -5131,7 +5153,7 @@
    "name": "Worn Compass",
    "effect": "Hidden",
    "value": "not obtainable",
-   "unlock": "Hidden until its pack is out. Hidden since v1.0.3. The v1.0.6 wiki page, checked 22 Nov 2026, still says it is not obtainable. Not counted among the nine obtainable pets.",
+   "unlock": "Hidden until its pack is out. Hidden since v1.0.3. Still not obtainable as of 20 Dec 2026. Not counted among the 11 obtainable pets.",
    "obtainable": false,
    "source": "https://dpsquad.wiki/updates",
    "version": "v1.0.6 note",

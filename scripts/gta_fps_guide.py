@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """GTA 6 PS5 60 FPS guide (EN + RU). Reader question, then a short free setup.
 
-Checked 7 December 2026:
+Checked 20 December 2026:
 - Digital Foundry console comparison: 30 fps target, no 40/60 mode, Pro steadier
 - smoovplay v0.3.8 README drawings for Connect your PS5 and Frame rate
-- smoovplay v0.3.14 release (published 2026-11-28 02:53 UTC): steps checked
+- smoovplay v0.3.17 release (published 2026-12-16 04:26 UTC): steps checked
   against this build. Installer still not code-signed. No sha256 is published
   here; use the assets on the GitHub release.
-- v0.3.12 notes (not restated in v0.3.14): Auto may pick Half, F fullscreens
+- v0.3.12 notes (not restated in v0.3.17): Auto may pick Half, F fullscreens
   the window's own monitor
 - compare page: GTA VI clips are still Rockstar's An Extended Look as a simulated stream;
   the live PS5 recording is Gotham Knights. No live GTA 6 PS5 demo.
@@ -20,10 +20,10 @@ No HDCP instructions. No millisecond figures.
 from shell import BASE, breadcrumb_jsonld, crumbs_html, page
 
 DF = "https://www.digitalfoundry.net/features/gta-6-ps5-vs-ps5-pro-xbox-series-x-and-series-s-which-console-plays-best"
-SP_REL = "https://github.com/smoovplay/smoovplay/releases/tag/v0.3.14"
+SP_REL = "https://github.com/smoovplay/smoovplay/releases/tag/v0.3.17"
 SP_REL_012 = "https://github.com/smoovplay/smoovplay/releases/tag/v0.3.12"
 SP_README = "https://github.com/smoovplay/smoovplay/blob/v0.3.8/README.md"
-SP_README_NEW = "https://github.com/smoovplay/smoovplay/blob/v0.3.14/README.md"
+SP_README_NEW = "https://github.com/smoovplay/smoovplay/blob/v0.3.17/README.md"
 SP_COMPARE = "https://smoovplay.github.io/compare/"
 CK_CONF = "https://chiaki-ng.github.io/chiaki-ng/setup/configuration/"
 SLUG = "60-fps-ps5"
@@ -184,7 +184,7 @@ def en():
              shot(
                  "/assets/gta-6/smoov-connect.webp", 800, 688,
                  "SmoovPlay illustration: Connect your PS5, with Remote Play, optional wake from rest, and PSN sign-in in chiaki-ng.",
-                 "From the %s (v0.3.8, MIT): their drawing of <b>Connect your PS5</b>. Wake-from-rest is optional; the menu names are on %s. Not a photo from our PC, not a v0.3.14 screenshot, and not GTA 6 on a console."
+                 "From the %s (v0.3.8, MIT): their drawing of <b>Connect your PS5</b>. Wake-from-rest is optional; the menu names are on %s. Not a photo from our PC, not a v0.3.17 screenshot, and not GTA 6 on a console."
                  % (readme, A(CK_CONF, "chiaki-ng's configuration page")),
              )),
             ("Pair the controller",
@@ -194,7 +194,7 @@ def en():
              shot(
                  "/assets/gta-6/smoov-framerate.webp", 800, 666,
                  "SmoovPlay illustration: Frame rate set to 60 fps, with Auto-detect.",
-                 "From the same v0.3.8 README: <b>Frame rate</b> on 60 fps, beside <b>Auto-detect</b>. An illustration of the control, not our screenshot and not a v0.3.14 screenshot.",
+                 "From the same v0.3.8 README: <b>Frame rate</b> on 60 fps, beside <b>Auto-detect</b>. An illustration of the control, not our screenshot and not a v0.3.17 screenshot.",
              )),
         ],
         "keys_h": "Keys",
@@ -219,7 +219,7 @@ def en():
                 "While SmoovPlay is open, leave NVIDIA Smooth Motion, AMD Fluid Motion Frames, and Lossless Scaling off.",
             ]),
             ("Check the download", [
-                "The steps on this page were checked against v0.3.14, published 28 November 2026 at 02:53 UTC. The drawings above stay the v0.3.8 README illustrations. The installer is still not code-signed. This page does not publish a sha256. Compare the file with the assets on that GitHub release.",
+                "The steps on this page were checked against v0.3.17, published 16 December 2026 at 04:26 UTC. That release notes 60 fps output was unaffected and setup steps are unchanged. The drawings above stay the v0.3.8 README illustrations. The installer is still not code-signed. This page does not publish a sha256. Compare the file with the assets on that GitHub release.",
                 "Leave Windows protection as it is. Do not type a PSN password into any site except the sign-in the app opens.",
             ]),
             ("If the picture hitches", [
@@ -246,7 +246,7 @@ def en():
             A(DF, "Digital Foundry: GTA 6 on PS5, PS5 Pro, Xbox Series X and Series S") + " — 30 FPS target, no 40 or 60 mode.",
             A(SP_REL, "SmoovPlay Releases") + " — the only download. Own code is MIT. The Remote Play client it uses, chiaki-ng, is AGPL-3.0.",
             A(SP_README, "SmoovPlay README at v0.3.8") + " — the drawings on this page, hardware labels, Connect your PS5, Play, and the M key.",
-            A(SP_REL, "SmoovPlay v0.3.14") + " — the release these steps were checked against. Installer still unsigned; use the assets on that page. " + A(SP_REL_012, "v0.3.12") + " is the older note for Auto picking Half and F using the window’s monitor. " + A(SP_README_NEW, "README at v0.3.14") + ".",
+            A(SP_REL, "SmoovPlay v0.3.17") + " — the release these steps were checked against. Installer still unsigned; use the assets on that page. " + A(SP_REL_012, "v0.3.12") + " is the older note for Auto picking Half and F using the window’s monitor. " + A(SP_README_NEW, "README at v0.3.17") + ".",
             A(SP_COMPARE, "SmoovPlay compare page") + " — GTA VI clips are a simulated trailer; the live PS5 clip is Gotham Knights.",
             A(CK_CONF, "chiaki-ng configuration") + " — Remote Play and Link Device menu names. chiaki-ng does not add frames.",
         ],
@@ -319,7 +319,7 @@ def ru():
              shot(
                  "/assets/gta-6/smoov-connect.webp", 800, 688,
                  "Рисунок SmoovPlay: экран Connect your PS5 — Remote Play, необязательное пробуждение и вход в PSN через chiaki-ng.",
-                 "Из %s (v0.3.8, MIT): их рисунок экрана <b>Connect your PS5</b>. Пробуждение из покоя необязательно; названия пунктов — на %s. Это не фото с нашего компьютера, не скриншот v0.3.14 и не GTA 6 на приставке."
+                 "Из %s (v0.3.8, MIT): их рисунок экрана <b>Connect your PS5</b>. Пробуждение из покоя необязательно; названия пунктов — на %s. Это не фото с нашего компьютера, не скриншот v0.3.17 и не GTA 6 на приставке."
                  % (readme, A(CK_CONF, "странице настройки chiaki-ng")),
              )),
             ("Подключите геймпад",
@@ -329,7 +329,7 @@ def ru():
              shot(
                  "/assets/gta-6/smoov-framerate.webp", 800, 666,
                  "Рисунок SmoovPlay: частота кадров стоит на 60 fps, рядом кнопка Auto-detect.",
-                 "Из того же README v0.3.8: <b>Frame rate</b> на 60 fps и кнопка <b>Auto-detect</b>. Рисунок органа управления, не наш скриншот и не скриншот v0.3.14.",
+                 "Из того же README v0.3.8: <b>Frame rate</b> на 60 fps и кнопка <b>Auto-detect</b>. Рисунок органа управления, не наш скриншот и не скриншот v0.3.17.",
              )),
         ],
         "keys_h": "Клавиши",
@@ -354,7 +354,7 @@ def ru():
                 "Пока открыта SmoovPlay, NVIDIA Smooth Motion, AMD Fluid Motion Frames и Lossless Scaling должны быть выключены.",
             ]),
             ("Проверить файл", [
-                "Шаги на этой странице сверены с релизом v0.3.14, опубликованным 28 ноября 2026 года в 02:53 UTC. Рисунки выше остаются иллюстрациями README v0.3.8. Установщик по-прежнему без подписи. Дайджест sha256 здесь не публикуется. Сверьте файл с вложениями этого релиза на GitHub.",
+                "Шаги на этой странице сверены с релизом v0.3.17, опубликованным 16 декабря 2026 года в 04:26 UTC. В заметках релиза сказано, что вывод 60 fps не затронут, шаги установки не менялись. Рисунки выше остаются иллюстрациями README v0.3.8. Установщик по-прежнему без подписи. Дайджест sha256 здесь не публикуется. Сверьте файл с вложениями этого релиза на GitHub.",
                 "Защиту Windows не отключайте. Пароль PSN вводите только на странице входа, которую открывает программа.",
             ]),
             ("Если картинка дёргается", [
@@ -381,7 +381,7 @@ def ru():
             A(DF, "Digital Foundry: GTA 6 на PS5, PS5 Pro, Xbox Series X и Series S") + " — цель 30 кадров, режима 40 или 60 нет.",
             A(SP_REL, "Релизы SmoovPlay") + " — единственная загрузка. Свой код — MIT. Клиент Remote Play, которым она пользуется, chiaki-ng, — AGPL-3.0.",
             A(SP_README, "README SmoovPlay, тег v0.3.8") + " — рисунки на этой странице, пометки железа, Connect your PS5, Play и клавиша M.",
-            A(SP_REL, "SmoovPlay v0.3.14") + " — релиз, с которым сверены шаги. Установщик без подписи; берите файлы с этой страницы. " + A(SP_REL_012, "v0.3.12") + " — более старая заметка: Auto может выбрать Half, F берёт монитор окна. " + A(SP_README_NEW, "README на теге v0.3.14") + ".",
+            A(SP_REL, "SmoovPlay v0.3.17") + " — релиз, с которым сверены шаги. Установщик без подписи; берите файлы с этой страницы. " + A(SP_REL_012, "v0.3.12") + " — более старая заметка: Auto может выбрать Half, F берёт монитор окна. " + A(SP_README_NEW, "README на теге v0.3.17") + ".",
             A(SP_COMPARE, "Страница сравнения SmoovPlay") + " — ролики GTA VI это имитация трейлера; живой ролик с PS5 — Gotham Knights.",
             A(CK_CONF, "Настройка chiaki-ng") + " — названия пунктов Remote Play и Link Device. Кадры chiaki-ng не добавляет.",
         ],
@@ -458,7 +458,7 @@ def guide_page(lang):
             "description": c["desc"],
             "inLanguage": lang,
             "datePublished": "2026-11-19",
-            "dateModified": "2026-12-07",
+            "dateModified": "2026-12-20",
             "author": {"@type": "Organization", "name": "BuffForge", "url": BASE},
             "publisher": {"@type": "Organization", "name": "BuffForge", "url": BASE},
             "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + canon},
