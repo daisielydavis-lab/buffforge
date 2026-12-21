@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Build Desktop Pension Squad v1.0.10 Supply Rush Calculator & Pet Planner (EN + RU).
+"""Build Desktop Pension Squad Supply Rush Calculator & Pet Planner (EN + RU).
 
-Verified against official Steam Patch Notes v1.0.10 (Dec 9–10, 2026, Build 27279257):
+Verified against official Steam Patch Notes v1.0.10 (Dec 9–10, 2026, Build 27279257),
+v1.0.11 (Dec 17, 2026), and the year-end roadmap update (Dec 17, 2026):
 https://store.steampowered.com/news/app/5135440/view/671762173709516966
+https://store.steampowered.com/news/app/5135440/view/1852363463727708
+https://store.steampowered.com/news/app/5135440/view/1852363463727877
 
 Run: cd <repo root> && python3 scripts/build_dps_supply_rush.py
 """
@@ -15,6 +18,8 @@ from shell import BASE, breadcrumb_jsonld, crumbs_html, page  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEAM_V110 = "https://store.steampowered.com/news/app/5135440/view/671762173709516966"
+STEAM_V111 = "https://store.steampowered.com/news/app/5135440/view/1852363463727708"
+STEAM_ROADMAP = "https://store.steampowered.com/news/app/5135440/view/1852363463727877"
 
 STYLE = """<style>
 .sr-wrap{max-width:980px;margin:0 auto;padding:24px 20px 68px}
@@ -80,13 +85,13 @@ STYLE = """<style>
 
 COPY = {
     "en": {
-        "title": "DPS Supply Rush Calculator v1.0.10: Rush Points & Rudy Pet — BuffForge",
-        "desc": "Desktop Pension Squad v1.0.10 Supply Rush planner: calculate 720 Rush Points cap overflow time, runs & gift chests (5 pts/run), Rudy 3,000-pt pet unlock ETA, and guaranteed rarities.",
+        "title": "DPS Supply Rush Calculator v1.0.11: Rush Points & Rudy Pet — BuffForge",
+        "desc": "Desktop Pension Squad Supply Rush planner on the v1.0.11 client: calculate 720 Rush Points cap overflow time, runs & gift chests (5 pts/run), Gift Box and Rudy pet unlocks, and guaranteed rarities.",
         "crumb": "Supply Rush Calculator",
-        "pill1": "PATCH v1.0.10 · BUILD 27279257",
-        "pill2": "Updated Dec 16, 2026",
+        "pill1": "CLIENT v1.0.11 · SUPPLY RUSH FROM v1.0.10",
+        "pill2": "Updated Dec 20, 2026",
         "h1": "DPS Supply Rush Calculator: Rush Points Cap, Chests &amp; Rudy Pet Planner",
-        "lede": "Plan your <strong>v1.0.10 Supply Rush</strong> runs without letting Rush Points cap out at 720 (3 days). Every full run costs <strong>5 Rush Points</strong> (3 minibosses × 1 + final boss × 2) for <strong>4 guaranteed Gift Chests</strong>, regenerating at <strong>10 points/hour</strong> (240/day) even offline.",
+        "lede": "Plan your <strong>Supply Rush</strong> runs on the <strong>v1.0.11</strong> client without letting Rush Points cap out at 720 (3 days). Every full run costs <strong>5 Rush Points</strong> (3 minibosses × 1 + final boss × 2) for <strong>4 guaranteed Gift Chests</strong>, regenerating at <strong>10 points/hour</strong> (240/day) even offline.",
         "cap_h": "1. Rush Points &amp; Cap Overflow",
         "cap_sub": "Enter your current Rush Points (0–720) to see how many runs and chests you have ready and when storage overflows.",
         "cur_l": "Current Rush Points (max 720)",
@@ -128,10 +133,10 @@ COPY = {
             "<li><strong>Separate chest limits:</strong> Supply Rush chests have their own separate acquisition limit, and regular chest limits are now tracked separately per difficulty.</li>"
             "<li><strong>Supply Rush vs. Regular Stages:</strong> Supply Rush focuses on <strong>Equipment &amp; Boss Tickets</strong>; Regular Stages remain the source for <strong>Materials &amp; Attachments</strong>.</li>"
         ),
-        "warn": "<strong>Known Issue (Dec 11) &amp; Upcoming Schedule:</strong> If you run out of Rush Points during Supply Rush and return to the Main Stage, <strong>Stage Repeat turns off automatically</strong> — remember to re-toggle it when AFK farming. Next week’s update (Dec 17) adds the free <strong>Santa Girl Diana</strong> skin, followed by Chapter 6 (Abyss) on Dec 24.",
+        "warn": "<strong>v1.0.11 (Dec 17) &amp; year-end schedule:</strong> If you run out of Rush Points during Supply Rush and return to the Main Stage, <strong>Stage Repeat turns off automatically</strong> — remember to re-toggle it when AFK farming. v1.0.11 shipped Dec 17 with <strong>Gear Slot Enhancement</strong>, <strong>three free Christmas skins</strong> (Santa Girl Diana, Giftcutter Chopper, Gift Elf Geumeum), and removal of the low-stage EXP and Soul penalties. The Dec 17 roadmap removed <strong>Chapter 6</strong> from the current schedule. <strong>Dec 24:</strong> new Soul farming dungeon, Trade DLC, and new Engraving upgrades. <strong>Dec 31:</strong> new refinement material dungeon, Chopper and Geumeum skins, quality-of-life changes, and an accessory stat rework. Sources: <a href=\"" + STEAM_V111 + "\" target=\"_blank\" rel=\"noopener noreferrer\">v1.0.11 patch notes</a> and <a href=\"" + STEAM_ROADMAP + "\" target=\"_blank\" rel=\"noopener noreferrer\">year-end roadmap update</a>.",
         "more_h": "More Desktop Pension Squad Tools",
         "more_fuse_t": "DPS Fuse or Salvage Calculator →",
-        "more_fuse_p": "Check verified v1.0.9 9-item fusion odds across all 10 brackets and plan 90%–99% upgrade targets.",
+        "more_fuse_p": "Check 9-item fusion odds across all 10 brackets (v1.0.9 table, unchanged in v1.0.11) and plan 90%–99% upgrade targets.",
         "more_wiki_t": "DPSquad Wiki Search →",
         "more_wiki_p": "Search heroes, skills, equipment, and stage tables across the DPS fan wiki extract.",
         "faq_h": "Supply Rush FAQ",
@@ -160,13 +165,13 @@ COPY = {
         },
     },
     "ru": {
-        "title": "Калькулятор Supply Rush в DPS v1.0.10: очки Rush и питомец Rudy — BuffForge",
-        "desc": "Планировщик Supply Rush для Desktop Pension Squad v1.0.10: время до капа 720 Rush Points, число забегов и сундуков (5 очков/забег), срок открытия питомца Rudy (3 000 очков) и минимальная редкость.",
+        "title": "Калькулятор Supply Rush в DPS v1.0.11: очки Rush и питомец Rudy — BuffForge",
+        "desc": "Планировщик Supply Rush для Desktop Pension Squad на клиенте v1.0.11: время до капа 720 Rush Points, число забегов и сундуков (5 очков/забег), питомцы Gift Box и Rudy и минимальная редкость.",
         "crumb": "Калькулятор Supply Rush",
-        "pill1": "ПАТЧ v1.0.10 · СБОРКА 27279257",
-        "pill2": "Обновлено 16 дек 2026",
+        "pill1": "КЛИЕНТ v1.0.11 · SUPPLY RUSH С v1.0.10",
+        "pill2": "Обновлено 20 дек 2026",
         "h1": "Калькулятор Supply Rush в DPS: кап Rush Points, сундуки и питомец Rudy",
-        "lede": "Планируйте забеги <strong>Supply Rush (v1.0.10)</strong> без переполнения лимита в 720 очков (3 дня). Полный забег стоит <strong>5 Rush Points</strong> (3 мини-босса × 1 + финальный босс × 2) и даёт <strong>4 гарантированных подарочных сундука</strong>. Восстановление — <strong>10 очков/час</strong> (240 в день), включая офлайн.",
+        "lede": "Планируйте забеги <strong>Supply Rush</strong> на клиенте <strong>v1.0.11</strong> без переполнения лимита в 720 очков (3 дня). Полный забег стоит <strong>5 Rush Points</strong> (3 мини-босса × 1 + финальный босс × 2) и даёт <strong>4 гарантированных подарочных сундука</strong>. Восстановление — <strong>10 очков/час</strong> (240 в день), включая офлайн.",
         "cap_h": "1. Очки Rush Points и время до капа",
         "cap_sub": "Укажите текущие Rush Points (0–720), чтобы увидеть доступные забеги, сундуки и точное время заполнения капа.",
         "cur_l": "Текущие Rush Points (макс. 720)",
@@ -208,10 +213,10 @@ COPY = {
             "<li><strong>Раздельные лимиты сундуков:</strong> у Supply Rush отдельный лимит сундуков, а обычные лимиты теперь считаются отдельно для каждой сложности.</li>"
             "<li><strong>Supply Rush против обычных этапов:</strong> в Supply Rush фармятся <strong>снаряжение и Boss Tickets</strong>; на обычных этапах — <strong>материалы и Attachments</strong>.</li>"
         ),
-        "warn": "<strong>Известный баг (11 декабря) и ближайшие обновления:</strong> когда Rush Points заканчиваются и отряд возвращается на основной этап, <strong>Stage Repeat отключается автоматически</strong> — не забывайте включать его обратно при AFK-фарме. На следующей неделе (17 дек) выйдет бесплатный скин <strong>Santa Girl Diana</strong>, а 24 декабря — 6-я глава (Abyss).",
+        "warn": "<strong>v1.0.11 (17 дек) и график до конца года:</strong> когда Rush Points заканчиваются и отряд возвращается на основной этап, <strong>Stage Repeat отключается автоматически</strong> — не забывайте включать его обратно при AFK-фарме. 17 декабря вышла v1.0.11: <strong>усиление слотов снаряжения</strong>, <strong>три бесплатных рождественских скина</strong> (Santa Girl Diana, Giftcutter Chopper, Gift Elf Geumeum) и снятие штрафов EXP и Soul на низких этапах. В дорожной карте от 17 декабря <strong>глава 6</strong> снята с текущего графика. <strong>24 декабря:</strong> новое подземелье фарма Soul, DLC Trade и новые улучшения Engraving. <strong>31 декабря:</strong> новое подземелье материалов заточки, скины Chopper и Geumeum, правки удобства и переработка характеристик аксессуаров. Источники: <a href=\"" + STEAM_V111 + "\" target=\"_blank\" rel=\"noopener noreferrer\">патчноуты v1.0.11</a> и <a href=\"" + STEAM_ROADMAP + "\" target=\"_blank\" rel=\"noopener noreferrer\">обновление дорожной карты</a>.",
         "more_h": "Другие инструменты Desktop Pension Squad",
         "more_fuse_t": "Калькулятор слияния и разбора DPS →",
-        "more_fuse_p": "Проверенные шансы слияния 9 предметов (v1.0.9) для всех 10 диапазонов и планировщик цели 90%–99%.",
+        "more_fuse_p": "Шансы слияния 9 предметов для всех 10 диапазонов (таблица v1.0.9, без изменений в v1.0.11) и планировщик цели 90%–99%.",
         "more_wiki_t": "Поиск по вики DPSquad →",
         "more_wiki_p": "Поиск героев, навыков, снаряжения и этапов по выгрузке фанатской вики DPS.",
         "faq_h": "Частые вопросы по Supply Rush",
@@ -451,7 +456,7 @@ def build_lang(lang):
             "name": c["title"], "description": c["desc"],
             "url": BASE + canon, "inLanguage": lang,
             "applicationCategory": "GameApplication", "operatingSystem": "Any modern browser",
-            "datePublished": "2026-12-16", "dateModified": "2026-12-16",
+            "datePublished": "2026-12-16", "dateModified": "2026-12-20",
             "offers": {"@type": "Offer", "price": "0"},
         },
     ]

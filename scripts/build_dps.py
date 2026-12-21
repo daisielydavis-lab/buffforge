@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build the Desktop Pension Squad Fusion Calculator V2 (EN + RU).
 
-Verified against https://dpsquad.wiki/workshop (game client v1.0.9,
-Steam build 27112704, read 2026-12-09). Includes pre-v1.0.8 comparison
-(client v1.0.2, build 26611958) and Upgrade Planner (target confidence
-calculator). No invented rows, no fabricated Soul prices.
+Official notes checked 20 Dec 2026 are v1.0.11. Fusion odds remain the
+verified v1.0.9 Workshop table (https://dpsquad.wiki/workshop, Steam build
+27112704, read 2026-12-09); v1.0.10/v1.0.11 did not change those rates.
+Includes pre-v1.0.8 comparison (client v1.0.2, build 26611958) and Upgrade
+Planner (target confidence calculator). No invented rows, no fabricated Soul prices.
 
 Run:  cd <repo root> && python3 scripts/build_dps.py
 """
@@ -20,17 +21,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 COPY = {
     "en": {
-        "title": "DPS Fusion Calculator v1.0.9: Odds & Planner — BuffForge",
-        "desc": "Verified v1.0.9 (build 27112704) Desktop Pension Squad 9-item fusion odds for all 10 brackets, Upgrade Planner, pre-v1.0.8 diff, and Soul EV.",
+        "title": "DPS Fusion Calculator v1.0.11: Odds & Planner — BuffForge",
+        "desc": "Desktop Pension Squad v1.0.11 client: 9-item fusion odds remain the verified v1.0.9 table (build 27112704) for all 10 brackets, with Upgrade Planner, pre-v1.0.8 diff, and Soul EV. Soul prices stay user-entered.",
         "crumb": "Fuse or Salvage Calculator",
-        "kicker": "Desktop Pension Squad · Workshop v1.0.9",
-        "h1": "DPS Fusion Calculator: v1.0.9 Odds, Upgrade Planner & Salvage",
+        "kicker": "Desktop Pension Squad · Client v1.0.11",
+        "h1": "DPS Fusion Calculator: v1.0.11 Odds, Upgrade Planner & Salvage",
         "lede": ("Nine unequipped items of the same category, rarity, and level bracket fuse into one. "
-                 "Check verified v1.0.9 client odds across all 10 brackets, compare old vs. new patch rates, "
+                 "Check fusion odds across all 10 brackets (v1.0.9 table, unchanged in v1.0.11), compare old vs. new patch rates, "
                  "plan how many items you need for 90%/95%/99% confidence, or compare expected Soul."),
-        "pill": "v1.0.9 · build 27112704",
+        "pill": "v1.0.11 · fusion table v1.0.9",
         "banner": ('Verified against <a href="https://dpsquad.wiki/workshop" target="_blank" rel="noopener noreferrer">DPSquad Wiki</a> '
-                   '(game client <strong>v1.0.9, Steam build 27112704</strong>, read 9 Dec 2026). '
+                   '(game client <strong>v1.0.9, Steam build 27112704</strong>, read 9 Dec 2026). Official v1.0.11 notes checked 20 Dec 2026 did not change these fusion rates. '
                    'Includes the v1.0.8/v1.0.9 fusion buffs (Epic→Legendary raised to 80.00%/80.25%, Legendary→Immortal raised to 50.00%/50.17%) '
                    'with live comparison against the pre-v1.0.8 table (build 26611958). '
                    'Listed percentages are normalized so each roll sums to 100%. Soul salvage prices remain user-entered. '
@@ -61,7 +62,7 @@ COPY = {
         "planner_actual": "Actual chance",
         "planner_apply": "Use this stock",
         "planner_note": "Calculated for independent 9-item fusions without recycling outputs; no pity is modeled. High probability is not a guarantee.",
-        "outcomes_h": "Possible outcomes (v1.0.9)",
+        "outcomes_h": "Possible outcomes (v1.0.9 table, current in v1.0.11)",
         "curve_h": "Chance over more fusions",
         "soul_sum": "Optional: compare Soul (enter sell prices)",
         "soul_help": "Salvage pays the item’s sell price in Soul. There is no single official “Soul table” — leave fields blank if you don’t know. Blank is unknown, not zero.",
@@ -83,7 +84,7 @@ COPY = {
             ("How does fusion work in Desktop Pension Squad?",
              "Fill nine Workshop cube slots with unequipped items of one category, one rarity, and a required level inside the chosen bracket. All nine are consumed and one item comes out from the recipe’s list. Each bracket unlocks based on your highest-level hero (the Workshop has no separate level of its own). Source: DPSquad Wiki / Workshop."),
             ("Where do these odds come from?",
-             "All 10 level brackets were transcribed directly from the DPSquad Wiki Workshop page for game client v1.0.9, Steam build 27112704 (read 9 Dec 2026). Historical pre-v1.0.8 comparison values come from client v1.0.2, build 26611958. Listed rounded percentages are normalized so one roll sums to 100%."),
+             "All 10 level brackets were transcribed directly from the DPSquad Wiki Workshop page for game client v1.0.9, Steam build 27112704 (read 9 Dec 2026). Official v1.0.10 and v1.0.11 notes did not change those fusion rates. Historical pre-v1.0.8 comparison values come from client v1.0.2, build 26611958. Listed rounded percentages are normalized so one roll sums to 100%. Soul prices stay user-entered."),
             ("When does salvaging make sense?",
              "Salvaging converts 1–9 unequipped items into Soul equal to their sell prices. Fusing only wins on raw Soul if expected output sell value exceeds 9× the input sell price. Even when direct salvage pays more Soul, fusing can still be worthwhile when you need the higher-rarity item itself."),
         ],
@@ -111,7 +112,7 @@ COPY = {
             "fuseN": "fusions",
             "fuseShort1": "fuse",
             "fuseShortN": "fuses",
-            "footnote": "{stock} input items → {n} complete nine-piece {fw}. Independent draws assumed; v1.0.9 odds normalized. No pity is modeled.",
+            "footnote": "{stock} input items → {n} complete nine-piece {fw}. Independent draws assumed; v1.0.9 odds (unchanged in v1.0.11) normalized. No pity is modeled.",
             "expectedBatch": "Expected in this batch: {n}",
             "normalized": "normalized {p}",
             "diffChanged": "Updated in v1.0.8 / verified v1.0.9",
@@ -138,24 +139,24 @@ COPY = {
             "resetDone": "Calculator reset.",
             "copied": "Results copied.",
             "copyFail": "Copy is blocked in this browser; select and copy the results manually.",
-            "copyTitle": "DPS: Desktop Pension Squad — Fusion Calculator v1.0.9 (BuffForge)",
-            "copySrc": "Source: dpsquad.wiki/workshop (game client v1.0.9, Steam build 27112704, read 9 Dec 2026). Independent rolls, no pity.",
+            "copyTitle": "DPS: Desktop Pension Squad — Fusion Calculator v1.0.11 (BuffForge)",
+            "copySrc": "Source: dpsquad.wiki/workshop (game client v1.0.9, Steam build 27112704, read 9 Dec 2026; fusion rates unchanged in v1.0.11). Independent rolls, no pity.",
             "listed": "{g}: {p} listed",
             "appliedPlan": "Set batch stock to {items} items ({n} fusions).",
         },
     },
     "ru": {
-        "title": "Калькулятор слияния DPS v1.0.9 и планировщик — BuffForge",
-        "desc": "Проверенные шансы слияния 9 предметов DPS v1.0.9 (сборка 27112704) по всем 10 диапазонам, планировщик цели, сравнение с до v1.0.8 и Soul.",
+        "title": "Калькулятор слияния DPS v1.0.11 и планировщик — BuffForge",
+        "desc": "Клиент Desktop Pension Squad v1.0.11: шансы слияния 9 предметов остаются таблицей v1.0.9 (сборка 27112704) по всем 10 диапазонам, планировщик цели, сравнение с до v1.0.8 и Soul. Цены Soul вводит игрок.",
         "crumb": "Калькулятор слияния и разбора",
-        "kicker": "Desktop Pension Squad · Мастерская v1.0.9",
-        "h1": "Калькулятор слияния DPS: шансы v1.0.9, планировщик и Soul",
+        "kicker": "Desktop Pension Squad · Клиент v1.0.11",
+        "h1": "Калькулятор слияния DPS: шансы v1.0.11, планировщик и Soul",
         "lede": ("Девять снятых предметов одной категории, редкости и диапазона сливаются в один. "
-                 "Проверьте проверенные шансы клиента v1.0.9 для всех 10 диапазонов, сравните с таблицей до v1.0.8, "
+                 "Проверьте шансы слияния для всех 10 диапазонов (таблица v1.0.9, без изменений в v1.0.11), сравните с таблицей до v1.0.8, "
                  "рассчитайте запас предметов под шанс 90%/95%/99% или сравните разбор на Soul."),
-        "pill": "v1.0.9 · сборка 27112704",
+        "pill": "v1.0.11 · таблица слияния v1.0.9",
         "banner": ('Сверено с <a href="https://dpsquad.wiki/workshop" target="_blank" rel="noopener noreferrer">DPSquad Wiki</a> '
-                   '(клиент игры <strong>v1.0.9, сборка Steam 27112704</strong>, чтение 9 дек 2026). '
+                   '(клиент игры <strong>v1.0.9, сборка Steam 27112704</strong>, чтение 9 дек 2026). Официальные заметки v1.0.11 на 20 дек 2026 эти шансы слияния не меняли. '
                    'Учтены бафы слияния v1.0.8/v1.0.9 (Epic→Legendary повышен до 80,00%/80,25%, Legendary→Immortal до 50,00%/50,17%) '
                    'с наглядным сравнением со старой таблицей до v1.0.8 (сборка 26611958). '
                    'Проценты приведены к сумме 100%. Цены продажи Soul вводит игрок. '
@@ -186,7 +187,7 @@ COPY = {
         "planner_actual": "Фактический шанс",
         "planner_apply": "Подставить в расчёт",
         "planner_note": "Расчёт для независимых слияний по 9 предметов без повторного вложения выпавших вещей; pity не моделируется. Высокий шанс не гарантирует успех.",
-        "outcomes_h": "Возможные исходы (v1.0.9)",
+        "outcomes_h": "Возможные исходы (таблица v1.0.9, актуальна в v1.0.11)",
         "curve_h": "Шанс при большем числе слияний",
         "soul_sum": "Необязательно: сравнить Soul (укажите цены продажи)",
         "soul_help": "Разбор даёт Soul, равный цене продажи предмета. Единой официальной «таблицы Soul» нет — если не знаете цену, оставьте поле пустым. Пустое поле — неизвестно, а не ноль.",
@@ -208,7 +209,7 @@ COPY = {
             ("Как работает слияние в Desktop Pension Squad?",
              "Положите девять снятых предметов одной категории, редкости и диапазона уровней в куб мастерской. Все девять расходуются, а выходит один предмет из списка рецепта. Каждый диапазон открывается по уровню вашего самого прокачанного героя (у самой мастерской отдельного уровня нет). Источник: DPSquad Wiki / Workshop."),
             ("Откуда взяты эти вероятности?",
-             "Все 10 диапазонов уровней перенесены напрямую со страницы DPSquad Wiki / Workshop для клиента игры v1.0.9, сборка Steam 27112704 (проверено 9 декабря 2026). Исторические данные для сравнения — клиент v1.0.2, сборка 26611958. Округлённые проценты нормализованы до 100%."),
+             "Все 10 диапазонов уровней перенесены напрямую со страницы DPSquad Wiki / Workshop для клиента игры v1.0.9, сборка Steam 27112704 (проверено 9 декабря 2026). Официальные заметки v1.0.10 и v1.0.11 эти шансы слияния не меняли. Исторические данные для сравнения — клиент v1.0.2, сборка 26611958. Округлённые проценты нормализованы до 100%. Цены Soul вводит игрок."),
             ("Когда выгоднее разбирать на Soul?",
              "Разбор превращает 1–9 снятых предметов в Soul по их цене продажи. Слияние выигрывает по Soul только если ожидаемая стоимость выхода выше девяти цен входа. Даже если прямой разбор даёт больше Soul, слияние может быть полезно ради самого предмета более высокой редкости."),
         ],
@@ -236,7 +237,7 @@ COPY = {
             "fuseN": "слияний",
             "fuseShort1": "раз",
             "fuseShortN": "раз",
-            "footnote": "{stock} входных предметов → {n} полных слияний по 9 шт. Независимые броски; шансы v1.0.9 нормализованы. Pity не учитывается.",
+            "footnote": "{stock} входных предметов → {n} полных слияний по 9 шт. Независимые броски; шансы v1.0.9 (без изменений в v1.0.11) нормализованы. Pity не учитывается.",
             "expectedBatch": "Ожидается в этой партии: {n}",
             "normalized": "норм. {p}",
             "diffChanged": "Обновлено в v1.0.8 / сверено в v1.0.9",
@@ -263,8 +264,8 @@ COPY = {
             "resetDone": "Калькулятор сброшен.",
             "copied": "Результаты скопированы.",
             "copyFail": "Копирование заблокировано в этом браузере; выделите и скопируйте результаты вручную.",
-            "copyTitle": "DPS: Desktop Pension Squad — Калькулятор слияния v1.0.9 (BuffForge)",
-            "copySrc": "Источник: dpsquad.wiki/workshop (клиент v1.0.9, сборка Steam 27112704, чтение 9 дек 2026). Независимые броски, без pity.",
+            "copyTitle": "DPS: Desktop Pension Squad — Калькулятор слияния v1.0.11 (BuffForge)",
+            "copySrc": "Источник: dpsquad.wiki/workshop (клиент v1.0.9, сборка Steam 27112704, чтение 9 дек 2026; шансы слияния без изменений в v1.0.11). Независимые броски, без pity.",
             "listed": "{g}: {p} указано",
             "appliedPlan": "В партию подставлено {items} предметов ({n} слияний).",
         },

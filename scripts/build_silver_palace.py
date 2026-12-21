@@ -316,6 +316,7 @@ PITY_COPY = {
         "src_h": "Verified Data Sources",
         "src_li": (
             '<li>Elementa Games Official Launch Banner Notices (Dec 12–14, 2026) — 100/80 hard pity, 0.4%/1.4%/1.5% rates, and carry-over rules.</li>'
+            '<li><a href="https://dotgg.gg/silver-palace/silver-palace-a-letter-from-silver-studio/" target="_blank" rel="noopener noreferrer">A Letter from Silver Studio</a> (Dec 19, 2026) — limited-character soft pity from pull 66 to 30% at pull 99; hard pity remains 100 / 80. Pity-counter bug fix and mail compensation.</li>'
             '<li>Prydwen Silver Palace Banner Schedule (Dec 12, 2026) — Phase 1 Cinderella (Dec 14 – Jan 4) and Debut Performance 5★ pool.</li>'
             '<li>Showgamer RU Gacha Guide &amp; TOPUPlive / LDShop Launch Breakdown (Dec 11–14, 2026) — 146 free launch pulls itemized by currency type.</li>'
         ),
@@ -406,6 +407,7 @@ PITY_COPY = {
         "src_h": "Проверенные источники данных",
         "src_li": (
             '<li>Официальные уведомления Elementa Games о баннерах релиза 1.0 (12–14 дек 2026) — гаранты 100/80, шансы 0,4%/1,4%/1,5% и перенос.</li>'
+            '<li><a href="https://dotgg.gg/silver-palace/silver-palace-a-letter-from-silver-studio/" target="_blank" rel="noopener noreferrer">Письмо Silver Studio</a> (19 дек 2026) — софт-пити лимитного персонажа с 66-й крутки до 30% на 99-й; жёсткий гарант остаётся 100 / 80. Исправление бага счётчика и компенсация почтой.</li>'
             '<li>Prydwen Silver Palace Banners (12 дек 2026) — сроки Фазы 1 (Золушка, 14 дек — 4 янв) и пул баннера новичка.</li>'
             '<li>Showgamer RU («Гарант в Silver Palace», 14 дек 2026) и разбор 146 стартовых круток TOPUPlive / LDShop.</li>'
         ),
@@ -667,7 +669,7 @@ def build_pity(lang):
             "name": c["title"], "description": c["desc"],
             "url": BASE + canon, "inLanguage": lang,
             "applicationCategory": "GameApplication", "operatingSystem": "Any modern browser",
-            "datePublished": "2026-12-16", "dateModified": "2026-12-16",
+            "datePublished": "2026-12-16", "dateModified": "2026-12-20",
             "offers": {"@type": "Offer", "price": "0"},
         },
     ]
