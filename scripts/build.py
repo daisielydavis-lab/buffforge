@@ -3028,6 +3028,16 @@ def not_found_page(lang="en"):
 
 CHANGELOG_ENTRIES = [
     {
+        "date": "2026-12-21",
+        "game": "Multi-game",
+        "en": ("Silver Palace 66-Pull Soft Pity & Free Dual 5★ Selectors, ROB RUN Christmas Update & DoW IV Crusade Mode",
+               "Updated Silver Palace Pity Calculator for the Dec 19 Silver Studio Letter: soft pity confirmed from pull 66 on all 4 banners (30% peak at 99 on Limited Character / 14.4% Motive / 35.8% Standard), added the +30 Shots apology mail checkbox, noted free 5★ character & Motive selectors, and flagged SILVERPALACE1214 expiring Dec 21. Added highlights for ROB RUN's Dec 18 Christmas Update (gift boxes, 2-seat police car, Steam Awards finalist) and Dawn of War IV Patch 2 + 2027 Crusade Mode roadmap."),
+        "ru": ("Silver Palace: софт-пити с 66-й крутки и два 5★ селектора, рождественский патч ROB RUN и Crusade Mode в DoW IV",
+               "Обновили калькулятор гаранта Silver Palace по письму от 19 декабря: подтверждён софт-пити с 66-й крутки на всех 4 баннерах (пик 30% на 99-й для персонажа / 14,4% мотив / 35,8% стандарт), добавлен чекбокс на 30 круток компенсации, указаны бесплатные 5★ селекторы и дедлайн SILVERPALACE1214 (21 дек). Также отметили рождественское обновление ROB RUN от 18 дек и Patch 2 / Crusade Mode в Dawn of War IV."),
+        "url_en": "/silver-palace/pity-calculator/",
+        "url_ru": "/ru/silver-palace/pity-calculator/",
+    },
+    {
         "date": "2026-12-17",
         "game": "Multi-game",
         "en": ("PoE 2 1.0.0c + Hotfixes, AION 2 Season 2 Live & Known Issues, DPS v1.0.11 & 7 Silver Palace Codes",
