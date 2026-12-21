@@ -3028,14 +3028,14 @@ def not_found_page(lang="en"):
 
 CHANGELOG_ENTRIES = [
     {
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "game": "Multi-game",
-        "en": ("DPS v1.0.11 wiki & Supply Rush, ROB RUN Christmas rules, Silver Palace soft pity, PoE 2 couch co-op, AION 2 S2 cleanup, GTA 6 patch notes",
-               "Updated Desktop Pension Squad wiki, hub, and homepage cards to official v1.0.11 (11 obtainable pets: Gift Box and Rudy; Worn Compass still unavailable; fusion rates unchanged). Supply Rush calculator now reflects the Dec 17 skins, Chapter 6 removal, and Dec 24/31 roadmap. ROB RUN jail and loot pages note the Dec 18 raid-block surrender rule and unpublished Christmas loot prices. Silver Palace pity FAQ cites the Dec 19 soft-pity disclosure. PoE 2 1.0 guide notes PlayStation multi-account couch co-op reenabled in 1.0.0c. AION 2 Season 2 guide drops the pre-launch countdown. GTA 6 60 FPS guide checks SmoovPlay v0.3.17; Wanted helper records the Dec 8 patch."),
-        "ru": ("DPS v1.0.11: вики и Supply Rush, рождественские правила ROB RUN, софт-пити Silver Palace, кооп PoE 2, правки AION 2 и GTA 6",
-               "Вики, хаб и карточки Desktop Pension Squad обновлены до официальной v1.0.11 (11 доступных питомцев: Gift Box и Rudy; Worn Compass по-прежнему недоступен; шансы слияния не менялись). Калькулятор Supply Rush отражает скины 17 дек, снятие главы 6 и план на 24/31 дек. Страницы срока и добычи ROB RUN отмечают правило сдачи при raid block 18 дек и отсутствие официальных цен рождественской добычи. FAQ гаранта Silver Palace ссылается на раскрытие софт-пити 19 дек. Гайд PoE 2 1.0 отмечает, что патч 1.0.0c вернул диванный кооп с несколькими аккаунтами на PlayStation. Гайд 2 сезона AION 2 убирает предстартовый отсчёт. Гайд 60 FPS GTA 6 сверен с SmoovPlay v0.3.17; помощник по розыску фиксирует патч 8 дек."),
-        "url_en": "/desktop-pension-squad/wiki/",
-        "url_ru": "/ru/desktop-pension-squad/wiki/",
+        "en": ("Silver Palace 66-Pull Soft Pity & Free Dual 5★ Selectors, ROB RUN Christmas Update & DoW IV Crusade Mode",
+               "Updated Silver Palace Pity Calculator for the Dec 19 Silver Studio Letter: soft pity confirmed from pull 66 on all 4 banners (30% peak at 99 on Limited Character / 14.4% Motive / 35.8% Standard), added the +30 Shots apology mail checkbox, noted free 5★ character & Motive selectors, and flagged SILVERPALACE1214 expiring Dec 21. Added highlights for ROB RUN's Dec 18 Christmas Update (gift boxes, 2-seat police car, Steam Awards finalist) and Dawn of War IV Patch 2 + 2027 Crusade Mode roadmap."),
+        "ru": ("Silver Palace: софт-пити с 66-й крутки и два 5★ селектора, рождественский патч ROB RUN и Crusade Mode в DoW IV",
+               "Обновили калькулятор гаранта Silver Palace по письму от 19 декабря: подтверждён софт-пити с 66-й крутки на всех 4 баннерах (пик 30% на 99-й для персонажа / 14,4% мотив / 35,8% стандарт), добавлен чекбокс на 30 круток компенсации, указаны бесплатные 5★ селекторы и дедлайн SILVERPALACE1214 (21 дек). Также отметили рождественское обновление ROB RUN от 18 дек и Patch 2 / Crusade Mode в Dawn of War IV."),
+        "url_en": "/silver-palace/pity-calculator/",
+        "url_ru": "/ru/silver-palace/pity-calculator/",
     },
     {
         "date": "2026-12-17",
