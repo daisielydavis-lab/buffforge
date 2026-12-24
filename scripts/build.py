@@ -3028,6 +3028,16 @@ def not_found_page(lang="en"):
 
 CHANGELOG_ENTRIES = [
     {
+        "date": "2026-12-24",
+        "game": "Multi-game",
+        "en": ("PoE 2 Patch 1.0.1, AION 2 Dramatha & 6th Stigma, DPS v1.0.12 Soul Dungeon & Silver Palace Codes",
+               "Updated Path of Exile 2 for Patch 1.0.1 (Dec 23: Trap limit 5→7, Cyclone +28%, Crossbow mana cuts, Shaper of Storms/Winter merge, new supports & uniques). Updated AION 2 Season 2 Guide for the Dec 23 patch (Nest of the Dead Dramatha live, 6th Stigma slot, Combat Info Tracker HUD, PvP burst nerf). Noted Desktop Pension Squad v1.0.12 (Dec 24: Soul Dungeon, Trade Slot Expansion, 2 Christmas skins). Marked Silver Palace code SILVERPALACE1214 expired (Dec 21) with 4 active codes remaining."),
+        "ru": ("PoE 2 1.0.1, Dramatha и 6-я стигма в AION 2, DPS v1.0.12 (Soul Dungeon) и коды Silver Palace",
+               "Обновили Path of Exile 2 под патч 1.0.1 (23 дек: лимит ловушек 5→7, Cyclone +28%, меньше маны у арбалетов, объединение Shaper of Storms/Winter). Обновили гайд AION 2 под патч 23 дек (Nest of the Dead Dramatha, 6-я стигма, HUD-трекер, нерф бурста в PvP). Отметили DPS v1.0.12 (24 дек: Soul Dungeon, слоты торговли, 2 зимних скина). Пометили SILVERPALACE1214 истёкшим (21 дек), осталось 4 активных кода."),
+        "url_en": "/aion-2/season-2-guide/",
+        "url_ru": "/ru/aion-2/season-2-guide/",
+    },
+    {
         "date": "2026-12-21",
         "game": "Multi-game",
         "en": ("Silver Palace 66-Pull Soft Pity & Free Dual 5★ Selectors, ROB RUN Christmas Update & DoW IV Crusade Mode",
