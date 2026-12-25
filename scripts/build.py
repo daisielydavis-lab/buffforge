@@ -3028,6 +3028,16 @@ def not_found_page(lang="en"):
 
 CHANGELOG_ENTRIES = [
     {
+        "date": "2026-12-25",
+        "game": "Multi-game",
+        "en": ("Silver Palace Codes Cleanup & PoE 2 1.0.1 Hotfixes 1–4",
+               "Updated Silver Palace Pity Calculator (EN/RU) to match the Dec 23–25 code check: 4 active codes remaining (SP1214, SP777, SP888, SILVERGIFT) and 3 expired (SILVERPALACE1214, JPOOH, SILVERPALACESPB). Logged Path of Exile 2 Patch 1.0.1 Hotfixes 1–4 (Dec 23–24: Hotfix 3 restores chaining projectile copying for Tornado Shot, Blazing Vortex & Tempest of the Snowy Peaks and fixes Pale Sovereign's Demand weapon mod affinities; Hotfixes 1/2/4 address crashes)."),
+        "ru": ("Очистка кодов Silver Palace и хотфиксы 1–4 для PoE 2 1.0.1",
+               "Обновили калькулятор гаранта Silver Palace (EN/RU) по проверке на 23–25 дек: осталось 4 активных кода (SP1214, SP777, SP888, SILVERGIFT), 3 истекли (SILVERPALACE1214, JPOOH, SILVERPALACESPB). Отметили хотфиксы 1–4 для Path of Exile 2 1.0.1 (23–24 дек: Hotfix 3 вернул копирование цепных снарядов для Tornado Shot, Blazing Vortex и Tempest of the Snowy Peaks и исправил расчёт Pale Sovereign's Demand; Hotfixes 1/2/4 — исправления вылетов)."),
+        "url_en": "/silver-palace/pity-calculator/",
+        "url_ru": "/ru/silver-palace/pity-calculator/",
+    },
+    {
         "date": "2026-12-24",
         "game": "Multi-game",
         "en": ("PoE 2 Patch 1.0.1, AION 2 Dramatha & 6th Stigma, DPS v1.0.12 Soul Dungeon & Silver Palace Codes",
