@@ -9,10 +9,11 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 
-CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag1">'
+CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag2">'
 
 CONFIGS = {
     "aion-2/index.html": {
+        "wrap": True,
         "kicker": "AION 2 // Tools &amp; Economy Dossier",
         "img": "/assets/aion-2/season-missions-kr-ui.webp",
         "alt": "AION 2 Season Missions interface showing weekly progress and rewards",
@@ -41,6 +42,7 @@ CONFIGS = {
         "insert_mode": "after_first_h1_block",
     },
     "desktop-pension-squad/index.html": {
+        "wrap": True,
         "kicker": "Desktop Pension Squad // Hub &amp; Field Guide",
         "img": "/assets/dps/heroes-roster-ui.webp",
         "alt": "Desktop Pension Squad heroes roster and squad formation screen",
@@ -89,7 +91,7 @@ def build_hero_block(cfg):
     meta_html = "".join(f'<span><b>{k}</b>{v}</span>' for k, v in cfg["meta"])
     return (
         f'\n<!-- editorial-v3-hero:start -->\n'
-        f'<div class="mg-v3-hero mg-wrap">'
+        f'<div class="mg-v3-hero{" mg-wrap" if cfg.get("wrap") else ""}">'
         f'<p class="sec-label" style="margin:0 0 8px">{cfg["kicker"]}</p>'
         f'<div class="mg-v3-meta">{meta_html}</div>'
         f'<figure class="mg-v3-plate"><div class="mg-v3-frame">'

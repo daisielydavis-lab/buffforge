@@ -1,4 +1,4 @@
-/* BuffForge Editorial V3 — Light Archival Magazine Theme (EN prototype rollout) */
+/* BuffForge Editorial V3 — Light Archival Magazine Theme (v3mag2, unified EN 6-page system) */
 body{background:#F7F3EC!important;color:#181512!important}
 .hdr,.site-hdr,header{background:#F7F3EC!important;border-bottom:1px solid #C9C0B1!important;color:#181512!important}
 .hdr a,.site-hdr a,header a{color:#181512!important}
@@ -19,25 +19,42 @@ footer a,.ftr a,.site-ftr a{color:#181512!important}
   --mg-serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
 }
 
-/* Container unification */
-.mg-wrap, main .wrap, main.tracker-page, .hub-main, .dps-wrap, .sr-wrap{
+/* ===== 1. UNIFIED 1180PX PAGE GRID (desktop & mobile) ===== */
+.wrap, main .wrap, main.wrap, .sr-wrap, .mg-wrap,
+.v3-gstrip-wrap, .v3-hub-hero, .v3-hub-subnav-in, .hub-workspace{
   max-width:1180px!important;
+  width:100%!important;
   margin-left:auto!important;
   margin-right:auto!important;
-  box-sizing:border-box;
+  padding-left:28px!important;
+  padding-right:28px!important;
+  box-sizing:border-box!important;
+}
+/* Nested .wrap/.mg-wrap should NOT double-pad */
+main .wrap .wrap, main .wrap .mg-v3-hero,
+.tracker .mg-v3-hero, .sr-wrap .mg-v3-hero,
+.v3-hub-hero .wrap, .hub-workspace .wrap{
+  padding-left:0!important;
+  padding-right:0!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
 }
 
-/* Eliminate generic SaaS rounded-white-card soup */
-.hub-section, .hub-hero, .hub-card, .tool-card, .card,
-.dps-card, .dps-hero, .dps-sec, .dps-tbl-wrap, .dps-src,
-.sr-card, .sr-hero, .sr-sec, .sr-tbl-wrap, .sr-src,
-.tracker, .tracker-panel, .panel, .am-src, .faq-card{
-  background:transparent!important;
+/* Strip generic SaaS rounded boxes & shadows globally inside main */
+main .card, main .panel, main .hub-section, main .hub-card, main .hub-tool,
+main .hub-guide-card, main .hub-calc, main .hub-side-item, main .tool-card,
+main .sr-card, main .sr-sec, main .sr-tbl-wrap, main .sr-hero, main .sr-kpi,
+main .sr-pet, main .sr-warn, main .dps-planner, main .dps-diff,
+main .dps-diff-card, main .dps-pl-kpi, main .comparison-box, main .soul-box,
+main .decision, main .stat, main .outcome-row, main .data-banner,
+main .tool-hero, main .v3-hub-hero, main .v3-hub-hero-artcard,
+main .v3-gstrip, main .v3-mpill, main .v3-crest, main .tracker, main .reset-card{
   border-radius:0!important;
   box-shadow:none!important;
 }
 
-/* Editorial typography overrides */
+/* ===== 2. EDITORIAL TYPOGRAPHY ===== */
 main h1{
   font-family:var(--mg-serif)!important;
   color:var(--mg-ink)!important;
@@ -48,11 +65,11 @@ main h1{
 main h2{
   font-family:var(--mg-serif)!important;
   color:var(--mg-ink)!important;
-  border-bottom:2px solid var(--mg-ink);
-  padding-bottom:8px;
-  margin-top:28px;
+  border-bottom:2px solid var(--mg-ink)!important;
+  padding-bottom:8px!important;
+  margin-top:28px!important;
 }
-main .sec-label, main .eyebrow, main .kicker{
+main .sec-label, main .eyebrow, main .kicker, main .dps-pl-eyebrow{
   font-family:var(--mono)!important;
   font-size:11px!important;
   letter-spacing:.16em!important;
@@ -60,92 +77,395 @@ main .sec-label, main .eyebrow, main .kicker{
   color:var(--mg-accent)!important;
   font-weight:700!important;
 }
+main .crumbs{
+  font-size:12px!important;
+  color:var(--mg-muted)!important;
+  margin:18px 0 12px!important;
+}
+main .crumbs a{
+  color:var(--mg-ink)!important;
+  text-decoration:none!important;
+  border-bottom:1px solid var(--mg-rule)!important;
+}
 
-/* Editorial wide Hero plate */
+/* ===== 3. SHARED EDITORIAL HERO PLATE ===== */
 .mg-v3-hero{
-  margin:14px 0 26px;
-  padding:22px 0 20px;
-  border-top:2px solid var(--mg-ink);
-  border-bottom:2px solid var(--mg-ink);
+  margin:18px 0 28px!important;
+  padding:18px 0 20px!important;
+  border-top:2px solid var(--mg-ink)!important;
+  border-bottom:2px solid var(--mg-ink)!important;
+  background:transparent!important;
+  overflow:visible!important;
 }
 .mg-v3-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:18px;
-  padding:10px 0;
-  margin:0 0 16px;
-  border-top:1px solid var(--mg-rule);
-  border-bottom:1px solid var(--mg-rule);
-  font-family:var(--mono);
-  font-size:11.5px;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--mg-muted);
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:10px 22px!important;
+  padding:10px 0!important;
+  margin:0 0 16px!important;
+  border-top:1px solid var(--mg-rule)!important;
+  border-bottom:1px solid var(--mg-rule)!important;
+  font-family:var(--mono)!important;
+  font-size:11.5px!important;
+  letter-spacing:.05em!important;
+  text-transform:uppercase!important;
+  color:var(--mg-muted)!important;
+  background:transparent!important;
 }
-.mg-v3-meta b{color:var(--mg-ink);margin-right:6px}
-.mg-v3-plate{margin:0}
+.mg-v3-meta span{white-space:normal!important;overflow:visible!important}
+.mg-v3-meta b{color:var(--mg-ink)!important;margin-right:6px!important;font-weight:700!important}
+.mg-v3-plate{margin:0!important;border:0!important;padding:0!important}
 .mg-v3-frame{
-  overflow:hidden;
-  border:1px solid var(--mg-ink);
+  overflow:hidden!important;
+  border:1px solid var(--mg-ink)!important;
   aspect-ratio:21/8;
   background:#1A1D24;
 }
 .mg-v3-frame img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 38%;
-  display:block;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 38%!important;
+  display:block!important;
 }
 .mg-v3-plate figcaption{
   display:flex;
   justify-content:space-between;
   gap:12px;
   flex-wrap:wrap;
-  padding:7px 0;
-  border-bottom:1px dotted var(--mg-rule);
-  font-family:var(--mono);
-  font-size:11.5px;
-  color:var(--mg-muted);
+  padding:7px 0!important;
+  border-bottom:1px dotted var(--mg-rule)!important;
+  font-family:var(--mono)!important;
+  font-size:11.5px!important;
+  color:var(--mg-muted)!important;
 }
 .mg-v3-plate figcaption b{
-  color:var(--mg-ink);
+  color:var(--mg-ink)!important;
   text-transform:uppercase;
   letter-spacing:.08em;
 }
 
-/* Paper-tinted tool panels & inputs */
-.tracker, .dps-panel, .dps-card, .sr-card, .hub-tool-grid > a, .tool-tile{
+/* ===== 4. HUBS (/aion-2/ & /desktop-pension-squad/) — REMOVE ALL WHITE ROUNDED HERO/PILLS ===== */
+.v3-gstrip-wrap{
+  background:transparent!important;
+  padding-top:16px!important;
+  padding-bottom:0!important;
+}
+.v3-gstrip{
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid var(--mg-rule)!important;
+  padding:0 0 10px!important;
+  margin:0!important;
+}
+.v3-gtabs{gap:6px!important}
+.v3-gtab{
+  border-radius:0!important;
+  border:1px solid transparent!important;
+  background:transparent!important;
+  color:var(--mg-soft)!important;
+  font-family:var(--mono)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:.04em!important;
+  padding:6px 12px!important;
+}
+.v3-gtab:hover{border-color:var(--mg-ink)!important;color:var(--mg-ink)!important}
+.v3-gtab.active{
+  background:var(--mg-ink)!important;
+  color:var(--mg-paper)!important;
+  border-color:var(--mg-ink)!important;
+}
+
+.v3-hub-hero{
+  background:transparent!important;
+  border:0!important;
+  border-bottom:2px solid var(--mg-ink)!important;
+  padding-top:26px!important;
+  padding-bottom:26px!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+.v3-hub-hero-bg{display:none!important}
+.v3-hub-hero-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr)!important;
+  gap:32px!important;
+  align-items:end!important;
+  padding:0!important;
+}
+.v3-hub-hero-left{
+  background:transparent!important;
+  padding:0!important;
+  border:0!important;
+}
+.v3-crest{
+  background:transparent!important;
+  border:0!important;
+  padding:0!important;
+  margin:0 0 12px!important;
+  color:var(--mg-accent)!important;
+  font-family:var(--mono)!important;
+  font-size:11px!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+  font-weight:700!important;
+}
+.v3-hero-sub{
+  font-family:var(--mg-serif)!important;
+  font-size:17px!important;
+  line-height:1.58!important;
+  color:var(--mg-soft)!important;
+  border-left:2px solid var(--mg-ink)!important;
+  padding-left:16px!important;
+  margin:14px 0 18px!important;
+}
+.v3-metrics{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:0!important;
+  border-top:1px solid var(--mg-rule)!important;
+  border-bottom:1px solid var(--mg-rule)!important;
+  padding:10px 0!important;
+}
+.v3-mpill{
+  background:transparent!important;
+  border:0!important;
+  border-right:1px solid var(--mg-rule)!important;
+  padding:2px 16px 2px 0!important;
+  margin:0 16px 0 0!important;
+  font-family:var(--mono)!important;
+  font-size:11.5px!important;
+  color:var(--mg-ink)!important;
+  text-transform:uppercase!important;
+  letter-spacing:.05em!important;
+}
+.v3-mpill:last-child{border-right:0!important}
+.v3-hub-hero-artcard{
+  background:var(--mg-paper2)!important;
+  border:1px solid var(--mg-ink)!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.v3-hub-hero-artcard img{display:block!important;width:100%!important;height:auto!important;border-radius:0!important}
+.v3-hub-hero-artcap{
+  background:var(--mg-paper2)!important;
+  border-top:1px solid var(--mg-ink)!important;
+  color:var(--mg-muted)!important;
+  font-family:var(--mono)!important;
+  font-size:11px!important;
+  padding:7px 10px!important;
+}
+.v3-hub-subnav{
+  background:var(--mg-paper2)!important;
+  border-top:0!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  margin-bottom:22px!important;
+}
+.v3-hub-subnav-in{padding-top:8px!important;padding-bottom:8px!important}
+.v3-hub-subnav a{
+  border-radius:0!important;
+  font-family:var(--mono)!important;
+  font-size:11.5px!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  color:var(--mg-ink)!important;
+}
+.v3-hub-subnav a:hover{color:var(--mg-accent)!important}
+
+.hub-tool, .hub-guide-card{
+  background:var(--mg-paper2)!important;
+  border:0!important;
+  border-top:2px solid var(--mg-ink)!important;
+  border-bottom:1px solid var(--mg-rule)!important;
+  padding:16px 18px!important;
+}
+.hub-tool:hover, .hub-guide-card:hover{
+  background:#E8E0D1!important;
+  border-top-color:var(--mg-accent)!important;
+}
+.hub-calc{
+  background:var(--mg-paper2)!important;
+  border:0!important;
   border-top:2px solid var(--mg-ink)!important;
   border-bottom:1px solid var(--mg-ink)!important;
-  border-left:0!important;
-  border-right:0!important;
+}
+.hub-calc-chrome{background:transparent!important;border-bottom:1px solid var(--mg-rule)!important}
+.hub-side-item{
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid var(--mg-rule)!important;
+  padding:10px 0!important;
+}
+.hub-chip, .badge, .live-pill, .art-credit, .source-pill, .sr-status, .dps-diff-pill, .sr-pill{
+  border-radius:0!important;
+  font-family:var(--mono)!important;
+  font-size:11px!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  border:1px solid var(--mg-ink)!important;
+  background:transparent!important;
+  color:var(--mg-ink)!important;
+  padding:3px 8px!important;
+}
+.live-pill, .badge.hot, .sr-pill.live{
+  background:var(--mg-accent-bg)!important;
+  border-color:var(--mg-accent)!important;
+  color:var(--mg-accent)!important;
+}
+main .btn, main .btn-primary, main .btn-secondary, main .btn-ghost,
+main .preset-btn, main .sr-preset, main .dps-pl-btn{
+  border-radius:0!important;
+  font-family:var(--mono)!important;
+  font-size:12px!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  box-shadow:none!important;
+}
+main .btn-primary, main .preset-btn.active, main .sr-preset.active, main .dps-pl-btn.active{
+  background:var(--mg-ink)!important;
+  border:1px solid var(--mg-ink)!important;
+  color:var(--mg-paper)!important;
+}
+main .btn-secondary, main .btn-ghost, main .preset-btn, main .sr-preset, main .dps-pl-btn{
+  background:transparent!important;
+  border:1px solid var(--mg-ink)!important;
+  color:var(--mg-ink)!important;
+}
+main .hub-searchbox{
+  border-radius:0!important;
+  border:0!important;
+  border-bottom:2px solid var(--mg-ink)!important;
+  background:rgba(255,255,255,.55)!important;
+}
+
+/* ===== 5. DAILY TRACKER (/aion-2/daily-tracker/) — FIX LEFT SHIFT & CLIPPING ===== */
+.tracker{
+  max-width:100%!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  overflow:visible!important;
+}
+.tracker > header{
+  background:transparent!important;
+  border:0!important;
+  padding:6px 0 12px!important;
+  text-align:left!important;
+}
+.tracker > header h1{
+  font-size:clamp(2rem,4vw,3.1rem)!important;
+  margin:0 0 8px!important;
+}
+.tracker .resets{
+  margin:0 0 22px!important;
+  gap:16px!important;
+}
+.tracker .reset-card{
   background:var(--mg-paper2)!important;
-  padding:18px 20px!important;
+  border:0!important;
+  border-top:2px solid var(--mg-ink)!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  padding:16px 18px!important;
 }
-.hub-grid, .tool-grid, .hub-tools{
-  display:grid;
-  gap:18px!important;
+
+/* ===== 6. FUSE CALCULATOR (/desktop-pension-squad/fuse-salvage-calculator/) ===== */
+.tool-hero{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr)!important;
+  gap:28px!important;
+  align-items:end!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  padding:12px 0 22px!important;
+  margin:0!important;
 }
-.hub-grid > *, .tool-grid > *, .hub-tools > *{
+.tool-hero h1{font-size:clamp(2rem,3.8vw,3rem)!important;margin:6px 0 10px!important}
+.tool-hero .lede{
+  font-family:var(--mg-serif)!important;
+  font-size:16.5px!important;
+  line-height:1.58!important;
+  color:var(--mg-soft)!important;
+  border-left:2px solid var(--mg-ink)!important;
+  padding-left:16px!important;
+  margin:0!important;
+}
+.data-banner{
+  background:var(--mg-paper2)!important;
+  border:0!important;
+  border-top:2px solid var(--mg-teal)!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  padding:12px 16px!important;
+  margin:0!important;
+  color:var(--mg-ink)!important;
+}
+.calc, .dps-planner, .dps-diff{
+  background:var(--mg-paper2)!important;
+  border:0!important;
+  border-top:2px solid var(--mg-ink)!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  padding:20px 22px!important;
+}
+.panel, .comparison-box, .soul-box, .decision, .dps-diff-card, .dps-pl-kpi, .stat{
+  background:var(--mg-paper)!important;
+  border:1px solid var(--mg-rule)!important;
+  padding:14px 16px!important;
+}
+.related-grid > *{
   background:var(--mg-paper2)!important;
   border:0!important;
   border-top:2px solid var(--mg-ink)!important;
   border-bottom:1px solid var(--mg-rule)!important;
   border-radius:0!important;
-  box-shadow:none!important;
-}
-.hub-grid > *:hover, .tool-grid > *:hover, .hub-tools > *:hover{
-  background:#E8E0D1!important;
-  border-top-color:var(--mg-accent)!important;
 }
 
-/* Inputs & buttons */
+/* ===== 7. SUPPLY RUSH (/desktop-pension-squad/supply-rush-calculator/) ===== */
+.sr-hero{
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  padding:12px 0 22px!important;
+  margin:0!important;
+}
+.sr-hero h1{font-size:clamp(2rem,3.8vw,3rem)!important;margin:8px 0 10px!important}
+.sr-hero .lede{
+  font-family:var(--mg-serif)!important;
+  font-size:16.5px!important;
+  line-height:1.58!important;
+  color:var(--mg-soft)!important;
+  border-left:2px solid var(--mg-ink)!important;
+  padding-left:16px!important;
+  margin:0!important;
+}
+.sr-grid{gap:22px!important;margin-top:22px!important}
+.sr-card, .sr-sec, .sr-tbl-wrap{
+  background:var(--mg-paper2)!important;
+  border:0!important;
+  border-top:2px solid var(--mg-ink)!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  padding:20px 22px!important;
+}
+.sr-kpi, .sr-pet{
+  background:var(--mg-paper)!important;
+  border:1px solid var(--mg-rule)!important;
+  padding:12px 14px!important;
+}
+.sr-warn{
+  background:var(--mg-accent-bg)!important;
+  border:0!important;
+  border-left:3px solid var(--mg-accent)!important;
+  color:var(--mg-ink)!important;
+}
+
+/* ===== 8. INPUTS, FIGURES, TABLES, LINKS & RULED FAQ ===== */
 main input[type="number"], main input[type="text"], main select{
   border-radius:0!important;
   border:0!important;
   border-bottom:1.5px solid var(--mg-ink)!important;
-  background:rgba(255,255,255,.65)!important;
+  background:rgba(255,255,255,.68)!important;
   color:var(--mg-ink)!important;
   font-family:var(--mono)!important;
   font-variant-numeric:tabular-nums!important;
@@ -155,35 +475,28 @@ main input:focus, main select:focus{
   border-bottom-color:var(--mg-accent)!important;
   outline:none!important;
 }
-main button, main .btn{
-  border-radius:0!important;
-}
-
-/* Editorial figures inside body */
-main figure:not(.mg-v3-plate){
+main figure:not(.mg-v3-plate):not(.v3-hub-hero-artcard){
   margin:20px 0!important;
   border:0!important;
   background:transparent!important;
   padding:0!important;
   max-width:100%!important;
 }
-main figure:not(.mg-v3-plate) img{
+main figure:not(.mg-v3-plate):not(.v3-hub-hero-artcard) img{
   border:1px solid var(--mg-ink)!important;
   border-radius:0!important;
   display:block!important;
   max-width:100%!important;
   height:auto!important;
 }
-main figure:not(.mg-v3-plate) figcaption{
+main figure:not(.mg-v3-plate):not(.v3-hub-hero-artcard) figcaption{
   font-family:var(--mono)!important;
   font-size:11.5px!important;
   color:var(--mg-muted)!important;
-  padding:7px 0 0!important;
-  border-bottom:1px dotted var(--mg-rule);
-  padding-bottom:6px!important;
+  padding:7px 0 6px!important;
+  border-bottom:1px dotted var(--mg-rule)!important;
 }
 
-/* Ruled data tables: numbers right-aligned tabular-nums */
 main table{
   width:100%!important;
   border-collapse:collapse!important;
@@ -217,27 +530,21 @@ main table th:not(:first-child),
 main table td:not(:first-child){
   text-align:right!important;
 }
-main table tbody tr:nth-child(even){
-  background:rgba(24,21,18,.035)!important;
-}
-main table tbody tr:hover{
-  background:var(--mg-accent-bg)!important;
-}
+main table tbody tr:nth-child(even){background:rgba(24,21,18,.035)!important}
+main table tbody tr:hover{background:var(--mg-accent-bg)!important}
 
-/* Inline editorial links */
-main .hub-section a:not(.btn):not(.hub-card):not(.tool-card),
+main .hub-section a:not(.btn):not(.hub-tool):not(.hub-guide-card):not(.v3-gtab),
 main section p a{
   color:var(--mg-accent);
   font-weight:600;
   text-decoration:none;
   border-bottom:1px solid rgba(159,18,57,.38);
 }
-main .hub-section a:not(.btn):not(.hub-card):not(.tool-card):hover,
+main .hub-section a:not(.btn):not(.hub-tool):not(.hub-guide-card):not(.v3-gtab):hover,
 main section p a:hover{
   border-bottom-color:var(--mg-accent);
 }
 
-/* Frameless ruled FAQ accordion */
 .hub-faq{
   margin-top:34px!important;
   padding:22px 0 12px!important;
@@ -253,9 +560,7 @@ main section p a:hover{
   padding:13px 0!important;
   margin:0!important;
 }
-.hub-faq details:last-of-type{
-  border-bottom:1px solid var(--mg-rule)!important;
-}
+.hub-faq details:last-of-type{border-bottom:1px solid var(--mg-rule)!important}
 .hub-faq summary{
   cursor:pointer;
   list-style:none;
@@ -280,10 +585,7 @@ main section p a:hover{
   color:var(--mg-ink);
   flex-shrink:0;
 }
-.hub-faq details[open] summary::after{
-  content:"−";
-  color:var(--mg-accent);
-}
+.hub-faq details[open] summary::after{content:"−";color:var(--mg-accent)}
 .hub-faq details p{
   margin:10px 0 2px!important;
   font-size:15px!important;
@@ -292,38 +594,14 @@ main section p a:hover{
   max-width:74ch;
 }
 
-/* Version verification strip */
-.mg-v3-ver{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font-family:var(--mono);
-  font-size:11.5px;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--mg-ink);
-  padding:5px 0;
-  border-bottom:2px solid var(--mg-teal);
-  margin:0 0 14px;
-}
-
-/* Asymmetric 2-column helper */
-.mg-v3-asym{
-  display:grid;
-  grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);
-  gap:36px;
-  align-items:start;
-  margin:22px 0;
-}
-
-/* Tablet / mobile alignment */
-@media(max-width:900px){
-  .mg-v3-asym{grid-template-columns:1fr;gap:20px}
+/* ===== 9. RESPONSIVE ===== */
+@media(max-width:940px){
+  .v3-hub-hero-grid, .tool-hero{grid-template-columns:1fr!important;gap:18px!important}
   .mg-v3-frame{aspect-ratio:16/9}
 }
 @media(max-width:640px){
-  .mg-wrap, main .wrap, main.tracker-page, .hub-main, .dps-wrap, .sr-wrap{
+  .wrap, main .wrap, main.wrap, .sr-wrap, .mg-wrap,
+  .v3-gstrip-wrap, .v3-hub-hero, .v3-hub-subnav-in, .hub-workspace{
     padding-left:16px!important;
     padding-right:16px!important;
   }
