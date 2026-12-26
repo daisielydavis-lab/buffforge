@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 
-CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag6">'
+CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag7">'
 
 CONFIGS = {
     "aion-2/index.html": {

@@ -1,4 +1,4 @@
-/* BuffForge Editorial V3 — Unified Light Archival Magazine System (v3mag6)
+/* BuffForge Editorial V3 — Unified Light Archival Magazine System (v3mag7)
  * Single source of truth for all 6 EN pages. Zero rounded SaaS cards, zero pill badges,
  * zero legacy blue-gray/mint/navy/pink leakage.
  */
@@ -500,7 +500,7 @@ main section p a:hover{border-bottom-color:#9F1239}
   main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 
-/* ===== v3mag6 FINAL POLISH ACROSS ALL 5 ROLLOUT PAGES ===== */
+/* ===== v3mag7 FINAL POLISH ACROSS ALL 5 ROLLOUT PAGES ===== */
 /* 1. Lock DPS & AION2 hub hero/dossier/workspace strictly to 1180px column */
 .v3-hub-hero, main > .mg-v3-hero.mg-wrap{
   max-width:1180px!important;
@@ -621,4 +621,42 @@ main .dps-diff-delta{
   border:1px solid #181512!important;
   background:#F7F3EC!important;
   color:#181512!important;
+}
+
+/* ===== v3mag7 FINAL MICRO-POLISH ===== */
+/* 1. Both hubs Community card (aside.hub-suggest) */
+main .hub-suggest, aside.hub-suggest{
+  background:#EFE9DD!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:2px solid #181512!important;
+  border-bottom:1px solid #181512!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#181512!important;
+}
+main .hub-suggest p{color:#4A433B!important}
+main .hub-suggest h3{font-family:var(--mg-serif)!important;color:#181512!important}
+main .hub-suggest .btn-primary{background:#181512!important;color:#F7F3EC!important;border:1px solid #181512!important;border-radius:0!important}
+
+/* 2. Fuse Results panel sharp corners, +30pp crimson hairline, UPDATED ink hairline, warm gray labels */
+main .calc > form, main .calc > div, main .panel, main .panel[aria-live], main .stats > .stat{
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+main .dps-diff-delta{
+  border-radius:0!important;
+  background:transparent!important;
+  border:1px solid #9F1239!important;
+  color:#9F1239!important;
+}
+main .dps-diff-pill{
+  border-radius:0!important;
+  background:transparent!important;
+  border:1px solid #181512!important;
+  color:#181512!important;
+}
+main .stat em, main .stat span, main .field-help, main .caveat,
+main .panel label, main .panel small, main .outcome-detail, main .outcome-meta{
+  color:#6D6458!important;
 }
