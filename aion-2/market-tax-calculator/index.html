@@ -48,7 +48,13 @@
 <header class="site-header"><div class="wrap nav"><a class="logo" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bfg)"/><path d="M16 6.2 21.6 11.4h-3.4v2.4H24v2.6h-4.4l-.8 7.4h-5.6l-.8-7.4H8v-2.6h5.8v-2.4h-3.4L16 6.2z" fill="#FFFFFF"/></svg><span class="word">BuffForge</span></a><nav class="site-nav" aria-label="Primary"><details class="navdrop"><summary>Games<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><div class="drop"><a href="/silver-palace/"><span class="dot dot-aion"></span>Silver Palace</a><a href="/desktop-pension-squad/"><span class="dot dot-dps"></span>Desktop Pension Squad</a><a href="/aion-2/"><span class="dot dot-aion"></span>AION 2</a><a href="/gta-6/"><span class="dot dot-gta"></span>GTA 6</a><a href="/rob-run/"><span class="dot dot-rob"></span>ROB RUN</a><a href="/path-of-exile-2/"><span class="dot dot-poe"></span>Path of Exile 2</a><a href="/dawn-of-war-4/"><span class="dot dot-poe"></span>Dawn of War IV</a></div></details><a href="/about/">About</a><span class="lang"><a href="/aion-2/market-tax-calculator/" class="current" aria-current="true">English</a><a href="/ru/aion-2/market-tax-calculator/" >Русский</a></span></nav></div></header>
 <style>
 body{background:#F7F3EC!important;color:#181512!important}
-.hdr,.site-hdr,header{background:#F7F3EC!important;border-bottom:1px solid #C9C0B1!important;color:#181512!important}
+.hdr,.site-hdr,.site-header,body>header{background:#F7F3EC!important;border-bottom:1.5px solid #181512!important;color:#181512!important}
+.site-header .logo .mark rect,.site-footer .mark rect{rx:0!important;ry:0!important;fill:#181512!important}
+.site-header .word,.site-footer .word{font-family:Georgia,serif!important;font-weight:700!important;color:#181512!important}
+.site-header .lang{border:1px solid #181512!important;border-radius:0!important;background:transparent!important;padding:0!important;display:inline-flex!important;overflow:hidden!important}
+.site-header .lang a{border-radius:0!important;padding:4px 10px!important;font-family:var(--mono)!important;font-size:11.5px!important;font-weight:700!important;background:transparent!important;color:#181512!important;border:0!important}
+.site-header .lang a.current{background:#181512!important;color:#F7F3EC!important}
+.site-footer .legal,.site-footer p,.site-footer li{color:#4A433B!important}
 .hdr a,.site-hdr a,header a{color:#181512!important}
 .hdr a:hover,.site-hdr a:hover,header a:hover{color:#9F1239!important}
 footer,.ftr,.site-ftr{background:#EFE9DD!important;border-top:2px solid #181512!important;color:#4E473E!important}
@@ -112,7 +118,7 @@ color:var(--ink);padding-bottom:84px;background:var(--paper)}
 .mg-tbl th:not(:first-child),.mg-tbl td:not(:first-child){text-align:right}
 .mg-tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
 .mg-tbl tbody tr:nth-child(even){background:rgba(24,21,18,.03)}
-.mg-tbl tbody tr:hover{background:var(--accent-bg)}
+.mg-tbl tbody tr:hover{background:#EFE9DD}
 .mg-tbl tr[data-load]{cursor:pointer}
 .mg-tbl tr[data-load] td:first-child{color:var(--accent);font-weight:700}
 
@@ -147,7 +153,7 @@ color:var(--ink);padding-bottom:84px;background:var(--paper)}
 .mg-prose p{font-size:16px;line-height:1.75;color:#2C2620;margin:0 0 16px}
 .mg-prose p.mg-drop::first-letter{float:left;font-family:var(--serif);font-size:3.55rem;line-height:.84;padding-right:10px;padding-top:4px;font-weight:700;color:var(--accent)}
 .mg-prose ul{margin:0 0 18px 20px;padding:0;line-height:1.75;color:#2C2620}
-.mg-prose code{font-family:var(--mono);font-size:13.5px;background:var(--paper2);color:var(--accent);padding:2px 6px}
+.mg-prose code{font-family:var(--mono);font-size:13.5px;background:var(--paper2);color:var(--ink);padding:2px 6px}
 .mg-pull{margin:24px 0;padding:18px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;color:var(--ink)}
 .mg-pull strong{color:var(--accent)}
 .mg-prose a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(159,18,57,.4)}

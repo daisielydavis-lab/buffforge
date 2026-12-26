@@ -124,7 +124,13 @@ COPY = {
 def build_lang_en_mag(c, canon, alt, hub_href, home_lbl, home_href):
     style_block = """<style>
 body{background:#F7F3EC!important;color:#181512!important}
-.hdr,.site-hdr,header{background:#F7F3EC!important;border-bottom:1px solid #C9C0B1!important;color:#181512!important}
+.hdr,.site-hdr,.site-header,body>header{background:#F7F3EC!important;border-bottom:1.5px solid #181512!important;color:#181512!important}
+.site-header .logo .mark rect,.site-footer .mark rect{rx:0!important;ry:0!important;fill:#181512!important}
+.site-header .word,.site-footer .word{font-family:Georgia,serif!important;font-weight:700!important;color:#181512!important}
+.site-header .lang{border:1px solid #181512!important;border-radius:0!important;background:transparent!important;padding:0!important;display:inline-flex!important;overflow:hidden!important}
+.site-header .lang a{border-radius:0!important;padding:4px 10px!important;font-family:var(--mono)!important;font-size:11.5px!important;font-weight:700!important;background:transparent!important;color:#181512!important;border:0!important}
+.site-header .lang a.current{background:#181512!important;color:#F7F3EC!important}
+.site-footer .legal,.site-footer p,.site-footer li{color:#4A433B!important}
 .hdr a,.site-hdr a,header a{color:#181512!important}
 .hdr a:hover,.site-hdr a:hover,header a:hover{color:#9F1239!important}
 footer,.ftr,.site-ftr{background:#EFE9DD!important;border-top:2px solid #181512!important;color:#4E473E!important}
@@ -188,7 +194,7 @@ color:var(--ink);padding-bottom:84px;background:var(--paper)}
 .mg-tbl th:not(:first-child),.mg-tbl td:not(:first-child){text-align:right}
 .mg-tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
 .mg-tbl tbody tr:nth-child(even){background:rgba(24,21,18,.03)}
-.mg-tbl tbody tr:hover{background:var(--accent-bg)}
+.mg-tbl tbody tr:hover{background:#EFE9DD}
 .mg-tbl tr[data-load]{cursor:pointer}
 .mg-tbl tr[data-load] td:first-child{color:var(--accent);font-weight:700}
 
@@ -223,7 +229,7 @@ color:var(--ink);padding-bottom:84px;background:var(--paper)}
 .mg-prose p{font-size:16px;line-height:1.75;color:#2C2620;margin:0 0 16px}
 .mg-prose p.mg-drop::first-letter{float:left;font-family:var(--serif);font-size:3.55rem;line-height:.84;padding-right:10px;padding-top:4px;font-weight:700;color:var(--accent)}
 .mg-prose ul{margin:0 0 18px 20px;padding:0;line-height:1.75;color:#2C2620}
-.mg-prose code{font-family:var(--mono);font-size:13.5px;background:var(--paper2);color:var(--accent);padding:2px 6px}
+.mg-prose code{font-family:var(--mono);font-size:13.5px;background:var(--paper2);color:var(--ink);padding:2px 6px}
 .mg-pull{margin:24px 0;padding:18px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;color:var(--ink)}
 .mg-pull strong{color:var(--accent)}
 .mg-prose a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(159,18,57,.4)}
