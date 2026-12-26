@@ -1,4 +1,4 @@
-/* BuffForge Editorial V3 — Unified Light Archival Magazine System (v3mag5)
+/* BuffForge Editorial V3 — Unified Light Archival Magazine System (v3mag6)
  * Single source of truth for all 6 EN pages. Zero rounded SaaS cards, zero pill badges,
  * zero legacy blue-gray/mint/navy/pink leakage.
  */
@@ -498,4 +498,127 @@ main section p a:hover{border-bottom-color:#9F1239}
     padding-left:16px!important;padding-right:16px!important;
   }
   main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* ===== v3mag6 FINAL POLISH ACROSS ALL 5 ROLLOUT PAGES ===== */
+/* 1. Lock DPS & AION2 hub hero/dossier/workspace strictly to 1180px column */
+.v3-hub-hero, main > .mg-v3-hero.mg-wrap{
+  max-width:1180px!important;
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.v3-hub-hero-grid{
+  max-width:100%!important;
+  width:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+main .wrap .hub-workspace, main .wrap .hub-explore, main .wrap .hub-tools{
+  padding-left:0!important;
+  padding-right:0!important;
+  max-width:100%!important;
+  width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+
+/* 2. Hub icons, Open tool, Search button, Community card */
+.hub-bullet-icon, .hub-calc-icon{
+  border-radius:0!important;
+  background:#F7F3EC!important;
+  border:1px solid #181512!important;
+  color:#181512!important;
+  box-shadow:none!important;
+}
+.hub-tool-bottom, .hub-tool-bottom a, .hub-tool-bottom span{
+  color:#9F1239!important;
+}
+.hub-searchbox button, .hub-explore button, button.hub-search-btn{
+  border-radius:0!important;
+  background:#181512!important;
+  color:#F7F3EC!important;
+  border:1px solid #181512!important;
+  font-family:var(--mono)!important;
+  text-transform:uppercase!important;
+  letter-spacing:.06em!important;
+}
+.hub-note, .hub-side .hub-note, [style*="#ECFDF5"], [style*="#F0FDFA"], [style*="#D1FAE5"], [style*="rgba(13,148,136"], [style*="rgba(12, 112, 108"]{
+  background:#EFE9DD!important;
+  border-color:#181512!important;
+  border-radius:0!important;
+  color:#4A433B!important;
+}
+
+/* 3. Tracker Live Events serif title, right-aligned countdown column, warm gray sources */
+.tracker .event{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:16px!important;
+  flex-wrap:nowrap!important;
+}
+.tracker .event > div:first-child, .tracker .event-body{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.tracker .event-name{
+  font-family:var(--mg-serif)!important;
+  font-size:16px!important;
+  font-weight:700!important;
+  color:#181512!important;
+}
+.tracker .event-detail{color:#4A433B!important}
+.tracker .event-count{
+  flex:0 0 auto!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+  margin-left:auto!important;
+}
+.tracker .sources, .tracker .sources p, .tracker .sources li, .tracker .footnotes, .tracker .disclaimer{
+  color:#6D6458!important;
+}
+.tracker .sources a{color:#9F1239!important}
+
+/* 4. Fuse Results sharp corners, +30.27pp hairline delta tag, warm gray help text */
+.panel, .results, #outcomes, .outcomes, .outcome-row, .comparison-box, .soul-box, .decision, .stat{
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+main .dps-diff-delta{
+  border-radius:0!important;
+  background:transparent!important;
+  border:1px solid #0F766E!important;
+  color:#0F766E!important;
+  padding:2px 7px!important;
+}
+.field-help, .caveat, .outcome-detail, .outcome-meta, .chance-copy, .rarity-label{
+  color:#6D6458!important;
+}
+
+/* 5. Supply Rush warm paper KPIs, warm sand progress track, warm gray mechanics prose */
+.sr-kpi{
+  background:#EFE9DD!important;
+  border:1px solid #CEC5B7!important;
+  border-radius:0!important;
+  color:#181512!important;
+}
+.sr-kpi small, .sr-kpi span, .sr-bar-lbl{
+  color:#6D6458!important;
+}
+.sr-bar{
+  background:#DCD3C6!important;
+  border-radius:0!important;
+  border:0!important;
+}
+.sr-sec p, .sr-sec li, .sr-sec td, .sr-meta, .sr-warn{
+  color:#4A433B!important;
+}
+.sr-link{
+  border-radius:0!important;
+  border:1px solid #181512!important;
+  background:#F7F3EC!important;
+  color:#181512!important;
 }
