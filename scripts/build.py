@@ -1331,7 +1331,7 @@ HUB_BODY = {
             "faq": [
                 ("How do I decide whether to fuse or salvage gear in Desktop Pension Squad?", "Nine unequipped items of the same category, rarity, and level bracket fuse into one item. Using the v1.0.9 probability table (unchanged in v1.0.11, checked Dec 20, 2026), Epic → Legendary is 80.00% (80.25% in Lv. 10–20) and Legendary → Immortal is 50.00% (50.17% in Lv. 20–30). Test your exact batch on the <a href=\"/desktop-pension-squad/fuse-salvage-calculator/\">Fuse or Salvage Calculator</a> and enter your own Soul sell prices (blank means unknown)."),
                 ("How do Rush Points and Supply Rush work?", "Introduced in v1.0.10 and unlocked after clearing Stage 9 across 16 routes, Rush Points cap at 720 and regenerate at 10 per hour even offline. Each run costs 5 points for 4 guaranteed Gift Chests (deducted only when a boss dies). Plan overflow timing and Rudy (3,000 pts) on the <a href=\"/desktop-pension-squad/supply-rush-calculator/\">Supply Rush Calculator</a>."),
-                ("Where can I look up DPS characters, skills, gear, and stages?", "Browse all 403 fan-wiki entries in the <a href=\"/desktop-pension-squad/wiki/\">Desktop Pension Squad Wiki Search</a>, sourced from the public DPSquad Wiki extract alongside Steam Early Access notes (launched November 11, 2026)."),
+                ("Where can I look up DPS characters, skills, gear, and stages?", "Browse all 408 searchable entries in the <a href=\"/desktop-pension-squad/wiki/\">Desktop Pension Squad Wiki Search</a>, sourced from the public DPSquad Wiki extract alongside Steam Early Access notes (launched November 11, 2026)."),
             ],
             "other_h": "Other games on BuffForge",
             "other": [("AION 2 tools and guides", "/aion-2/"),
@@ -2805,29 +2805,58 @@ def hub_page(game_id, lang):
     if lang == "en" and game_id == "aion-2":
         en_editorial_html = (
             '<section class="hub-section" id="aion-2-overview">'
-            '<p class="sec-label">Overview</p>'
-            '<h2>AION 2 Global Server Routine, Season 2 &amp; World Market</h2>'
-            '<p>AION 2 global servers operate on two fixed UTC reset windows: <strong>daily resets trigger at 07:00 UTC</strong> and <strong>weekly resets trigger every Wednesday at 07:00 UTC</strong>. '
-            'On <strong>December 16, 2026</strong>, <strong>Season 2</strong> launched alongside the new <strong>Brawler</strong> class. '
-            'Before planning your week, open the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> to follow live reset countdowns and check off tasks locally in your browser.</p>'
-            '<p>If you trade gear or materials for Kinah, the <strong>World Market</strong> opened on <strong>November 25, 2026</strong> as a membership-only market with <strong>10 daily listing slots</strong> and a flat <strong>20% sales tax</strong>. '
-            'Every sale keeps 80% of the listing price (<code>net = list price × 0.8</code>), so breaking even requires multiplying your buy price by 1.25 (<code>buy ÷ 0.8</code>, a 25% markup). '
-            'For example, netting 100,000 Kinah requires listing at 125,000 Kinah, while buying at 80,000 and selling at 105,000 nets 84,000 for a 4,000 profit. '
-            'Run your exact numbers on the <a href="/aion-2/market-tax-calculator/">AION 2 World Market 20% Tax Calculator</a> before spending a daily listing slot.</p>'
-            '<p>All checklist states on this hub stay in local browser storage rather than an account system, so clearing browser cache, using incognito mode, or switching devices removes saved checkmarks.</p>'
+            '<p class="sec-label">Overview &amp; Quick Reference</p>'
+            '<h2>AION 2 Global Server Reset Times &amp; World Market Rules</h2>'
+            '<p>AION 2 global servers run on fixed UTC resets: <strong>daily at 07:00 UTC</strong> and <strong>weekly every Wednesday at 07:00 UTC</strong>. '
+            '<strong>Season 2</strong> launched on <strong>December 16, 2026</strong> alongside the new <strong>Brawler</strong> class. '
+            'Track your duties on the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (local browser storage only; clearing cache, incognito mode, or switching devices clears saved checkmarks).</p>'
+            '<div style="overflow-x:auto;margin:14px 0">'
+            '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E2E8F0;border-radius:12px;font-size:14.5px">'
+            '<thead><tr style="background:#F8FAFC"><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Reset Window</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">UTC</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">EST (UTC−5)</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">PST (UTC−8)</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">MSK (UTC+3)</th></tr></thead><tbody>'
+            '<tr><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6"><strong>Daily Reset</strong></td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">07:00 daily</td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">02:00 daily</td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">23:00 (prev. day)</td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">10:00 daily</td></tr>'
+            '<tr><td style="padding:10px 12px"><strong>Weekly Reset</strong></td><td style="padding:10px 12px">Wed 07:00</td><td style="padding:10px 12px">Wed 02:00</td><td style="padding:10px 12px">Tue 23:00</td><td style="padding:10px 12px">Wed 10:00</td></tr>'
+            '</tbody></table></div>'
+            '<div style="overflow-x:auto;margin:14px 0">'
+            '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E2E8F0;border-radius:12px;font-size:14.5px">'
+            '<thead><tr style="background:#F8FAFC"><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">World Market Rule</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Verified Value (Checked Dec 26, 2026)</th></tr></thead><tbody>'
+            '<tr><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">Launch date</td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">November 25, 2026 (global servers)</td></tr>'
+            '<tr><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">Access</td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">Membership-only</td></tr>'
+            '<tr><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">Daily listing slots</td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">10 listings per day</td></tr>'
+            '<tr><td style="padding:10px 12px">Sales tax</td><td style="padding:10px 12px">20% flat (net = price × 0.8; break-even = buy ÷ 0.8, +25% markup)</td></tr>'
+            '</tbody></table></div>'
+            '<p>Check your exact net payout and flip profit on the <a href="/aion-2/market-tax-calculator/">AION 2 World Market 20% Tax Calculator</a>. '
+            'Official references: <a href="https://aion2.plaync.com/en-us/board/update/view?articleId=6b0fd000aeebab965ff06ba5" target="_blank" rel="noopener noreferrer">NC Update Notice</a> · <a href="https://www.ncsoft.com/en/games/aion2" target="_blank" rel="noopener noreferrer">NCSOFT AION 2 Official Site</a> (checked Dec 26, 2026).</p>'
+            '<figure style="margin:16px 0 0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden">'
+            '<img src="/assets/aion-2/season-missions-kr-ui.webp" alt="AION 2 Season Missions in-game reference panel" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto">'
+            '<figcaption style="padding:10px 14px;font-size:13px;color:#475569">In-game Season Missions reference panel (KR UI sample from BuffForge asset library).</figcaption>'
+            '</figure>'
             '</section>'
         )
     elif lang == "en" and game_id == "desktop-pension-squad":
         en_editorial_html = (
             '<section class="hub-section" id="dps-overview">'
-            '<p class="sec-label">Overview</p>'
-            '<h2>Desktop Pension Squad Core Progression &amp; Data Sources</h2>'
-            '<p><strong>Desktop Pension Squad</strong> launched as a free-to-play Steam Early Access idle RPG on <strong>November 11, 2026</strong>. '
-            'This hub connects three focused tools built around verified client and community data: the <a href="/desktop-pension-squad/fuse-salvage-calculator/">Fuse or Salvage Calculator</a> for 9-item Workshop fusions, the <a href="/desktop-pension-squad/supply-rush-calculator/">Supply Rush Calculator</a> for Rush Points cap and pet planning, and the <a href="/desktop-pension-squad/wiki/">Desktop Pension Squad Wiki Search</a> covering <strong>403 entries</strong>.</p>'
-            '<p>Because the Workshop never shows exact fusion odds in-game, our calculator uses the verified <strong>v1.0.9 probability table</strong> (DPSquad Wiki, Steam build 27112704, read December 9, 2026). Official notes through <strong>v1.0.11</strong> (checked December 20, 2026) did not alter those rates: Epic → Legendary is 80.00% (80.25% in Lv. 10–20) and Legendary → Immortal is 50.00% (50.17% in Lv. 20–30). '
-            'For Soul comparisons, sell prices are always user-entered and blank values are treated as unknown rather than zero.</p>'
-            '<p>Introduced in <strong>v1.0.10</strong>, <strong>Supply Rush</strong> unlocks across 16 routes after clearing Stage 9. Rush Points cap at <strong>720</strong> and regenerate at <strong>10 per hour</strong> even offline, with each full run spending 5 points for 4 guaranteed Gift Chests. '
-            'Use the <a href="/desktop-pension-squad/supply-rush-calculator/">Supply Rush Calculator</a> to time Gift Box (1 pt, Soul Gain +5%) and Rudy (3,000 pts, Movement Speed +10%) unlocks without wasting regen.</p>'
+            '<p class="sec-label">Overview &amp; Version Timeline</p>'
+            '<h2>Desktop Pension Squad Version Timeline &amp; Wiki Distribution</h2>'
+            '<p><strong>Desktop Pension Squad</strong> launched in free Steam Early Access on <strong>November 11, 2026</strong>. '
+            'Use the <a href="/desktop-pension-squad/fuse-salvage-calculator/">Fuse or Salvage Calculator</a> for 9-item Workshop fusions, the <a href="/desktop-pension-squad/supply-rush-calculator/">Supply Rush Calculator</a> for Rush Points &amp; pet unlocks, and the <a href="/desktop-pension-squad/wiki/">Desktop Pension Squad Wiki Search</a> covering <strong>408 searchable entries</strong>.</p>'
+            '<div style="overflow-x:auto;margin:14px 0">'
+            '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E2E8F0;border-radius:12px;font-size:14.5px">'
+            '<thead><tr style="background:#F8FAFC"><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Version</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Key Verified Changes (Checked Dec 26, 2026)</th></tr></thead><tbody>'
+            '<tr><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6"><strong>v1.0.9</strong></td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">Current Workshop fusion probability baseline (Steam build 27112704, read Dec 9, 2026).</td></tr>'
+            '<tr><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6"><strong>v1.0.10</strong></td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">Introduced Supply Rush (16 routes, 720 Rush Points cap, 10/hr offline regen) plus Gift Box &amp; Rudy pets.</td></tr>'
+            '<tr><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6"><strong>v1.0.11</strong></td><td style="padding:10px 12px;border-bottom:1px solid #EEF2F6">Dec 17: Gear Slot Enhancement &amp; low-stage EXP/Soul penalty removal. Fusion table unchanged.</td></tr>'
+            '<tr><td style="padding:10px 12px"><strong>v1.0.12</strong></td><td style="padding:10px 12px">Dec 24: Soul Dungeon (10 floors, 5 waves w/ Boss each, no entry cost), Trade slots 4→8 (Engraving 104,000 / 366,000 Souls; DLC +2 slots, lock 8h→5h), 2 free Christmas skins (Santa Minos, Santa Girl Mori &amp; Gula), Supply Route Raid final-boss chest auto-collect 300s→200s, Rudy display fix. No fusion or Rush Points rate changes announced.</td></tr>'
+            '</tbody></table></div>'
+            '<div style="overflow-x:auto;margin:14px 0">'
+            '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E2E8F0;border-radius:12px;font-size:14.5px">'
+            '<thead><tr style="background:#F8FAFC"><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Wiki Category</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Equipment</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Stage</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Skill</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Pet</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Mechanic</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Character</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Total</th></tr></thead><tbody>'
+            '<tr><td style="padding:10px 12px">Entries (<code>dps-wiki-v1.json</code>)</td><td style="padding:10px 12px">180</td><td style="padding:10px 12px">160</td><td style="padding:10px 12px">40</td><td style="padding:10px 12px">12</td><td style="padding:10px 12px">11</td><td style="padding:10px 12px">5</td><td style="padding:10px 12px"><strong>408</strong></td></tr>'
+            '</tbody></table></div>'
+            '<p>Sources: <a href="https://store.steampowered.com/news/app/5135440/view/662755701940029653" target="_blank" rel="noopener noreferrer">Steam v1.0.12 Patch Notes (Dec 24, 2026)</a> · <a href="https://store.steampowered.com/news/app/5135440/view/1852363463727708" target="_blank" rel="noopener noreferrer">Steam v1.0.10 Patch Notes</a> · <a href="https://dpsquad.wiki/workshop" target="_blank" rel="noopener noreferrer">DPSquad Wiki / Workshop</a> (checked Dec 26, 2026).</p>'
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px">'
+            '<figure style="margin:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden"><img src="/assets/dps/heroes-roster-ui.webp" alt="Desktop Pension Squad heroes roster screen" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:10px 14px;font-size:13px;color:#475569">In-game Heroes roster screen (existing BuffForge capture).</figcaption></figure>'
+            '<figure style="margin:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden"><img src="/assets/dps/stages-progress-ui.webp" alt="Desktop Pension Squad stages progression screen" width="800" height="450" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:10px 14px;font-size:13px;color:#475569">In-game Stage progression view (existing BuffForge capture).</figcaption></figure>'
+            '</div>'
             '</section>'
         )
 
