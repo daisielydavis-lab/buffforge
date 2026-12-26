@@ -52,11 +52,11 @@ COPY = {
             '</ul>'
             '<p style="margin:0 0 12px"><strong>Worked flip example:</strong> Buy an item for <strong>80,000 Kinah</strong> and resell it at <strong>105,000 Kinah</strong>. After the 20% sales tax, your net payout is <strong>84,000 Kinah</strong> (<code>105,000 × 0.8</code>), leaving <strong>4,000 Kinah</strong> profit. Always check your numbers before spending one of your 10 daily listing slots, especially after <strong>Season 2</strong> launched on <strong>December 16, 2026</strong> with the new <strong>Brawler</strong> class.</p>'
             '<div style="overflow-x:auto"><table class="am-tbl"><thead><tr><th>Tier (Listing / Buy)</th><th>20% Tax (at Listing)</th><th>Net Payout (×0.8)</th><th>Break-Even List (÷0.8)</th></tr></thead><tbody>'
-            '<tr><td>10,000</td><td>2,000</td><td>8,000</td><td>12,500</td></tr>'
-            '<tr><td>50,000</td><td>10,000</td><td>40,000</td><td>62,500</td></tr>'
-            '<tr><td>100,000 (default)</td><td>20,000</td><td>80,000</td><td>125,000</td></tr>'
-            '<tr><td>500,000</td><td>100,000</td><td>400,000</td><td>625,000</td></tr>'
-            '<tr><td>1,000,000</td><td>200,000</td><td>800,000</td><td>1,250,000</td></tr>'
+            '<tr data-load="10000" title="Click to load 10,000"><td>10,000</td><td>2,000</td><td>8,000</td><td>12,500</td></tr>'
+            '<tr data-load="50000" title="Click to load 50,000"><td>50,000</td><td>10,000</td><td>40,000</td><td>62,500</td></tr>'
+            '<tr data-load="100000" title="Click to load 100,000 (default)"><td>100,000 (default)</td><td>20,000</td><td>80,000</td><td>125,000</td></tr>'
+            '<tr data-load="500000" title="Click to load 500,000"><td>500,000</td><td>100,000</td><td>400,000</td><td>625,000</td></tr>'
+            '<tr data-load="1000000" title="Click to load 1,000,000"><td>1,000,000</td><td>200,000</td><td>800,000</td><td>1,250,000</td></tr>'
             '</tbody></table></div>'
             '<p style="margin:10px 0 0;font-size:13px;color:#475569">Official references: <a href="https://aion2.plaync.com/en-us/board/update/view?articleId=6b0fd000aeebab965ff06ba5" target="_blank" rel="noopener noreferrer">NC Update Notice</a> · <a href="https://www.ncsoft.com/en/games/aion2" target="_blank" rel="noopener noreferrer">NCSOFT AION 2</a> (checked Dec 26, 2026).</p>'
             '<p style="margin:12px 0 0">Pair market flips with your daily reset schedule on the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (07:00 UTC daily / Wednesday 07:00 UTC weekly), or return to the <a href="/aion-2/">AION 2 tools hub</a> for all global server guides.</p>'
@@ -131,42 +131,67 @@ def build_lang(lang):
     home_href = "/" if not is_ru else "/ru/"
 
     style_block = """<style>
-.am-wrap{max-width:1040px;margin:0 auto;padding:24px 20px 64px}
-.am-hero{background:#fff;border:1px solid #E2E8F0;border-top:3px solid #E11D48;border-radius:16px;padding:26px 28px;margin-bottom:20px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-.am-hero h1{margin:0 0 10px;font-size:clamp(1.75rem,3vw,2.3rem);line-height:1.15;color:#0F172A}
-.am-hero p{margin:0;font-size:15.5px;line-height:1.62;color:#334155}
-.am-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.am-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
-.am-seg{display:grid;grid-template-columns:1fr 1fr;background:#F3F6FA;border:1px solid #E2E8F0;border-radius:10px;padding:3px;gap:3px;margin-bottom:18px}
-.am-seg button{appearance:none;border:0;background:transparent;color:#475569;font-family:inherit;font-size:14px;font-weight:700;padding:9px 10px;border-radius:8px;cursor:pointer}
+.am-wrap{max-width:1040px;margin:0 auto;padding:20px 20px 64px}
+.am-hero{padding:10px 0 18px;margin-bottom:18px;border-bottom:1px solid #DCE3EC}
+.am-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.am-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid #DCE3EC;background:#F8FAFC;color:#334155;letter-spacing:.02em}
+.am-badge.live{background:#FFF1F2;border-color:#FECDD3;color:#BE123C}
+.am-hero h1{margin:0 0 8px;font-size:clamp(1.65rem,2.8vw,2.15rem);line-height:1.15;letter-spacing:-.025em;color:#0F172A;font-weight:700}
+.am-hero p{margin:0;font-size:15px;line-height:1.58;color:#475569;max-width:68ch}
+.am-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;align-items:start}
+.am-card{background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:18px 20px}
+.am-seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:8px;padding:3px;gap:3px;margin-bottom:16px}
+.am-seg button{appearance:none;border:0;background:transparent;color:#475569;font-family:inherit;font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
+.am-seg button:hover{color:#0F172A}
 .am-seg button.active{background:#E11D48;color:#fff}
-.am-field{margin-bottom:14px}
-.am-field label{display:block;font-size:14px;font-weight:600;color:#1E293B;margin-bottom:6px}
-.am-field input{width:100%;border:1.5px solid #CBD5E1;border-radius:10px;padding:10px 13px;font-size:16px;font-family:var(--mono);color:#0F172A;outline:none}
-.am-field input:focus{border-color:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.12)}
-.am-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.am-presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-.am-preset{appearance:none;border:1px solid #CBD5E1;background:#F8FAFC;color:#334155;font-family:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer}
+.am-field{margin-bottom:13px}
+.am-field label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#1E293B;margin-bottom:5px}
+.am-field input{width:100%;border:1px solid #CBD5E1;background:#FAFCFE;border-radius:8px;padding:9px 12px;font-size:16px;font-family:var(--mono);font-variant-numeric:tabular-nums;color:#0F172A;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.am-field input:focus{background:#fff;border-color:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.12)}
+.am-quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.am-qbtn{appearance:none;border:1px solid #E2E8F0;background:#F8FAFC;color:#334155;font-family:var(--mono);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.am-qbtn:hover{border-color:#E11D48;color:#BE123C;background:#FFF1F2}
+.am-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.am-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:12px;border-top:1px solid #EEF2F6}
+.am-preset{appearance:none;border:1px solid #DCE3EC;background:#fff;color:#334155;font-family:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .15s}
+.am-preset:hover{border-color:#94A3B8}
 .am-preset.active{background:#FFF1F2;border-color:#E11D48;color:#BE123C}
-.am-kpi-main{background:#FFF1F2;border:1px solid rgba(225,29,72,.2);border-radius:12px;padding:16px 18px;margin-bottom:14px}
-.am-kpi-main span{display:block;font-size:13px;font-weight:700;color:#BE123C;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
-.am-kpi-main strong{font-family:var(--mono);font-size:28px;color:#0F172A;font-variant-numeric:tabular-nums}
-.am-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.am-kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px}
-.am-kpi small{display:block;font-size:12.5px;color:#64748B;margin-bottom:3px}
-.am-kpi strong{font-family:var(--mono);font-size:18px;color:#0F172A;font-variant-numeric:tabular-nums}
-.am-kpi.pos strong{color:#0F766E}.am-kpi.neg strong{color:#BE123C}
-.am-bar{height:12px;background:#E2E8F0;border-radius:999px;overflow:hidden;display:flex;margin:10px 0 6px}
-.am-bar-net{background:#0D9488;transition:width .25s ease}.am-bar-tax{background:#E11D48;transition:width .25s ease}
-.am-tbl-wrap{margin-top:22px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px 22px;overflow-x:auto}
-.am-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
-.am-tbl th,.am-tbl td{padding:10px 12px;border-bottom:1px solid #EEF2F6;text-align:left}
-.am-tbl th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#64748B}
+.am-kpi-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:#F8FAFC;border:1px solid #DCE3EC;border-left:3px solid #E11D48;border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.am-kpi-top span{display:block;font-size:11.5px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.am-kpi-top strong{font-family:var(--mono);font-size:28px;line-height:1.1;color:#0F172A;font-variant-numeric:tabular-nums}
+.am-copy{appearance:none;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.am-copy:hover{border-color:#E11D48;color:#BE123C;background:#FFF1F2}
+.am-copy.done{background:#0D9488;border-color:#0D9488;color:#fff}
+.am-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.am-kpi{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px}
+.am-kpi small{display:block;font-size:12px;color:#64748B;margin-bottom:2px}
+.am-kpi strong{font-family:var(--mono);font-size:16.5px;color:#0F172A;font-variant-numeric:tabular-nums}
+.am-kpi.pos{background:#F0FDFA;border-color:#99F6E4}.am-kpi.pos strong{color:#0F766E}
+.am-kpi.neg{background:#FFF1F2;border-color:#FECDD3}.am-kpi.neg strong{color:#BE123C}
+.am-bar-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:#475569;margin-bottom:4px}
+.am-bar{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden;display:flex;margin-bottom:12px}
+.am-bar-net{background:#0D9488;transition:width .2s ease}.am-bar-tax{background:#E11D48;transition:width .2s ease}
+.am-note{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;font-size:13.5px;color:#334155}
+.am-note a{color:#BE123C;font-weight:600;text-decoration:none}.am-note a:hover{text-decoration:underline}
+.am-tbl-wrap{margin-top:16px;background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:18px 20px;overflow-x:auto}
+.am-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.am-tbl th,.am-tbl td{padding:9px 12px;border-bottom:1px solid #EEF2F6;text-align:left;vertical-align:middle}
+.am-tbl th{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748B;background:#F8FAFC;border-bottom:1px solid #DCE3EC}
+.am-tbl th:not(:first-child),.am-tbl td:not(:first-child){text-align:right}
 .am-tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#0F172A}
-.am-note{margin-top:16px;background:#F0FDFA;border:1px solid rgba(13,148,136,.25);border-radius:12px;padding:13px 16px;font-size:14.5px;color:#115E59}
-.am-note a{color:#0F766E;font-weight:700}
-.am-src{margin-top:18px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;font-size:14.5px;line-height:1.6;color:#334155}
-@media(max-width:780px){.am-grid{grid-template-columns:1fr}}
+.am-tbl tbody tr:nth-child(even){background:#FAFCFE}
+.am-tbl tbody tr:hover{background:#FFF1F2}
+.am-tbl tr[data-load]{cursor:pointer}
+.am-src{margin-top:16px;background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:18px 20px;font-size:14.5px;line-height:1.62;color:#334155}
+.am-src a{color:#BE123C;font-weight:600}
+.hub-faq details{border-top:1px solid #EEF2F6;padding:11px 0}.hub-faq details:first-of-type{border-top:0}
+.hub-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;color:#0F172A}
+.hub-faq summary::-webkit-details-marker{display:none}
+.hub-faq summary::after{content:"+";font-family:var(--mono);font-size:18px;color:#64748B;flex-shrink:0}
+.hub-faq details[open] summary::after{content:"−";color:#E11D48}
+.hub-faq summary h3{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.hub-faq details p{margin:8px 0 0;font-size:14.5px;color:#475569}
+@media(max-width:780px){.am-grid{grid-template-columns:1fr}.am-kpi-top{flex-direction:column;align-items:flex-start}.am-wrap{padding:14px 14px 48px}}
 </style>"""
 
     script_block = f"""<script>
@@ -225,6 +250,35 @@ def build_lang(lang):
       calc();
     }});
   }});
+  document.querySelectorAll('.am-qbtn').forEach(function(b){{
+    b.addEventListener('click',function(){{
+      fPrice.value=b.getAttribute('data-v');
+      calc();
+    }});
+  }});
+  document.querySelectorAll('.am-tbl tr[data-load]').forEach(function(tr){{
+    tr.addEventListener('click',function(){{
+      fPrice.value=tr.getAttribute('data-load');
+      calc();
+      fPrice.focus({{preventScroll:true}});
+      window.scrollTo({{top:0,behavior:'smooth'}});
+    }});
+  }});
+  var copyBtn=document.getElementById('am-copy');
+  if(copyBtn){{
+    copyBtn.addEventListener('click',function(){{
+      var txt='AION 2 World Market ('+fTax.value+'% tax): List '+document.getElementById('am-gross').textContent
+        +' -> Tax '+document.getElementById('am-tax-out').textContent
+        +' -> Net '+document.getElementById('am-main-val').textContent
+        +' Kinah | Break-even '+document.getElementById('am-be').textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){{
+        navigator.clipboard.writeText(txt).catch(function(){{}});
+      }}
+      copyBtn.textContent='Copied ✓';
+      copyBtn.classList.add('done');
+      setTimeout(function(){{copyBtn.textContent='Copy summary';copyBtn.classList.remove('done');}},1600);
+    }});
+  }}
   [fPrice,fCost,fQty,fTax].forEach(function(el){{el.addEventListener('input',calc);}});
   calc();
 }})();
@@ -233,13 +287,13 @@ def build_lang(lang):
     body = (
         f'{style_block}<main id="main" class="am-wrap">'
         + crumbs_html(lang, [("AION 2", hub_href), (c["h1"], None)])
-        + f'<section class="am-hero"><h1>{c["h1"]}</h1><p>{c["lede"]}</p></section>'
+        + f'<section class="am-hero"><div class="am-meta-row"><span class="am-badge live">20% TAX · ACTIVE</span><span class="am-badge">World Market · Nov 25, 2026</span><span class="am-badge">Checked Dec 26, 2026</span></div><h1>{c["h1"]}</h1><p>{c["lede"]}</p></section>'
         + '<section class="am-grid">'
         + '<div class="am-card">'
         + f'<div class="am-seg" id="am-mode"><button class="active" type="button" data-m="sell">{c["mode_sell"]}</button>'
         + f'<button type="button" data-m="rev">{c["mode_rev"]}</button></div>'
         + f'<div class="am-field"><label id="am-price-lbl" for="am-price">{c["list_lbl"]}</label>'
-        + '<input id="am-price" type="number" min="0" step="100" value="100000"></div>'
+        + '<input id="am-price" type="number" min="0" step="100" value="100000"><div class="am-quick"><button class="am-qbtn" type="button" data-v="10000">10k</button><button class="am-qbtn" type="button" data-v="50000">50k</button><button class="am-qbtn" type="button" data-v="100000">100k</button><button class="am-qbtn" type="button" data-v="500000">500k</button><button class="am-qbtn" type="button" data-v="1000000">1M</button></div></div>'
         + f'<div class="am-field"><label for="am-cost">{c["cost_lbl"]}</label>'
         + '<input id="am-cost" type="number" min="0" step="100" value="65000"></div>'
         + '<div class="am-row2">'
@@ -251,14 +305,14 @@ def build_lang(lang):
         + f'<button class="am-preset" type="button" data-t="5">{c["preset_5"]}</button></div>'
         + '</div>'
         + '<div class="am-card">'
-        + f'<div class="am-kpi-main"><span id="am-main-lbl">{c["res_net"]}</span><strong id="am-main-val">80,000</strong></div>'
+        + f'<div class="am-kpi-top"><div><span id="am-main-lbl">{c["res_net"]}</span><strong id="am-main-val">80,000</strong></div><button class="am-copy" id="am-copy" type="button">Copy summary</button></div>'
         + '<div class="am-kpis">'
         + f'<div class="am-kpi"><small>{c["res_gross"]}</small><strong id="am-gross">100,000</strong></div>'
         + f'<div class="am-kpi neg"><small>{c["res_tax"]}</small><strong id="am-tax-out">-20,000</strong></div>'
         + f'<div class="am-kpi pos" id="am-profit-box"><small>{c["res_profit"]}</small><strong id="am-profit">+15,000</strong></div>'
         + f'<div class="am-kpi"><small>{c["res_be"]}</small><strong id="am-be">81,250</strong></div>'
         + '</div>'
-        + '<div class="am-bar"><div class="am-bar-net" id="am-bar-net" style="width:80%"></div><div class="am-bar-tax" id="am-bar-tax" style="width:20%"></div></div>'
+        + '<div class="am-bar-meta"><span>Net kept</span><span>Tax deducted</span></div><div class="am-bar"><div class="am-bar-net" id="am-bar-net" style="width:80%"></div><div class="am-bar-tax" id="am-bar-tax" style="width:20%"></div></div>'
         + f'<div class="am-note">{c["tracker_cta"]}</div>'
         + '</div></section>'
         + f'<section class="am-tbl-wrap"><h2 style="margin:0 0 12px;font-size:18px">{c["tbl_h"]}</h2>'
