@@ -1,4 +1,4 @@
-/* BuffForge Editorial V3 — Light Archival Magazine Theme (v3mag3, unified EN 6-page system) */
+/* BuffForge Editorial V3 — Light Archival Magazine Theme (v3mag4, unified EN 6-page system) */
 body{background:#F7F3EC!important;color:#181512!important}
 .hdr,.site-hdr,.site-header,body>header{background:#F7F3EC!important;border-bottom:1px solid #C9C0B1!important;color:#181512!important}
 .hdr a,.site-hdr a,.site-header a,body>header a{color:#181512!important}
@@ -607,7 +607,7 @@ main section p a:hover{
   main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 
-/* ===== v3mag3 SPECIFICITY & LAYOUT FIXES ===== */
+/* ===== v3mag4 SPECIFICITY & LAYOUT FIXES ===== */
 .tracker > header, .sr-hero, .tool-hero{
   position:static!important;
   top:auto!important;
@@ -651,3 +651,26 @@ main .dps-pl-btn{border-radius:0!important;border:1px solid var(--mg-ink)!import
 main .dps-pl-btn.active{background:var(--mg-ink)!important;color:var(--mg-paper)!important;border-color:var(--mg-ink)!important}
 main .tool-hero .lede{margin:0 0 16px!important;max-width:72ch!important}
 main .tool-hero .data-banner{margin:10px 0 0!important;width:100%!important;box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;gap:8px 12px!important;align-items:baseline!important}
+
+/* ===== v3mag4 HUB HERO & DOSSIER ALIGNMENT FIX ===== */
+.v3-hub-hero::before, .v3-hub-hero::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+}
+.v3-hub-hero{
+  background:transparent!important;
+  background-image:none!important;
+}
+main > .mg-v3-hero.mg-wrap{
+  max-width:1180px!important;
+  width:100%!important;
+  margin:18px auto 28px!important;
+  padding:18px 28px 20px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:640px){
+  main > .mg-v3-hero.mg-wrap{
+    padding:14px 16px 16px!important;
+  }
+}
