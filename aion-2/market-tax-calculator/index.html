@@ -47,68 +47,136 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav"><a class="logo" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bfg)"/><path d="M16 6.2 21.6 11.4h-3.4v2.4H24v2.6h-4.4l-.8 7.4h-5.6l-.8-7.4H8v-2.6h5.8v-2.4h-3.4L16 6.2z" fill="#FFFFFF"/></svg><span class="word">BuffForge</span></a><nav class="site-nav" aria-label="Primary"><details class="navdrop"><summary>Games<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><div class="drop"><a href="/silver-palace/"><span class="dot dot-aion"></span>Silver Palace</a><a href="/desktop-pension-squad/"><span class="dot dot-dps"></span>Desktop Pension Squad</a><a href="/aion-2/"><span class="dot dot-aion"></span>AION 2</a><a href="/gta-6/"><span class="dot dot-gta"></span>GTA 6</a><a href="/rob-run/"><span class="dot dot-rob"></span>ROB RUN</a><a href="/path-of-exile-2/"><span class="dot dot-poe"></span>Path of Exile 2</a><a href="/dawn-of-war-4/"><span class="dot dot-poe"></span>Dawn of War IV</a></div></details><a href="/about/">About</a><span class="lang"><a href="/aion-2/market-tax-calculator/" class="current" aria-current="true">English</a><a href="/ru/aion-2/market-tax-calculator/" >Русский</a></span></nav></div></header>
 <style>
-.am-wrap{max-width:1040px;margin:0 auto;padding:20px 20px 64px}
-.am-hero{padding:10px 0 18px;margin-bottom:18px;border-bottom:1px solid #DCE3EC}
-.am-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
-.am-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid #DCE3EC;background:#F8FAFC;color:#334155;letter-spacing:.02em}
-.am-badge.live{background:#FFF1F2;border-color:#FECDD3;color:#BE123C}
-.am-hero h1{margin:0 0 8px;font-size:clamp(1.65rem,2.8vw,2.15rem);line-height:1.15;letter-spacing:-.025em;color:#0F172A;font-weight:700}
-.am-hero p{margin:0;font-size:15px;line-height:1.58;color:#475569;max-width:68ch}
-.am-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;align-items:start}
-.am-card{background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:18px 20px}
-.am-seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:8px;padding:3px;gap:3px;margin-bottom:16px}
-.am-seg button{appearance:none;border:0;background:transparent;color:#475569;font-family:inherit;font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
-.am-seg button:hover{color:#0F172A}
-.am-seg button.active{background:#E11D48;color:#fff}
-.am-field{margin-bottom:13px}
-.am-field label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#1E293B;margin-bottom:5px}
-.am-field input{width:100%;border:1px solid #CBD5E1;background:#FAFCFE;border-radius:8px;padding:9px 12px;font-size:16px;font-family:var(--mono);font-variant-numeric:tabular-nums;color:#0F172A;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
-.am-field input:focus{background:#fff;border-color:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,.12)}
-.am-quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.am-qbtn{appearance:none;border:1px solid #E2E8F0;background:#F8FAFC;color:#334155;font-family:var(--mono);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
-.am-qbtn:hover{border-color:#E11D48;color:#BE123C;background:#FFF1F2}
-.am-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.am-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:12px;border-top:1px solid #EEF2F6}
-.am-preset{appearance:none;border:1px solid #DCE3EC;background:#fff;color:#334155;font-family:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .15s}
-.am-preset:hover{border-color:#94A3B8}
-.am-preset.active{background:#FFF1F2;border-color:#E11D48;color:#BE123C}
-.am-kpi-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:#F8FAFC;border:1px solid #DCE3EC;border-left:3px solid #E11D48;border-radius:8px;padding:14px 16px;margin-bottom:12px}
-.am-kpi-top span{display:block;font-size:11.5px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
-.am-kpi-top strong{font-family:var(--mono);font-size:28px;line-height:1.1;color:#0F172A;font-variant-numeric:tabular-nums}
-.am-copy{appearance:none;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:all .15s}
-.am-copy:hover{border-color:#E11D48;color:#BE123C;background:#FFF1F2}
-.am-copy.done{background:#0D9488;border-color:#0D9488;color:#fff}
-.am-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.am-kpi{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px}
-.am-kpi small{display:block;font-size:12px;color:#64748B;margin-bottom:2px}
-.am-kpi strong{font-family:var(--mono);font-size:16.5px;color:#0F172A;font-variant-numeric:tabular-nums}
-.am-kpi.pos{background:#F0FDFA;border-color:#99F6E4}.am-kpi.pos strong{color:#0F766E}
-.am-kpi.neg{background:#FFF1F2;border-color:#FECDD3}.am-kpi.neg strong{color:#BE123C}
-.am-bar-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:#475569;margin-bottom:4px}
-.am-bar{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden;display:flex;margin-bottom:12px}
-.am-bar-net{background:#0D9488;transition:width .2s ease}.am-bar-tax{background:#E11D48;transition:width .2s ease}
-.am-note{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;font-size:13.5px;color:#334155}
-.am-note a{color:#BE123C;font-weight:600;text-decoration:none}.am-note a:hover{text-decoration:underline}
-.am-tbl-wrap{margin-top:16px;background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:18px 20px;overflow-x:auto}
-.am-tbl{width:100%;border-collapse:collapse;font-size:14px}
-.am-tbl th,.am-tbl td{padding:9px 12px;border-bottom:1px solid #EEF2F6;text-align:left;vertical-align:middle}
-.am-tbl th{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748B;background:#F8FAFC;border-bottom:1px solid #DCE3EC}
-.am-tbl th:not(:first-child),.am-tbl td:not(:first-child){text-align:right}
-.am-tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#0F172A}
-.am-tbl tbody tr:nth-child(even){background:#FAFCFE}
-.am-tbl tbody tr:hover{background:#FFF1F2}
-.am-tbl tr[data-load]{cursor:pointer}
-.am-src{margin-top:16px;background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:18px 20px;font-size:14.5px;line-height:1.62;color:#334155}
-.am-src a{color:#BE123C;font-weight:600}
-.hub-faq details{border-top:1px solid #EEF2F6;padding:11px 0}.hub-faq details:first-of-type{border-top:0}
-.hub-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;color:#0F172A}
-.hub-faq summary::-webkit-details-marker{display:none}
-.hub-faq summary::after{content:"+";font-family:var(--mono);font-size:18px;color:#64748B;flex-shrink:0}
-.hub-faq details[open] summary::after{content:"−";color:#E11D48}
-.hub-faq summary h3{margin:0;font-size:15px;font-weight:600;line-height:1.4}
-.hub-faq details p{margin:8px 0 0;font-size:14.5px;color:#475569}
-@media(max-width:780px){.am-grid{grid-template-columns:1fr}.am-kpi-top{flex-direction:column;align-items:flex-start}.am-wrap{padding:14px 14px 48px}}
-</style><main id="main" class="am-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/aion-2/">AION 2</a><span class="sep">›</span><span aria-current="page">AION 2 World Market 20% Tax Calculator</span></nav><section class="am-hero"><div class="am-meta-row"><span class="am-badge live">20% TAX · ACTIVE</span><span class="am-badge">World Market · Nov 25, 2026</span><span class="am-badge">Checked Dec 26, 2026</span></div><h1>AION 2 World Market 20% Tax Calculator</h1><p>The November 25, 2026 global patch opened the World Market and World Exchange with a 20% sales tax. Enter your listing price or target net payout to calculate exact tax deducted, break-even price, and flip profit.</p></section><section class="am-grid"><div class="am-card"><div class="am-seg" id="am-mode"><button class="active" type="button" data-m="sell">Calculate Net Payout</button><button type="button" data-m="rev">Reverse: Target Net Price</button></div><div class="am-field"><label id="am-price-lbl" for="am-price">Listing price per item</label><input id="am-price" type="number" min="0" step="100" value="100000"><div class="am-quick"><button class="am-qbtn" type="button" data-v="10000">10k</button><button class="am-qbtn" type="button" data-v="50000">50k</button><button class="am-qbtn" type="button" data-v="100000">100k</button><button class="am-qbtn" type="button" data-v="500000">500k</button><button class="am-qbtn" type="button" data-v="1000000">1M</button></div></div><div class="am-field"><label for="am-cost">Buy / craft cost per item (optional)</label><input id="am-cost" type="number" min="0" step="100" value="65000"></div><div class="am-row2"><div class="am-field"><label for="am-qty">Quantity</label><input id="am-qty" type="number" min="1" value="1"></div><div class="am-field"><label for="am-tax">Market tax rate (%)</label><input id="am-tax" type="number" min="0" max="99" step="0.5" value="20"></div></div><div class="am-presets"><button class="am-preset active" type="button" data-t="20">World Market (20%)</button><button class="am-preset" type="button" data-t="10">Custom 10%</button><button class="am-preset" type="button" data-t="5">Custom 5%</button></div></div><div class="am-card"><div class="am-kpi-top"><div><span id="am-main-lbl">Net payout received</span><strong id="am-main-val">80,000</strong></div><button class="am-copy" id="am-copy" type="button">Copy summary</button></div><div class="am-kpis"><div class="am-kpi"><small>Gross sale total</small><strong id="am-gross">100,000</strong></div><div class="am-kpi neg"><small>Market tax deducted</small><strong id="am-tax-out">-20,000</strong></div><div class="am-kpi pos" id="am-profit-box"><small>Net profit & ROI</small><strong id="am-profit">+15,000</strong></div><div class="am-kpi"><small>Break-even listing price (0% profit)</small><strong id="am-be">81,250</strong></div></div><div class="am-bar-meta"><span>Net kept</span><span>Tax deducted</span></div><div class="am-bar"><div class="am-bar-net" id="am-bar-net" style="width:80%"></div><div class="am-bar-tax" id="am-bar-tax" style="width:20%"></div></div><div class="am-note">Also check your daily resets → <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (updated for the Nov 25 Daily Dungeon).</div></div></section><section class="am-tbl-wrap"><h2 style="margin:0 0 12px;font-size:18px">Quick Profit Margin Listing Table (from your cost)</h2><table class="am-tbl"><thead><tr><th>Target Margin</th><th>List Price / Item</th><th>20% Tax / Item</th><th>Net Profit / Item</th></tr></thead><tbody id="am-tbl-body"></tbody></table></section><section class="am-src"><h2 style="margin:0 0 10px;font-size:18px">How the 20% World Market Tax Works &amp; Default Example</h2><p style="margin:0 0 10px">The AION 2 <strong>World Market</strong> opened on <strong>November 25, 2026</strong> for membership players with <strong>10 daily listing slots</strong> and a flat <strong>20% sales tax</strong>. With the default input of <strong>100,000 Kinah</strong>, the market deducts <strong>20,000 Kinah</strong> in tax and pays out <strong>80,000 Kinah</strong> net.</p><p style="margin:0 0 10px">Three formulas cover every flip or craft decision:</p><ul style="margin:0 0 12px 18px;line-height:1.65"><li><strong>Net payout:</strong> <code>listing price × 0.8</code> (e.g., 100,000 → 80,000 net after 20,000 tax)</li><li><strong>Reverse listing price:</strong> <code>target net payout ÷ 0.8</code> (to net <strong>100,000</strong>, list at <strong>125,000</strong>)</li><li><strong>Break-even listing price:</strong> <code>buy price ÷ 0.8</code> (requires a <strong>+25% markup</strong> just to break even)</li></ul><p style="margin:0 0 12px"><strong>Worked flip example:</strong> Buy an item for <strong>80,000 Kinah</strong> and resell it at <strong>105,000 Kinah</strong>. After the 20% sales tax, your net payout is <strong>84,000 Kinah</strong> (<code>105,000 × 0.8</code>), leaving <strong>4,000 Kinah</strong> profit. Always check your numbers before spending one of your 10 daily listing slots, especially after <strong>Season 2</strong> launched on <strong>December 16, 2026</strong> with the new <strong>Brawler</strong> class.</p><div style="overflow-x:auto"><table class="am-tbl"><thead><tr><th>Tier (Listing / Buy)</th><th>20% Tax (at Listing)</th><th>Net Payout (×0.8)</th><th>Break-Even List (÷0.8)</th></tr></thead><tbody><tr data-load="10000" title="Click to load 10,000"><td>10,000</td><td>2,000</td><td>8,000</td><td>12,500</td></tr><tr data-load="50000" title="Click to load 50,000"><td>50,000</td><td>10,000</td><td>40,000</td><td>62,500</td></tr><tr data-load="100000" title="Click to load 100,000 (default)"><td>100,000 (default)</td><td>20,000</td><td>80,000</td><td>125,000</td></tr><tr data-load="500000" title="Click to load 500,000"><td>500,000</td><td>100,000</td><td>400,000</td><td>625,000</td></tr><tr data-load="1000000" title="Click to load 1,000,000"><td>1,000,000</td><td>200,000</td><td>800,000</td><td>1,250,000</td></tr></tbody></table></div><p style="margin:10px 0 0;font-size:13px;color:#475569">Official references: <a href="https://aion2.plaync.com/en-us/board/update/view?articleId=6b0fd000aeebab965ff06ba5" target="_blank" rel="noopener noreferrer">NC Update Notice</a> · <a href="https://www.ncsoft.com/en/games/aion2" target="_blank" rel="noopener noreferrer">NCSOFT AION 2</a> (checked Dec 26, 2026).</p><p style="margin:12px 0 0">Pair market flips with your daily reset schedule on the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (07:00 UTC daily / Wednesday 07:00 UTC weekly), or return to the <a href="/aion-2/">AION 2 tools hub</a> for all global server guides.</p></section><section class="am-src hub-section faq hub-faq" id="faq" style="margin:20px 0 0;padding-bottom:20px"><p class="sec-label">Questions</p><h2>AION 2 World Market Tax FAQ</h2><details open><summary><h3>What is the exact AION 2 World Market tax formula?</h3></summary><p>The World Market takes a flat 20% sales tax, so <strong>net payout = listing price × 0.8</strong>. For the default 100,000 Kinah listing, tax is 20,000 and you receive 80,000 net.</p></details><details><summary><h3>How much do I need to list an item to break even?</h3></summary><p>Divide your buy price by 0.8 (a +25% markup). If you want to net exactly 100,000 Kinah, list at 125,000. Listing at only +20% above cost loses money after the 20% tax.</p></details><details><summary><h3>When did the World Market open and what are its listing rules?</h3></summary><p>The World Market opened on November 25, 2026 for membership players with 10 daily listing slots and a 20% sales tax. Use the calculator above to verify net profit before listing.</p></details></section><section class="am-src"><h2 style="margin:0 0 8px;font-size:17px">Sources & patch verification</h2><p style="margin:0">Reviewed 29 Nov 2026 against the Nov 25, 2026 AION 2 Global Patch (<a href="https://metammo.com/aion-2-guide/updates" target="_blank" rel="noopener noreferrer">Metammo Patch History</a>, <a href="https://www.ign.com/wikis/aion-2/Aion_2_November_25_2026_Patch_Notes" target="_blank" rel="noopener noreferrer">IGN Nov 25 Patch Notes</a>, <a href="https://store.steampowered.com/news/app/3393110/view/675138605143818271" target="_blank" rel="noopener noreferrer">Steam Official Notice</a>). Default tax is set to 20% for World Market &amp; World Exchange; you can adjust the percentage anytime if rates change.</p></section></main>
+body{background:#090C11!important;color:#E6E1D6!important}
+.hdr,.site-hdr,header{background:rgba(9,12,17,.92)!important;border-bottom:1px solid rgba(217,177,95,.22)!important;backdrop-filter:blur(10px)}
+.hdr a,.site-hdr a,header a{color:#D6D0C4!important}
+.hdr a:hover,.site-hdr a:hover,header a:hover{color:#F3CF7A!important}
+footer,.ftr,.site-ftr{background:#07090D!important;border-top:1px solid rgba(217,177,95,.18)!important;color:#9A9488!important}
+footer a,.ftr a,.site-ftr a{color:#C9BFA9!important}
+
+.ax-page{--bg:#090C11;--bg2:#0F141C;--line:rgba(217,177,95,.22);--line-soft:rgba(255,255,255,.09);--gold:#D9B15F;--gold-hi:#F3CF7A;--ivory:#F5F0E6;--muted:#9CA3AF;--crimson:#E11D48;--teal:#2DD4BF;--serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+color:var(--ivory);padding-bottom:84px;background:radial-gradient(ellipse 90% 420px at 50% 0%,rgba(217,177,95,.09),transparent 70%),var(--bg)}
+.ax-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#0B0E14}
+.ax-hero::before{content:"";position:absolute;inset:0;background:url('/assets/aion-2/duty-daily-reset-ui.webp') right 18% center/cover no-repeat;opacity:.22;filter:saturate(.85) contrast(1.08);pointer-events:none}
+.ax-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090C11 0%,rgba(9,12,17,.94) 42%,rgba(9,12,17,.58) 76%,rgba(9,12,17,.88) 100%),linear-gradient(180deg,rgba(9,12,17,.35) 0%,rgba(9,12,17,0) 40%,#090C11 100%);pointer-events:none}
+.ax-hero-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:20px 24px 36px}
+.ax-hero-in .crumbs,.ax-hero-in nav[aria-label*="bread" i]{margin-bottom:22px;font-size:12px;color:var(--muted)}
+.ax-hero-in .crumbs a,.ax-hero-in nav a{color:var(--gold);text-decoration:none}
+.ax-eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.ax-eyebrow::before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold)}
+.ax-eyebrow .dot{width:6px;height:6px;background:var(--crimson);transform:rotate(45deg);display:inline-block}
+.ax-hero h1{margin:0 0 12px;font-family:var(--serif);font-size:clamp(2rem,4vw,3.1rem);font-weight:700;line-height:1.08;letter-spacing:-.01em;color:#FAF6EE;max-width:18ch;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.ax-hero p{margin:0;font-size:15.5px;line-height:1.62;color:#C7C2B8;max-width:58ch}
+.ax-meta-strip{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:11.5px;color:#A8A298;letter-spacing:.04em}
+.ax-meta-strip b{color:var(--gold-hi);font-weight:600;margin-right:6px}
+
+.ax-shell{max-width:1200px;margin:0 auto;padding:34px 24px 0}
+.ax-desk{display:grid;grid-template-columns:380px minmax(0,1fr);gap:0;border:1px solid var(--line);background:var(--bg2)}
+.ax-controls{padding:24px;border-right:1px solid var(--line);background:#0C1017}
+.ax-sec-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
+.ax-seg{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-soft);margin-bottom:20px;gap:4px}
+.ax-seg button{appearance:none;border:0;border-bottom:2px solid transparent;background:transparent;color:#9CA3AF;font-family:inherit;font-size:13px;font-weight:600;padding:10px 6px 12px;cursor:pointer;transition:color .15s,border-color .15s;text-align:center}
+.ax-seg button:hover{color:var(--ivory)}
+.ax-seg button.active{color:var(--gold-hi);border-bottom-color:var(--gold)}
+
+.ax-field{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.ax-field:last-of-type{border-bottom:0}
+.ax-field label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#B4AEA3;margin-bottom:6px;font-weight:600}
+.ax-field input{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.03);border-radius:0;padding:8px 10px;font-size:20px;font-family:var(--mono);font-variant-numeric:tabular-nums;color:#FAF6EE;outline:none;transition:border-color .15s,background .15s}
+.ax-field input:focus{border-bottom-color:var(--gold);background:rgba(217,177,95,.07)}
+.ax-quick{display:flex;gap:0;margin-top:8px;border:1px solid var(--line-soft)}
+.ax-qbtn{flex:1;appearance:none;border:0;border-right:1px solid var(--line-soft);background:transparent;color:#B4AEA3;font-family:var(--mono);font-size:11.5px;padding:6px 4px;cursor:pointer;transition:background .15s,color .15s}
+.ax-qbtn:last-child{border-right:0}
+.ax-qbtn:hover{background:rgba(217,177,95,.14);color:var(--gold-hi)}
+.ax-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ax-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.ax-preset{appearance:none;border:1px solid var(--line-soft);background:transparent;color:#A8A298;font-family:var(--mono);font-size:11.5px;padding:6px 10px;border-radius:2px;cursor:pointer;transition:all .15s}
+.ax-preset:hover{border-color:var(--gold);color:var(--ivory)}
+.ax-preset.active{border-color:var(--gold);background:rgba(217,177,95,.14);color:var(--gold-hi)}
+
+.ax-stage{padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#111722 0%,#0D121A 100%)}
+.ax-hero-kpi{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ax-kpi-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:block}
+.ax-kpi-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ax-kpi-num strong{font-family:var(--mono);font-size:clamp(2.3rem,4.2vw,3.4rem);line-height:1;color:#FAF6EE;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ax-kpi-num em{font-style:normal;font-family:var(--serif);font-size:14px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.ax-copy{appearance:none;border:1px solid var(--gold);background:rgba(217,177,95,.1);color:var(--gold-hi);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:2px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.ax-copy:hover{background:var(--gold);color:#090C11}
+.ax-copy.done{background:var(--teal);border-color:var(--teal);color:#06231F}
+
+.ax-ledger{margin:18px 0 16px;display:flex;flex-direction:column;gap:9px;font-family:var(--mono);font-size:13.5px}
+.ax-led-row{display:flex;align-items:baseline;gap:10px;color:#CFC9BD}
+.ax-led-row .dots{flex:1;border-bottom:1px dotted rgba(255,255,255,.16);transform:translateY(-3px)}
+.ax-led-row strong{font-variant-numeric:tabular-nums;color:#FAF6EE;font-size:15px}
+.ax-led-row.neg strong{color:#FB7185}
+.ax-led-row.pos strong{color:var(--teal)}
+
+.ax-bar-wrap{margin:4px 0 22px}
+.ax-bar-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF;margin-bottom:6px}
+.ax-bar{height:4px;background:rgba(255,255,255,.1);display:flex;overflow:hidden}
+.ax-bar-net{background:var(--teal);transition:width .2s ease}
+.ax-bar-tax{background:var(--crimson);transition:width .2s ease}
+
+.ax-margin-block{padding-top:16px;border-top:1px solid var(--line-soft)}
+.ax-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.ax-tbl th,.ax-tbl td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:middle}
+.ax-tbl th{font-family:var(--mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);border-bottom:1px solid var(--line)}
+.ax-tbl th:not(:first-child),.ax-tbl td:not(:first-child){text-align:right}
+.ax-tbl td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#E6E1D6}
+.ax-tbl tbody tr:hover{background:rgba(217,177,95,.09)}
+.ax-tbl tr[data-load]{cursor:pointer}
+.ax-tbl tr[data-load] td:first-child{color:var(--gold-hi)}
+.ax-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:13px;color:#A8A298}
+.ax-note a{color:var(--gold-hi);text-decoration:none;border-bottom:1px solid rgba(243,207,122,.4)}.ax-note a:hover{border-bottom-color:var(--gold-hi)}
+
+.ax-editorial{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:42px;margin-top:48px;align-items:start}
+.ax-prose h2{font-family:var(--serif);font-size:1.55rem;line-height:1.25;color:#FAF6EE;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ax-prose p{font-size:15px;line-height:1.72;color:#CFC9BD;margin:0 0 14px}
+.ax-prose ul{margin:0 0 18px 18px;padding:0;line-height:1.75;color:#CFC9BD}
+.ax-prose li strong{color:#FAF6EE}
+.ax-prose code{font-family:var(--mono);font-size:13px;color:var(--gold-hi);background:rgba(217,177,95,.1);padding:2px 6px}
+.ax-callout{border-left:2px solid var(--gold);padding:12px 18px;margin:20px 0;background:rgba(217,177,95,.05)}
+.ax-prose a{color:var(--gold-hi);text-decoration:none;border-bottom:1px solid rgba(243,207,122,.35)}
+.ax-prose a:hover{border-bottom-color:var(--gold-hi)}
+.ax-tbl-scroll{overflow-x:auto;margin:20px 0 14px;border:1px solid var(--line-soft);background:#0C1017}
+
+.ax-rail{position:sticky;top:84px;display:flex;flex-direction:column;gap:20px}
+.ax-rail-box{border-top:2px solid var(--gold);background:#0E131B;padding:18px 20px;border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.ax-rail-box h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.ax-rail-list{list-style:none;margin:0;padding:0;font-size:13.5px;color:#CFC9BD}
+.ax-rail-list li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.ax-rail-list li:last-child{border-bottom:0}
+.ax-rail-list b{font-family:var(--mono);color:#FAF6EE;font-weight:600;text-align:right}
+.ax-rail-fig{margin:0;border:1px solid var(--line-soft);background:#0C1017;overflow:hidden}
+.ax-rail-fig img{width:100%;height:auto;display:block;opacity:.92}
+.ax-rail-fig figcaption{padding:9px 12px;font-family:var(--mono);font-size:11px;color:#9CA3AF;border-top:1px solid var(--line-soft)}
+.ax-rail-src{font-size:13px;line-height:1.65;color:#A8A298;margin:0}
+.ax-rail-src a{color:var(--gold-hi);text-decoration:none;border-bottom:1px solid rgba(243,207,122,.35)}
+
+.ax-faq{margin-top:52px;padding-top:28px;border-top:1px solid var(--line)}
+.ax-faq .sec-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.ax-faq h2{font-family:var(--serif);font-size:1.55rem;color:#FAF6EE;margin:0 0 16px}
+.ax-faq details{border-top:1px solid var(--line-soft);padding:14px 0}
+.ax-faq details:last-of-type{border-bottom:1px solid var(--line-soft)}
+.ax-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ax-faq summary::-webkit-details-marker{display:none}
+.ax-faq summary h3{margin:0;font-size:15.5px;font-weight:600;color:#FAF6EE;line-height:1.4}
+.ax-faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--gold);flex-shrink:0}
+.ax-faq details[open] summary::after{content:"−";color:var(--crimson)}
+.ax-faq details p{margin:10px 0 2px;font-size:14.5px;line-height:1.68;color:#C7C2B8;max-width:74ch}
+
+@media(max-width:940px){
+  .ax-desk{grid-template-columns:1fr}
+  .ax-controls{border-right:0;border-bottom:1px solid var(--line)}
+  .ax-editorial{grid-template-columns:1fr;gap:28px}
+  .ax-rail{position:static}
+}
+@media(max-width:600px){
+  .ax-hero-in,.ax-shell{padding-left:16px;padding-right:16px}
+  .ax-controls,.ax-stage{padding:18px}
+  .ax-hero-kpi{flex-direction:column;align-items:flex-start}
+}
+</style><main id="main" class="ax-page"><section class="ax-hero"><div class="ax-hero-in"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/aion-2/">AION 2</a><span class="sep">›</span><span aria-current="page">AION 2 World Market 20% Tax Calculator</span></nav><div class="ax-eyebrow"><span class="dot"></span><span>AION 2 // Global Exchange Ledger</span></div><h1>AION 2 World Market 20% Tax Calculator</h1><p>The November 25, 2026 global patch opened the World Market and World Exchange with a 20% sales tax. Enter your listing price or target net payout to calculate exact tax deducted, break-even price, and flip profit.</p><div class="ax-meta-strip"><span><b>TAX</b>20% flat sales tax</span><span><b>SLOTS</b>10 daily listings</span><span><b>PATCH</b>Nov 25, 2026</span><span><b>CHECKED</b>Dec 26, 2026</span></div></div></section><div class="ax-shell"><section class="ax-desk" aria-label="World Market Tax Calculator"><div class="ax-controls"><p class="ax-sec-tag"><span>Order Ticket</span><span>01 / INPUT</span></p><div class="ax-seg" id="am-mode"><button class="active" type="button" data-m="sell">Calculate Net Payout</button><button type="button" data-m="rev">Reverse: Target Net Price</button></div><div class="ax-field"><label id="am-price-lbl" for="am-price">Listing price per item</label><input id="am-price" type="number" min="0" step="100" value="100000"><div class="ax-quick"><button class="ax-qbtn" type="button" data-v="10000">10k</button><button class="ax-qbtn" type="button" data-v="50000">50k</button><button class="ax-qbtn" type="button" data-v="100000">100k</button><button class="ax-qbtn" type="button" data-v="500000">500k</button><button class="ax-qbtn" type="button" data-v="1000000">1M</button></div></div><div class="ax-field"><label for="am-cost">Buy / craft cost per item (optional)</label><input id="am-cost" type="number" min="0" step="100" value="65000"></div><div class="ax-row2"><div class="ax-field"><label for="am-qty">Quantity</label><input id="am-qty" type="number" min="1" value="1"></div><div class="ax-field"><label for="am-tax">Market tax rate (%)</label><input id="am-tax" type="number" min="0" max="99" step="0.5" value="20"></div></div><div class="ax-presets"><button class="ax-preset active" type="button" data-t="20">World Market (20%)</button><button class="ax-preset" type="button" data-t="10">Custom 10%</button><button class="ax-preset" type="button" data-t="5">Custom 5%</button></div></div><div class="ax-stage"><div><p class="ax-sec-tag"><span>Settlement Receipt</span><span>02 / LIVE OUTPUT</span></p><div class="ax-hero-kpi"><div><span class="ax-kpi-kicker" id="am-main-lbl">Net payout received</span><div class="ax-kpi-num"><strong id="am-main-val">80,000</strong><em>Kinah</em></div></div><button class="ax-copy" id="am-copy" type="button">Copy summary</button></div><div class="ax-ledger"><div class="ax-led-row"><span>Gross sale total</span><span class="dots"></span><strong id="am-gross">100,000</strong></div><div class="ax-led-row neg"><span>Market tax deducted</span><span class="dots"></span><strong id="am-tax-out">-20,000</strong></div><div class="ax-led-row pos" id="am-profit-box"><span>Net profit & ROI</span><span class="dots"></span><strong id="am-profit">+15,000</strong></div><div class="ax-led-row"><span>Break-even listing price (0% profit)</span><span class="dots"></span><strong id="am-be">81,250</strong></div></div><div class="ax-bar-wrap"><div class="ax-bar-meta"><span>Net kept</span><span>Tax deducted</span></div><div class="ax-bar"><div class="ax-bar-net" id="am-bar-net" style="width:80%"></div><div class="ax-bar-tax" id="am-bar-tax" style="width:20%"></div></div></div><div class="ax-margin-block"><p class="ax-sec-tag" style="margin-bottom:8px"><span>Quick Profit Margin Listing Table (from your cost)</span><span>AUTO</span></p><table class="ax-tbl"><thead><tr><th>Target Margin</th><th>List Price / Item</th><th>20% Tax / Item</th><th>Net Profit / Item</th></tr></thead><tbody id="am-tbl-body"></tbody></table></div></div><div class="ax-note">Also check your daily resets → <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (updated for the Nov 25 Daily Dungeon).</div></div></section><section class="ax-editorial"><div class="ax-prose"><h2>How the 20% World Market Tax Works &amp; Default Example</h2><p>The AION 2 <strong>World Market</strong> opened on <strong>November 25, 2026</strong> for membership players with <strong>10 daily listing slots</strong> and a flat <strong>20% sales tax</strong>. With the default input of <strong>100,000 Kinah</strong>, the market deducts <strong>20,000 Kinah</strong> in tax and pays out <strong>80,000 Kinah</strong> net.</p><p>Three formulas cover every flip or craft decision:</p><ul><li><strong>Net payout:</strong> <code>listing price × 0.8</code> (e.g., 100,000 → 80,000 net after 20,000 tax)</li><li><strong>Reverse listing price:</strong> <code>target net payout ÷ 0.8</code> (to net <strong>100,000</strong>, list at <strong>125,000</strong>)</li><li><strong>Break-even listing price:</strong> <code>buy price ÷ 0.8</code> (requires a <strong>+25% markup</strong> just to break even)</li></ul><div class="ax-callout"><p style="margin:0"><strong>Worked flip example:</strong> Buy an item for <strong>80,000 Kinah</strong> and resell it at <strong>105,000 Kinah</strong>. After the 20% sales tax, your net payout is <strong>84,000 Kinah</strong> (<code>105,000 × 0.8</code>), leaving <strong>4,000 Kinah</strong> profit. Always check your numbers before spending one of your 10 daily listing slots, especially after <strong>Season 2</strong> launched on <strong>December 16, 2026</strong> with the new <strong>Brawler</strong> class.</p></div><p style="font-size:13px;color:#9CA3AF;margin-bottom:8px">Click any tier row below to load that listing price into the calculator above:</p><div class="ax-tbl-scroll"><table class="ax-tbl"><thead><tr><th>Tier (Listing / Buy)</th><th>20% Tax (at Listing)</th><th>Net Payout (×0.8)</th><th>Break-Even List (÷0.8)</th></tr></thead><tbody><tr data-load="10000" title="Click to load 10,000"><td>10,000</td><td>2,000</td><td>8,000</td><td>12,500</td></tr><tr data-load="50000" title="Click to load 50,000"><td>50,000</td><td>10,000</td><td>40,000</td><td>62,500</td></tr><tr data-load="100000" title="Click to load 100,000 (default)"><td>100,000 (default)</td><td>20,000</td><td>80,000</td><td>125,000</td></tr><tr data-load="500000" title="Click to load 500,000"><td>500,000</td><td>100,000</td><td>400,000</td><td>625,000</td></tr><tr data-load="1000000" title="Click to load 1,000,000"><td>1,000,000</td><td>200,000</td><td>800,000</td><td>1,250,000</td></tr></tbody></table></div><p>Pair market flips with your daily reset schedule on the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (07:00 UTC daily / Wednesday 07:00 UTC weekly), or return to the <a href="/aion-2/">AION 2 tools hub</a> for all global server guides.</p></div><aside class="ax-rail"><div class="ax-rail-box"><h3>Exchange Rules</h3><ul class="ax-rail-list"><li><span>Market Opened</span><b>Nov 25, 2026</b></li><li><span>Access</span><b>Membership</b></li><li><span>Daily Slots</span><b>10 / day</b></li><li><span>Sales Tax</span><b>20% flat</b></li><li><span>Break-even</span><b>× 1.25</b></li></ul></div><figure class="ax-rail-fig"><img src="/assets/aion-2/duty-daily-reset-ui.webp" alt="AION 2 in-game Duty interface" loading="lazy" width="640" height="440"><figcaption>AION 2 in-game UI reference (Duty &amp; reset screen).</figcaption></figure><div class="ax-rail-box"><h3>Sources & patch verification</h3><p class="ax-rail-src" style="margin-bottom:10px">Official references: <a href="https://aion2.plaync.com/en-us/board/update/view?articleId=6b0fd000aeebab965ff06ba5" target="_blank" rel="noopener noreferrer">NC Update Notice</a> · <a href="https://www.ncsoft.com/en/games/aion2" target="_blank" rel="noopener noreferrer">NCSOFT AION 2</a> (checked Dec 26, 2026).</p><p class="ax-rail-src">Reviewed 29 Nov 2026 against the Nov 25, 2026 AION 2 Global Patch (<a href="https://metammo.com/aion-2-guide/updates" target="_blank" rel="noopener noreferrer">Metammo Patch History</a>, <a href="https://www.ign.com/wikis/aion-2/Aion_2_November_25_2026_Patch_Notes" target="_blank" rel="noopener noreferrer">IGN Nov 25 Patch Notes</a>, <a href="https://store.steampowered.com/news/app/3393110/view/675138605143818271" target="_blank" rel="noopener noreferrer">Steam Official Notice</a>). Default tax is set to 20% for World Market &amp; World Exchange; you can adjust the percentage anytime if rates change.</p></div></aside></section><section class="ax-faq hub-section faq hub-faq" id="faq"><p class="sec-label">Questions</p><h2>AION 2 World Market Tax FAQ</h2><details open><summary><h3>What is the exact AION 2 World Market tax formula?</h3></summary><p>The World Market takes a flat 20% sales tax, so <strong>net payout = listing price × 0.8</strong>. For the default 100,000 Kinah listing, tax is 20,000 and you receive 80,000 net.</p></details><details><summary><h3>How much do I need to list an item to break even?</h3></summary><p>Divide your buy price by 0.8 (a +25% markup). If you want to net exactly 100,000 Kinah, list at 125,000. Listing at only +20% above cost loses money after the 20% tax.</p></details><details><summary><h3>When did the World Market open and what are its listing rules?</h3></summary><p>The World Market opened on November 25, 2026 for membership players with 10 daily listing slots and a 20% sales tax. Use the calculator above to verify net profit before listing.</p></details></section></div></main>
 <footer class="site-footer"><div class="wrap"><div class="foot-grid"><div class="foot-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#BE123C"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bfg)"/><path d="M16 6.2 21.6 11.4h-3.4v2.4H24v2.6h-4.4l-.8 7.4h-5.6l-.8-7.4H8v-2.6h5.8v-2.4h-3.4L16 6.2z" fill="#FFFFFF"/></svg><div class="word">Buff<em class="bf-accent">Forge</em></div><p>Game tools, trackers and calculators. Every number cites a public source.</p></div><div><h2>Site</h2><div class="links"><a href="/">Home</a><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="https://medium.com/@chloequinn.games" target="_blank" rel="me noopener">Maintained by Chloe Quinn</a><a href="mailto:feedback@buffforge.com">Report a mistake</a></div></div><div><h2>Games</h2><div class="links"><a href="/silver-palace/">Silver Palace</a><a href="/desktop-pension-squad/">Desktop Pension Squad</a><a href="/aion-2/">AION 2</a><a href="/gta-6/">GTA 6</a><a href="/rob-run/">ROB RUN</a><a href="/path-of-exile-2/">Path of Exile 2</a><a href="/dawn-of-war-4/">Dawn of War IV</a></div></div><div><h2>Language</h2><div class="links"><a href="/aion-2/market-tax-calculator/" class="current" aria-current="true">English</a><a href="/ru/aion-2/market-tax-calculator/">Русская версия</a></div></div></div><p class="legal">BuffForge is an independent fan project, not affiliated with, endorsed by, or sponsored by detailgames, storytaco, NCSOFT, Rockstar Games, Take-Two Interactive, Kefir, or Grinding Gear Games.</p></div></footer>
 <script>document.querySelectorAll(".navdrop summary").forEach(function(s){s.addEventListener("click",function(){document.querySelectorAll(".navdrop").forEach(function(d){if(d!==s.parentElement){d.removeAttribute("open");}});});});</script><script>(function(){try{var p=location.pathname;if(!p||p==="/"||p==="/ru/"||p.indexOf("/about/")!==-1||p.indexOf("/changelog/")!==-1)return;var segs=p.replace(/^\/ru\//,"/").split("/").filter(Boolean);if(segs.length<2)return;var lang=p.indexOf("/ru/")===0?"ru":"en";var h1=document.querySelector("h1");var t=h1?h1.textContent.trim():document.title.split("—")[0].trim();var k="bf_recent_tools_v1";var arr=JSON.parse(localStorage.getItem(k)||"[]");if(!Array.isArray(arr))arr=[];arr=arr.filter(function(x){return x&&x.p!==p;});arr.unshift({p:p,t:t.slice(0,48),l:lang});localStorage.setItem(k,JSON.stringify(arr.slice(0,8)));}catch(e){}})();</script>
 <script>
@@ -139,7 +207,7 @@
     var prEl=document.getElementById('am-profit-box');
     var prVal=document.getElementById('am-profit');
     prVal.textContent=(profit>=0?'+':'')+fmt(profit)+(totalCost>0?' ('+roi.toFixed(1)+'%)':'');
-    prEl.className='am-kpi '+(profit>=0?'pos':'neg');
+    prEl.className='ax-led-row '+(profit>=0?'pos':'neg');
     document.getElementById('am-bar-net').style.width=(100-taxPct)+'%';
     document.getElementById('am-bar-tax').style.width=taxPct+'%';
 
@@ -160,20 +228,20 @@
       calc();
     });
   });
-  document.querySelectorAll('.am-preset').forEach(function(b){
+  document.querySelectorAll('.ax-preset').forEach(function(b){
     b.addEventListener('click',function(){
       fTax.value=b.getAttribute('data-t');
-      document.querySelectorAll('.am-preset').forEach(function(x){x.classList.toggle('active',x===b);});
+      document.querySelectorAll('.ax-preset').forEach(function(x){x.classList.toggle('active',x===b);});
       calc();
     });
   });
-  document.querySelectorAll('.am-qbtn').forEach(function(b){
+  document.querySelectorAll('.ax-qbtn').forEach(function(b){
     b.addEventListener('click',function(){
       fPrice.value=b.getAttribute('data-v');
       calc();
     });
   });
-  document.querySelectorAll('.am-tbl tr[data-load]').forEach(function(tr){
+  document.querySelectorAll('.ax-tbl tr[data-load]').forEach(function(tr){
     tr.addEventListener('click',function(){
       fPrice.value=tr.getAttribute('data-load');
       calc();
