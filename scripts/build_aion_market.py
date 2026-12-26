@@ -41,21 +41,34 @@ COPY = {
         "tbl_h": "Quick Profit Margin Listing Table (from your cost)",
         "tbl_th": ["Target Margin", "List Price / Item", "20% Tax / Item", "Net Profit / Item"],
         "tracker_cta": "Also check your daily resets → <a href=\"/aion-2/daily-tracker/\">AION 2 Daily &amp; Weekly Tracker</a> (updated for the Nov 25 Daily Dungeon).",
-                "guide_html": (
-            '<section class="am-src"><h2 style="margin:0 0 10px;font-size:18px">How the 20% World Market Tax Works (Season 2 Update)</h2>'
-            '<p style="margin:0 0 10px">Both <strong>World Market</strong> and <strong>World Exchange</strong> deduct a flat <strong>20% sales tax</strong> from your gross listing price. That means you keep <strong>80%</strong> of what the buyer pays, so to break even on an item you must multiply your purchase or crafting cost by <strong>1.25×</strong> (<code>cost ÷ 0.80</code>). Listing at only +20% above cost actually loses money (<code>1.20 × 0.80 = 0.96</code>).</p>'
-            '<p style="margin:0 0 12px">In <strong>Season 2 (Dec 16, 2026)</strong>, NCSoft added <strong>dynamic price limits</strong> on the exchange and began excluding accounts with negative Kinah balances from weekly leaderboards.</p>'
-            '<table class="am-tbl"><thead><tr><th>Buy / Craft Cost</th><th>Break-Even (0%)</th><th>+10% Net Profit</th><th>+25% Net Profit</th></tr></thead><tbody>'
-            '<tr><td>10,000</td><td>12,500</td><td>13,750</td><td>15,625</td></tr>'
-            '<tr><td>50,000</td><td>62,500</td><td>68,750</td><td>78,125</td></tr>'
-            '<tr><td>100,000</td><td>125,000</td><td>137,500</td><td>156,250</td></tr>'
-            '<tr><td>500,000</td><td>625,000</td><td>687,500</td><td>781,250</td></tr>'
-            '<tr><td>1,000,000</td><td>1,250,000</td><td>1,375,000</td><td>1,562,500</td></tr>'
+        "guide_html": (
+            '<section class="am-src"><h2 style="margin:0 0 10px;font-size:18px">How the 20% World Market Tax Works &amp; Default Example</h2>'
+            '<p style="margin:0 0 10px">The AION 2 <strong>World Market</strong> opened on <strong>November 25, 2026</strong> for membership players with <strong>10 daily listing slots</strong> and a flat <strong>20% sales tax</strong>. With the default input of <strong>100,000 Kinah</strong>, the market deducts <strong>20,000 Kinah</strong> in tax and pays out <strong>80,000 Kinah</strong> net.</p>'
+            '<p style="margin:0 0 10px">Three formulas cover every flip or craft decision:</p>'
+            '<ul style="margin:0 0 12px 18px;line-height:1.65">'
+            '<li><strong>Net payout:</strong> <code>listing price × 0.8</code> (e.g., 100,000 → 80,000 net after 20,000 tax)</li>'
+            '<li><strong>Reverse listing price:</strong> <code>target net payout ÷ 0.8</code> (to net <strong>100,000</strong>, list at <strong>125,000</strong>)</li>'
+            '<li><strong>Break-even listing price:</strong> <code>buy price ÷ 0.8</code> (requires a <strong>+25% markup</strong> just to break even)</li>'
+            '</ul>'
+            '<p style="margin:0 0 12px"><strong>Worked flip example:</strong> Buy an item for <strong>80,000 Kinah</strong> and resell it at <strong>105,000 Kinah</strong>. After the 20% sales tax, your net payout is <strong>84,000 Kinah</strong> (<code>105,000 × 0.8</code>), leaving <strong>4,000 Kinah</strong> profit. Always check your numbers before spending one of your 10 daily listing slots, especially after <strong>Season 2</strong> launched on <strong>December 16, 2026</strong> with the new <strong>Brawler</strong> class.</p>'
+            '<table class="am-tbl"><thead><tr><th>Scenario</th><th>Input / Buy</th><th>Listing Price</th><th>Tax (20%)</th><th>Net Payout</th></tr></thead><tbody>'
+            '<tr><td>Default static example</td><td>—</td><td>100,000</td><td>20,000</td><td>80,000</td></tr>'
+            '<tr><td>Target 100,000 net</td><td>—</td><td>125,000</td><td>25,000</td><td>100,000</td></tr>'
+            '<tr><td>Break-even from 80,000</td><td>80,000</td><td>100,000</td><td>20,000</td><td>80,000</td></tr>'
+            '<tr><td>Flip: 80,000 → 105,000</td><td>80,000</td><td>105,000</td><td>21,000</td><td>84,000 (+4,000)</td></tr>'
             '</tbody></table>'
-            '<h3 style="margin:16px 0 8px;font-size:16px">Quick Market Tax FAQ</h3>'
-            '<p style="margin:0 0 8px"><strong>What is the exact AION 2 World Market fee?</strong> 20% of the final sale price, deducted automatically when the listing sells (implemented in the Nov 25, 2026 global patch).</p>'
-            '<p style="margin:0 0 8px"><strong>How do I calculate break-even quickly without a tool?</strong> Divide your cost by 0.8 (or multiply by 1.25). For example, if you paid 80,000 Kinah, list at 100,000 Kinah just to get your 80,000 back.</p>'
-            '<p style="margin:0"><strong>Can I adjust the tax rate if a future patch changes it?</strong> Yes — change the tax field above or click the 10% / 5% quick presets to compare net payout and ROI.</p></section>'
+            '<p style="margin:12px 0 0">Pair market flips with your daily reset schedule on the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (07:00 UTC daily / Wednesday 07:00 UTC weekly), or return to the <a href="/aion-2/">AION 2 tools hub</a> for all global server guides.</p>'
+            '</section>'
+            '<section class="hub-section faq hub-faq" id="faq" style="margin:20px 0">'
+            '<p class="sec-label">Questions</p>'
+            '<h2>AION 2 World Market Tax FAQ</h2>'
+            '<details open><summary><h3>What is the exact AION 2 World Market tax formula?</h3></summary>'
+            '<p>The World Market takes a flat 20% sales tax, so <strong>net payout = listing price × 0.8</strong>. For the default 100,000 Kinah listing, tax is 20,000 and you receive 80,000 net.</p></details>'
+            '<details><summary><h3>How much do I need to list an item to break even?</h3></summary>'
+            '<p>Divide your buy price by 0.8 (a +25% markup). If you want to net exactly 100,000 Kinah, list at 125,000. Listing at only +20% above cost loses money after the 20% tax.</p></details>'
+            '<details><summary><h3>When did the World Market open and what are its listing rules?</h3></summary>'
+            '<p>The World Market opened on November 25, 2026 for membership players with 10 daily listing slots and a 20% sales tax. Use the calculator above to verify net profit before listing.</p></details>'
+            '</section>'
         ),
         "src_h": "Sources & patch verification",
         "src_p": f"Reviewed 29 Nov 2026 against the Nov 25, 2026 AION 2 Global Patch (<a href=\"{METAMMO_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">Metammo Patch History</a>, <a href=\"{IGN_PATCH_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">IGN Nov 25 Patch Notes</a>, <a href=\"{STEAM_PATCH_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">Steam Official Notice</a>). Default tax is set to 20% for World Market &amp; World Exchange; you can adjust the percentage anytime if rates change.",

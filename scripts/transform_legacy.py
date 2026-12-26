@@ -282,7 +282,37 @@ def tracker_page(lang):
     aion_fig = ('<section style="margin:28px 0 12px"><h2 style="font-size:20px;margin:0 0 10px">' + ('Как задания Duty и таймер сброса выглядят в игре' if lang == 'ru' else 'How Daily Duty Missions & Reset Timers Look In-Game') + '</h2><figure style="margin:0;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;max-width:860px"><img src="/assets/aion-2/duty-daily-reset-ui.webp" alt="' + ('Окно ежедневных заданий Duty в AION 2: лимит 3/5 и таймер сброса 4 ч 30 мин' if lang == 'ru' else 'AION 2 Duty Mission screen showing 3/5 Per Server Daily Completion, Reset 4h 30min timer, and Daily Refresh button') + '" width="996" height="698" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="padding:12px 14px;font-size:13px;line-height:1.55;color:#475569"><strong style="display:block;color:#0f172a;margin-bottom:3px">' + ('Вкладка Duty → Mission: дневной лимит (3/5) и обратный отсчёт сброса' if lang == 'ru' else 'Duty → Mission Tab: Per-Server Daily Completion (3/5) & Reset Timer') + '</strong>'+ ('В нижней левой части окна Duty отображаются выполненные на сервере задания (3/5) и оставшееся время до ежедневного сброса (07:00 UTC / 10:00 МСК).' if lang == 'ru' else 'The bottom-left of the in-game Duty panel tracks per-server daily completions (3/5) and counts down directly to the 07:00 UTC daily reset shown in the tracker above.')+ '</figcaption></figure></section>')
     body = ('<main id="main" class="wrap">%s<div class="tracker">%s</div></main>'
             % (crumbs_html(lang, [("AION 2", hub_path), (name, None)]), body_inner))
-    body = body.replace('</main>', aion_fig + '</main>', 1)
+    en_tracker_extra = ""
+    if lang == "en":
+        en_tracker_extra = (
+            '<section class="hub-section" id="tracker-guide" style="margin:28px 0">'
+            '<p class="sec-label">Static Reset Reference</p>'
+            '<h2>AION 2 Daily &amp; Weekly Reset Schedule (Fallback Summary)</h2>'
+            '<p>If JavaScript is disabled or still loading, use this static baseline for AION 2 global servers: '
+            '<strong>Daily Reset: 07:00 UTC</strong> every day, and <strong>Weekly Reset: Wednesday 07:00 UTC</strong>. '
+            'The tracker above groups tasks under <strong>Daily Tasks</strong> and <strong>Weekly Tasks</strong> so you can clear expiring duties before the next 07:00 UTC rollover.</p>'
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0">'
+            '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px"><strong>Daily Tasks Group</strong><p style="margin:6px 0 0;font-size:14px;color:#475569">Resets daily at <strong>07:00 UTC</strong>.</p></div>'
+            '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px"><strong>Weekly Tasks Group</strong><p style="margin:6px 0 0;font-size:14px;color:#475569">Resets every <strong>Wednesday at 07:00 UTC</strong>.</p></div>'
+            '</div>'
+            '<p><strong>Season 2</strong> went live on <strong>December 16, 2026</strong> with the new <strong>Brawler</strong> class. '
+            'When you finish daily runs and plan to list gear or drops for Kinah, remember that the <strong>World Market</strong> opened on <strong>November 25, 2026</strong> for membership players with <strong>10 daily listing slots</strong> and a <strong>20% sales tax</strong>. '
+            'Check exact net payout and break-even prices on the <a href="/aion-2/market-tax-calculator/">AION 2 World Market 20% Tax Calculator</a> before posting an item, or browse the full <a href="/aion-2/">AION 2 tools hub</a> for all active guides and utilities.</p>'
+            '<p><strong>Local storage notice:</strong> Checkmarks are saved strictly inside your browser with no account required. Clearing browser cache, opening an incognito window, or switching to another device will reset your saved progress.</p>'
+            '<p>Tracking another game on BuffForge? Remember that reset windows differ by title, so bookmark the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> directly in your main browser profile rather than a private session so your daily and weekly checklist stays intact across visits.</p>'
+            '</section>'
+            '<section class="hub-section faq hub-faq" id="faq" style="margin:12px 0 28px">'
+            '<p class="sec-label">Questions</p>'
+            '<h2>AION 2 Daily &amp; Weekly Tracker FAQ</h2>'
+            '<details open><summary><h3>What time are the daily and weekly resets on AION 2 global servers?</h3></summary>'
+            '<p>Daily resets occur at <strong>07:00 UTC</strong> every day. Weekly resets occur every <strong>Wednesday at 07:00 UTC</strong>. The countdown cards at the top of this page automatically convert both times to your local device clock.</p></details>'
+            '<details><summary><h3>Will my saved checkboxes disappear if I clear cache or switch devices?</h3></summary>'
+            '<p>Yes. Progress is stored locally in your browser without an account system. Clearing browser cache, using incognito/private browsing, or opening the tracker on another device will reset your checkmarks.</p></details>'
+            '<details><summary><h3>How does the World Market relate to my daily routine?</h3></summary>'
+            '<p>Opened on November 25, 2026 for membership players with 10 daily listing slots, the World Market deducts a 20% sales tax. Before listing drops from your daily tasks, calculate net Kinah (<code>price × 0.8</code>) on the <a href="/aion-2/market-tax-calculator/">AION 2 World Market Tax Calculator</a>.</p></details>'
+            '</section>'
+        )
+    body = body.replace('</main>', aion_fig + en_tracker_extra + '</main>', 1)
     return page(lang, title, desc, canon, alt, body, jsonld=jl,
                 games=("aion-2",), tail="<script>%s</script>\n" % script)
 

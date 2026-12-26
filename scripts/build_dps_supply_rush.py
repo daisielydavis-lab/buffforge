@@ -88,7 +88,7 @@ COPY = {
         "title": "DPS Supply Rush Calculator v1.0.11: Rush Points & Rudy Pet — BuffForge",
         "desc": "Desktop Pension Squad Supply Rush planner on the v1.0.11 client: calculate 720 Rush Points cap overflow time, runs & gift chests (5 pts/run), Gift Box and Rudy pet unlocks, and guaranteed rarities.",
         "crumb": "Supply Rush Calculator",
-        "pill1": "CLIENT v1.0.11 · SUPPLY RUSH FROM v1.0.10",
+        "pill1": "Verified for client v1.0.11 (updated Dec 20, 2026)",
         "pill2": "Updated Dec 20, 2026",
         "h1": "DPS Supply Rush Calculator: Rush Points Cap, Chests &amp; Rudy Pet Planner",
         "lede": "Plan your <strong>Supply Rush</strong> runs on the <strong>v1.0.11</strong> client without letting Rush Points cap out at 720 (3 days). Every full run costs <strong>5 Rush Points</strong> (3 minibosses × 1 + final boss × 2) for <strong>4 guaranteed Gift Chests</strong>, regenerating at <strong>10 points/hour</strong> (240/day) even offline.",
@@ -265,6 +265,16 @@ def build_lang(lang):
         for i, (q, a) in enumerate(c["faq"])
     )
 
+    faq_cls = "hub-section faq hub-faq" if lang == "en" else "sr-sec sr-faq"
+    en_sr_guide = (
+        '<section class="sr-sec" id="sr-static-guide">'
+        '<h2>Supply Rush Static Example &amp; Planning Notes</h2>'
+        '<p><strong>Supply Rush</strong> was introduced in <strong>v1.0.10</strong> and unlocks after clearing <strong>Stage 9</strong>, covering <strong>16 routes</strong> across four difficulties and four chapters. Rush Points cap at <strong>720</strong> and regenerate at <strong>10 per hour</strong> even while the game is closed. Each complete run spends <strong>5 points</strong> for <strong>4 guaranteed Gift Chests</strong>, and points are only deducted when a boss dies.</p>'
+        '<p><strong>Static default example:</strong> Holding <strong>240 Rush Points</strong> gives you <strong>48 full runs</strong> and <strong>192 guaranteed Gift Chests</strong>, with <strong>2 days</strong> remaining until you hit the 720 cap. If you have spent 240 points and count those 240 stored points toward <strong>Rudy (3,000 pts, Movement Speed +10%)</strong>, you are <strong>2,520 points</strong> away — equal to <strong>504 runs</strong> and <strong>10 days 12 hours</strong> of regeneration. The first pet, <strong>Gift Box</strong>, unlocks after spending just <strong>1 point</strong> (Soul Gain +5%).</p>'
+        '<p><strong>Guaranteed chest rarities:</strong> On <strong>Normal</strong>, Small Chests drop <strong>Advanced+</strong> and Large Chests drop <strong>Rare+</strong>. On <strong>Pain, Nightmare, and Hell</strong>, Small Chests drop <strong>Rare+</strong> and Large Chests drop <strong>Special+</strong>.</p>'
+        '<p>After opening your Gift Chests, run your spare gear through the <a href="/desktop-pension-squad/fuse-salvage-calculator/">DPS Fuse or Salvage Calculator</a> (v1.0.9 odds table, unchanged in v1.0.11), look up any of the 403 entries in the <a href="/desktop-pension-squad/wiki/">Desktop Pension Squad Wiki Search</a>, or head back to the <a href="/desktop-pension-squad/">Desktop Pension Squad hub</a>.</p>'
+        '</section>'
+    ) if lang == "en" else ""
     body = f"""{STYLE}<main id="main" class="sr-wrap">
 {crumbs_html(lang, [("Desktop Pension Squad", hub_p), (c["crumb"], None)])}
 <section class="sr-hero">
@@ -346,7 +356,8 @@ def build_lang(lang):
   </div>
 </section>
 
-<section class="sr-sec sr-faq">
+{en_sr_guide}
+<section class="{faq_cls}" id="faq">
   <h2>{c["faq_h"]}</h2>
   {faq_html}
 </section>

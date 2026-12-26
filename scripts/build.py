@@ -1214,7 +1214,7 @@ HUB_COPY = {
     "aion-2": {
         "en": {
             "title": "AION 2 tools and guides — BuffForge",
-            "desc": "AION 2 tools and guides: daily and weekly tracker, reset times (07:00 UTC), and sourced checklists for global servers. No login, no ads.",
+            "desc": "AION 2 global server tools and guides: daily and weekly reset tracker (07:00 UTC), World Market 20% tax calculator, and Season 2 Brawler notes.",
             "h1": "AION 2 tools and guides",
             "lede": "AION 2 runs on daily and weekly resets — miss one and a day of duties is gone. The tracker on this hub lists the global servers' duties and counts down to the 07:00 UTC daily reset and the Wednesday weekly reset, so you can see at a glance what is still open and how long you have left. Tick duties off as you finish them; your checkmarks stay in your browser. Reset times cite public sources and a review date.",
             "tools_h": "Tools", "guides_h": "Guides",
@@ -1329,9 +1329,9 @@ HUB_BODY = {
             ],
             "faq_h": "Frequently asked questions",
             "faq": [
-                ("How does fusion work in Desktop Pension Squad?", "Fusion combines nine items of the same rarity, category and level bracket into one item of a higher rarity. The result rarity is random; the odds are listed in the calculator. Unequip the items first — equipped items cannot be fused."),
-                ("Where do the fusion odds come from?", "All 10 level brackets are read from the DPSquad Wiki Workshop table for client v1.0.9, Steam build 27112704 (verified 9 Dec 2026). Official v1.0.10 and v1.0.11 notes did not change those fusion rates. The calculator also keeps the pre-v1.0.8 baseline (client v1.0.2, build 26611958) side by side so you can see exact single-roll deltas: Epic → Legendary rose from 49.88% to 80.00% (Lv. 20–30+) and Legendary → Immortal rose from 33.28% to 50.00% (Lv. 30–40+), while Great Success stayed unchanged. Soul sell prices are still user-entered."),
-                ("Is Desktop Pension Squad free?", "Yes. It is free to play on Steam (Early Access since Nov 11, 2026). There is no official Russian server; the game has a Russian interface."),
+                ("How do I decide whether to fuse or salvage gear in Desktop Pension Squad?", "Nine unequipped items of the same category, rarity, and level bracket fuse into one item. Using the v1.0.9 probability table (unchanged in v1.0.11, checked Dec 20, 2026), Epic → Legendary is 80.00% (80.25% in Lv. 10–20) and Legendary → Immortal is 50.00% (50.17% in Lv. 20–30). Test your exact batch on the <a href=\"/desktop-pension-squad/fuse-salvage-calculator/\">Fuse or Salvage Calculator</a> and enter your own Soul sell prices (blank means unknown)."),
+                ("How do Rush Points and Supply Rush work?", "Introduced in v1.0.10 and unlocked after clearing Stage 9 across 16 routes, Rush Points cap at 720 and regenerate at 10 per hour even offline. Each run costs 5 points for 4 guaranteed Gift Chests (deducted only when a boss dies). Plan overflow timing and Rudy (3,000 pts) on the <a href=\"/desktop-pension-squad/supply-rush-calculator/\">Supply Rush Calculator</a>."),
+                ("Where can I look up DPS characters, skills, gear, and stages?", "Browse all 403 fan-wiki entries in the <a href=\"/desktop-pension-squad/wiki/\">Desktop Pension Squad Wiki Search</a>, sourced from the public DPSquad Wiki extract alongside Steam Early Access notes (launched November 11, 2026)."),
             ],
             "other_h": "Other games on BuffForge",
             "other": [("AION 2 tools and guides", "/aion-2/"),
@@ -1375,10 +1375,9 @@ HUB_BODY = {
             ],
             "faq_h": "Frequently asked questions",
             "faq": [
-                ("What time is the AION 2 daily reset?", "07:00 UTC, every day."),
-                ("When is the weekly reset?", "Wednesday at 07:00 UTC."),
-                ("Is there an official NC tracker?", "No. NCSoft does not publish an official daily and weekly tracker — this one is built from public sources and community trackers, with a review date on the page."),
-                ("Do I need an account?", "No. The tracker runs in your browser and saves your checkmarks locally."),
+                ("When do AION 2 global servers reset?", "Daily tasks reset every day at 07:00 UTC, and weekly tasks reset every Wednesday at 07:00 UTC. Check the live countdowns on the <a href=\"/aion-2/daily-tracker/\">AION 2 Daily &amp; Weekly Tracker</a>."),
+                ("How does the World Market 20% sales tax work?", "Opened on November 25, 2026 for membership players with 10 daily listing slots, the World Market deducts a 20% sales tax. You keep 80% of the sale price (listing at 100,000 Kinah nets 80,000), so break-even is buy price ÷ 0.8 (+25% markup). Use the <a href=\"/aion-2/market-tax-calculator/\">AION 2 World Market Tax Calculator</a> for reverse pricing."),
+                ("Where is my tracker checklist progress stored?", "Progress is saved only in your browser's local storage with no account sync. Clearing browser cache, using incognito mode, or switching devices clears your checkmarks."),
             ],
             "other_h": "Other games on BuffForge",
             "other": [("Desktop Pension Squad tools and guides", "/desktop-pension-squad/"),
@@ -2802,10 +2801,40 @@ def hub_page(game_id, lang):
         % (ui["faq_kicker"], b["faq_h"], faq_items)
     )
 
+    en_editorial_html = ""
+    if lang == "en" and game_id == "aion-2":
+        en_editorial_html = (
+            '<section class="hub-section" id="aion-2-overview">'
+            '<p class="sec-label">Overview</p>'
+            '<h2>AION 2 Global Server Routine, Season 2 &amp; World Market</h2>'
+            '<p>AION 2 global servers operate on two fixed UTC reset windows: <strong>daily resets trigger at 07:00 UTC</strong> and <strong>weekly resets trigger every Wednesday at 07:00 UTC</strong>. '
+            'On <strong>December 16, 2026</strong>, <strong>Season 2</strong> launched alongside the new <strong>Brawler</strong> class. '
+            'Before planning your week, open the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> to follow live reset countdowns and check off tasks locally in your browser.</p>'
+            '<p>If you trade gear or materials for Kinah, the <strong>World Market</strong> opened on <strong>November 25, 2026</strong> as a membership-only market with <strong>10 daily listing slots</strong> and a flat <strong>20% sales tax</strong>. '
+            'Every sale keeps 80% of the listing price (<code>net = list price × 0.8</code>), so breaking even requires multiplying your buy price by 1.25 (<code>buy ÷ 0.8</code>, a 25% markup). '
+            'For example, netting 100,000 Kinah requires listing at 125,000 Kinah, while buying at 80,000 and selling at 105,000 nets 84,000 for a 4,000 profit. '
+            'Run your exact numbers on the <a href="/aion-2/market-tax-calculator/">AION 2 World Market 20% Tax Calculator</a> before spending a daily listing slot.</p>'
+            '<p>All checklist states on this hub stay in local browser storage rather than an account system, so clearing browser cache, using incognito mode, or switching devices removes saved checkmarks.</p>'
+            '</section>'
+        )
+    elif lang == "en" and game_id == "desktop-pension-squad":
+        en_editorial_html = (
+            '<section class="hub-section" id="dps-overview">'
+            '<p class="sec-label">Overview</p>'
+            '<h2>Desktop Pension Squad Core Progression &amp; Data Sources</h2>'
+            '<p><strong>Desktop Pension Squad</strong> launched as a free-to-play Steam Early Access idle RPG on <strong>November 11, 2026</strong>. '
+            'This hub connects three focused tools built around verified client and community data: the <a href="/desktop-pension-squad/fuse-salvage-calculator/">Fuse or Salvage Calculator</a> for 9-item Workshop fusions, the <a href="/desktop-pension-squad/supply-rush-calculator/">Supply Rush Calculator</a> for Rush Points cap and pet planning, and the <a href="/desktop-pension-squad/wiki/">Desktop Pension Squad Wiki Search</a> covering <strong>403 entries</strong>.</p>'
+            '<p>Because the Workshop never shows exact fusion odds in-game, our calculator uses the verified <strong>v1.0.9 probability table</strong> (DPSquad Wiki, Steam build 27112704, read December 9, 2026). Official notes through <strong>v1.0.11</strong> (checked December 20, 2026) did not alter those rates: Epic → Legendary is 80.00% (80.25% in Lv. 10–20) and Legendary → Immortal is 50.00% (50.17% in Lv. 20–30). '
+            'For Soul comparisons, sell prices are always user-entered and blank values are treated as unknown rather than zero.</p>'
+            '<p>Introduced in <strong>v1.0.10</strong>, <strong>Supply Rush</strong> unlocks across 16 routes after clearing Stage 9. Rush Points cap at <strong>720</strong> and regenerate at <strong>10 per hour</strong> even offline, with each full run spending 5 points for 4 guaranteed Gift Chests. '
+            'Use the <a href="/desktop-pension-squad/supply-rush-calculator/">Supply Rush Calculator</a> to time Gift Box (1 pt, Soul Gain +5%) and Rudy (3,000 pts, Movement Speed +10%) unlocks without wasting regen.</p>'
+            '</section>'
+        )
+
     body = (
-        '<main id="main">%s<div class="wrap">%s%s%s%s%s%s</div></main>'
+        '<main id="main">%s<div class="wrap">%s%s%s%s%s%s%s</div></main>'
         % (hero_html, crumbs_html(lang, [(game["name"][lang], None)]),
-           tools_html, preview_html, guides_html, explore_html, faq_html)
+           tools_html, preview_html, guides_html, explore_html, en_editorial_html, faq_html)
     )
     hub_items = []
     pos = 1
@@ -3338,7 +3367,11 @@ def main():
           "/gta-6/compatibility /gta-6/storage-check/ 301\n"
           "/gta-6/compatibility/ /gta-6/storage-check/ 301\n"
           "/ru/gta-6/compatibility /ru/gta-6/storage-check/ 301\n"
-          "/ru/gta-6/compatibility/ /ru/gta-6/storage-check/ 301\n")
+          "/ru/gta-6/compatibility/ /ru/gta-6/storage-check/ 301\n"
+          "/path-of-exile-2/1-0-release-guide /path-of-exile-2/1-0-full-release-guide/ 301\n"
+          "/path-of-exile-2/1-0-release-guide/ /path-of-exile-2/1-0-full-release-guide/ 301\n"
+          "/ru/path-of-exile-2/1-0-release-guide /ru/path-of-exile-2/1-0-full-release-guide/ 301\n"
+          "/ru/path-of-exile-2/1-0-release-guide/ /ru/path-of-exile-2/1-0-full-release-guide/ 301\n")
     print("build done")
 
 
