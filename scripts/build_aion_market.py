@@ -59,7 +59,7 @@ COPY = {
             '</tbody></table>'
             '<p style="margin:12px 0 0">Pair market flips with your daily reset schedule on the <a href="/aion-2/daily-tracker/">AION 2 Daily &amp; Weekly Tracker</a> (07:00 UTC daily / Wednesday 07:00 UTC weekly), or return to the <a href="/aion-2/">AION 2 tools hub</a> for all global server guides.</p>'
             '</section>'
-            '<section class="hub-section faq hub-faq" id="faq" style="margin:20px 0">'
+            '<section class="am-src hub-section faq hub-faq" id="faq" style="margin:20px 0 0;padding-bottom:20px">'
             '<p class="sec-label">Questions</p>'
             '<h2>AION 2 World Market Tax FAQ</h2>'
             '<details open><summary><h3>What is the exact AION 2 World Market tax formula?</h3></summary>'

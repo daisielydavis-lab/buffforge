@@ -265,7 +265,7 @@ def build_lang(lang):
         for i, (q, a) in enumerate(c["faq"])
     )
 
-    faq_cls = "hub-section faq hub-faq" if lang == "en" else "sr-sec sr-faq"
+    faq_cls = "sr-sec hub-section faq hub-faq" if lang == "en" else "sr-sec sr-faq"
     en_sr_guide = (
         '<section class="sr-sec" id="sr-static-guide">'
         '<h2>Supply Rush Static Example &amp; Planning Notes</h2>'
@@ -357,7 +357,7 @@ def build_lang(lang):
 </section>
 
 {en_sr_guide}
-<section class="{faq_cls}" id="faq">
+<section class="{faq_cls}" id="faq" style="margin-top:0;padding-bottom:22px">
   <h2>{c["faq_h"]}</h2>
   {faq_html}
 </section>
