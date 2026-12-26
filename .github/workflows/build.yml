@@ -81,7 +81,8 @@ jobs:
             scripts/build_rob_waiting.py \
             scripts/rob_status.py \
             scripts/build_silver_palace.py \
-            scripts/build_silver_palace_guide.py; do
+            scripts/build_silver_palace_guide.py \
+            scripts/apply_editorial_v3.py; do
             if [ -f "$script" ]; then
               echo "==> Running $script"
               python3 "$script"
