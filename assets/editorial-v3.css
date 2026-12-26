@@ -1,4 +1,4 @@
-/* BuffForge Editorial V3 — Unified Light Archival Magazine System (v3mag7)
+/* BuffForge Editorial V3 — Unified Light Archival Magazine System (v3mag8)
  * Single source of truth for all 6 EN pages. Zero rounded SaaS cards, zero pill badges,
  * zero legacy blue-gray/mint/navy/pink leakage.
  */
@@ -500,7 +500,7 @@ main section p a:hover{border-bottom-color:#9F1239}
   main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 
-/* ===== v3mag7 FINAL POLISH ACROSS ALL 5 ROLLOUT PAGES ===== */
+/* ===== v3mag8 FINAL POLISH ACROSS ALL 5 ROLLOUT PAGES ===== */
 /* 1. Lock DPS & AION2 hub hero/dossier/workspace strictly to 1180px column */
 .v3-hub-hero, main > .mg-v3-hero.mg-wrap{
   max-width:1180px!important;
@@ -623,7 +623,7 @@ main .dps-diff-delta{
   color:#181512!important;
 }
 
-/* ===== v3mag7 FINAL MICRO-POLISH ===== */
+/* ===== v3mag8 FINAL MICRO-POLISH ===== */
 /* 1. Both hubs Community card (aside.hub-suggest) */
 main .hub-suggest, aside.hub-suggest{
   background:#EFE9DD!important;
@@ -659,4 +659,15 @@ main .dps-diff-pill{
 main .stat em, main .stat span, main .field-help, main .caveat,
 main .panel label, main .panel small, main .outcome-detail, main .outcome-meta{
   color:#6D6458!important;
+}
+
+/* ===== v3mag8 UNIVERSAL ZERO-RADIUS & LEGACY COLOR SWEEP ===== */
+*, *::before, *::after{
+  border-radius:0!important;
+}
+main input[type="range"]::-webkit-slider-runnable-track,
+main input[type="range"]::-webkit-slider-thumb,
+main input[type="range"]::-moz-range-track,
+main input[type="range"]::-moz-range-thumb{
+  border-radius:0!important;
 }

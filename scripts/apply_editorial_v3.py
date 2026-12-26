@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 
-CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag7">'
+CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag8">'
 
 CONFIGS = {
     "aion-2/index.html": {
@@ -147,8 +147,52 @@ def apply_page(rel_path, cfg):
     if not inserted:
         html = html[:start_pos] + hero_block + html[start_pos:]
 
+    html = sweep_body_legacy(html)
     p.write_text(html, encoding="utf-8")
     print("styled v3:", rel_path)
+
+
+COLOR_MAP = {
+    "#e11d48": "#9F1239", "#f43f5e": "#9F1239", "#be123c": "#9F1239",
+    "#fff1f2": "#F3E6E8", "#fff5f6": "#F3E6E8", "#ffe4e6": "#F3E6E8", "#fecdd3": "#9F1239",
+    "#0d9488": "#0F766E", "#0c706c": "#0F766E",
+    "#ccfbf1": "#EFE9DD", "#ecfdf5": "#EFE9DD", "#f0fdfa": "#EFE9DD", "#d1fae5": "#EFE9DD",
+    "#64748b": "#6D6458", "#475569": "#6D6458", "#94a3b8": "#6D6458",
+    "#334155": "#4A433B", "#1e293b": "#181512", "#0f172a": "#181512",
+    "#cbd5e1": "#CEC5B7", "#e2e8f0": "#CEC5B7", "#eef2f6": "#DED6C8",
+    "#f8fafc": "#EFE9DD", "#f3f6fa": "#F7F3EC", "#f1f5f9": "#EFE9DD",
+    "#e8d2b0": "#CEC5B7",
+}
+_HEX_RE = re.compile("|".join(re.escape(k) for k in COLOR_MAP), re.I)
+_BR_RE = re.compile(r"(border-radius\s*:\s*)([^;}]+)", re.I)
+
+
+def sweep_body_legacy(html):
+    b_idx = html.find("<body")
+    if b_idx == -1:
+        return html
+    head, body = html[:b_idx], html[b_idx:]
+
+    def clean_css_chunk(css):
+        css = _BR_RE.sub(r"\g<1>0", css)
+        css = _HEX_RE.sub(lambda m: COLOR_MAP[m.group(0).lower()], css)
+        return css
+
+    # Clean <style>...</style> blocks inside <body>
+    body = re.sub(
+        r"(<style[^>]*>)(.*?)(</style>)",
+        lambda m: m.group(1) + clean_css_chunk(m.group(2)) + m.group(3),
+        body,
+        flags=re.S | re.I,
+    )
+    # Clean inline style="..." attributes inside <body>
+    body = re.sub(
+        r'(style=")([^"]*)(")',
+        lambda m: m.group(1) + clean_css_chunk(m.group(2)) + m.group(3),
+        body,
+        flags=re.I,
+    )
+    return head + body
 
 
 def main():
