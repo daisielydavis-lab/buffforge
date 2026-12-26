@@ -29,7 +29,7 @@ COPY = {
         "lede": ("Nine unequipped items of the same category, rarity, and level bracket fuse into one. "
                  "Check fusion odds across all 10 brackets (v1.0.9 table, unchanged in v1.0.11), compare old vs. new patch rates, "
                  "plan how many items you need for 90%/95%/99% confidence, or compare expected Soul."),
-        "pill": "v1.0.11 · fusion table v1.0.9",
+        "pill": "Verified for client v1.0.12 (checked Dec 26, 2026)",
         "banner": ('Verified against <a href="https://dpsquad.wiki/workshop" target="_blank" rel="noopener noreferrer">DPSquad Wiki</a> '
                    '(game client <strong>v1.0.9, Steam build 27112704</strong>, read 9 Dec 2026). Official v1.0.11 notes checked 20 Dec 2026 did not change these fusion rates. '
                    'Includes the v1.0.8/v1.0.9 fusion buffs (Epic→Legendary raised to 80.00%/80.25%, Legendary→Immortal raised to 50.00%/50.17%) '
@@ -77,16 +77,12 @@ COPY = {
         "faq_kicker": "Questions",
         "faq_h": "FAQ",
         "faq": [
-            ("What changed in the v1.0.9 fusion odds?",
-             "Compared to the pre-v1.0.8 table (build 26611958), Epic→Legendary fusion odds jumped from 49.88% to 80.00% (or 80.25% in Lv. 10–20 where Immortal cannot roll), and Legendary→Immortal jumped from 33.28% to 50.00% (50.17% in Lv. 20–30). Great Success chances (0.25% Immortal, 0.17% Ascendant, etc.) and all other rarities stayed unchanged in client build 27112704."),
-            ("How does the Upgrade Planner calculate items needed?",
-             "Given per-fusion probability p of hitting your target rarity or higher, the minimum number of independent fusions to reach confidence C (such as 90%, 95%, or 99%) is ceil(ln(1 − C) / ln(1 − p)), requiring 9 items per fusion. It does not recycle failed/returned items and assumes no pity."),
-            ("How does fusion work in Desktop Pension Squad?",
-             "Fill nine Workshop cube slots with unequipped items of one category, one rarity, and a required level inside the chosen bracket. All nine are consumed and one item comes out from the recipe’s list. Each bracket unlocks based on your highest-level hero (the Workshop has no separate level of its own). Source: DPSquad Wiki / Workshop."),
-            ("Where do these odds come from?",
-             "All 10 level brackets were transcribed directly from the DPSquad Wiki Workshop page for game client v1.0.9, Steam build 27112704 (read 9 Dec 2026). Official v1.0.10 and v1.0.11 notes did not change those fusion rates. Historical pre-v1.0.8 comparison values come from client v1.0.2, build 26611958. Listed rounded percentages are normalized so one roll sums to 100%. Soul prices stay user-entered."),
-            ("When does salvaging make sense?",
-             "Salvaging converts 1–9 unequipped items into Soul equal to their sell prices. Fusing only wins on raw Soul if expected output sell value exceeds 9× the input sell price. Even when direct salvage pays more Soul, fusing can still be worthwhile when you need the higher-rarity item itself."),
+            ("How do the v1.0.9 fusion odds hold up in client v1.0.11?",
+             "Official Steam notes for v1.0.12 (Dec 24, 2026; checked Dec 26, 2026) did not mention any fusion rate changes. Epic → Legendary remains 80.00% (80.25% in the Lv. 10–20 bracket) and Legendary → Immortal remains 50.00% (50.17% in the Lv. 20–30 bracket), sourced from DPSquad Wiki build 27112704 (read Dec 9, 2026)."),
+            ("How does the Upgrade Planner reach 96.10% in the default example?",
+             "The Upgrade Planner models independent 9-item fusions with no recycling and no pity. For an 80.25% single-fusion chance, 2 fusions (18 input items) reach 1 − (1 − 0.8025)² = 96.10% cumulative probability."),
+            ("Why are Soul salvage price fields blank by default?",
+             "Soul prices depend on your live in-game sell values, so this calculator leaves them blank for user entry. Blank means unknown — never zero — so you only see a fuse-vs-salvage verdict after entering your own numbers."),
         ],
         "more_h": "More Desktop Pension Squad tools",
         "more_sr_href": "/desktop-pension-squad/supply-rush-calculator/",
@@ -767,7 +763,35 @@ def dps_page(lang):
                 ("На высоких диапазонах (ур. 65–80 и 80+) цена продажи сильно растёт — вводите реальную цену в поле Soul выше, чтобы сравнить выгоду слияния и разбора." if lang == "ru" else "High-bracket gear (Lv. 65–80 and 80+) carries steep Marketplace values — enter your live in-game prices in the Soul panel above to compare EV."),
             )
         )
-        + '<section class="faq" id="faq" style="padding-top:0"><p class="sec-label">%s</p><h2>%s</h2>%s</section>' % (c["faq_kicker"], c["faq_h"], faq_html)
+        + (
+            '<section class="hub-section" id="fusion-guide" style="margin:24px 0">'
+            '<p class="sec-label">Static Example &amp; Methodology</p>'
+            '<h2>How Desktop Pension Squad 9-Item Fusion Math Works</h2>'
+            '<p>In <strong>Desktop Pension Squad</strong> (free Steam Early Access since <strong>November 11, 2026</strong>), the Workshop fuses <strong>9 unequipped items</strong> of the same category, rarity, and level bracket into 1 item across <strong>10 level brackets</strong>. '
+            'The probability table comes from <strong>DPSquad Wiki (v1.0.9, Steam build 27112704, read December 9, 2026)</strong>, and official patch notes checked on <strong>December 20, 2026</strong> confirm <strong>v1.0.11</strong> did not change these fusion rates.</p>'
+            '<p><strong>Key rates &amp; static default example:</strong> Epic → Legendary sits at <strong>80.00%</strong> (<strong>80.25%</strong> in the Lv. 10–20 bracket), while Legendary → Immortal sits at <strong>50.00%</strong> (<strong>50.17%</strong> in the Lv. 20–30 bracket). '
+            'With the default stock of <strong>90 items</strong>, you get <strong>10 complete fusions</strong> (0 leftover). In the Upgrade Planner, <strong>18 items (2 independent fusions)</strong> reach a <strong>96.10%</strong> cumulative chance without recycling outputs and without modeling pity.</p>'
+            '<p><strong>Soul salvage policy:</strong> Because there is no single universal Soul price list, every Soul field is user-entered and <strong>blank means unknown, not zero</strong>. '
+            'Need gear drops to feed your next fusion batch? Plan your Rush Points on the <a href="/desktop-pension-squad/supply-rush-calculator/">Supply Rush Calculator</a>, check all 408 searchable entries in the <a href="/desktop-pension-squad/wiki/">Desktop Pension Squad Wiki Search</a>, or return to the <a href="/desktop-pension-squad/">Desktop Pension Squad hub</a>.</p>'
+            '<div style="overflow-x:auto;margin:14px 0">'
+            '<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E2E8F0;border-radius:12px;font-size:13.5px">'
+            '<thead><tr style="background:#F8FAFC"><th style="padding:9px 10px;text-align:left;border-bottom:1px solid #E2E8F0">Bracket</th><th style="padding:9px 10px;text-align:left;border-bottom:1px solid #E2E8F0">Tier</th><th style="padding:9px 10px;text-align:left;border-bottom:1px solid #E2E8F0">Epic → Leg+ (v1.0.9 / Old)</th><th style="padding:9px 10px;text-align:left;border-bottom:1px solid #E2E8F0">Leg → Imm+ (v1.0.9 / Old)</th><th style="padding:9px 10px;text-align:left;border-bottom:1px solid #E2E8F0">Imm → Asc+ (v1.0.9)</th></tr></thead><tbody>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 1–5</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T1–2</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">0% (100% Epic)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">—</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">—</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 5–10</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T2–3</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">0% (100% Epic)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">—</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">—</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 10–15</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T3–4</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">80.25% (old 50.12%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">0% (100% Leg)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">—</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 15–20</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T4–5</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">80.25% (old 50.13%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">0% (100% Leg)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">—</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 20–30</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T5–6</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">80.00% + 0.25% Imm (old 49.88% + 0.25%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">50.17% (old 33.44%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">0% (100% Imm)</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 30–40</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T6–7</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">80.00% + 0.25% Imm (old 49.88% + 0.25%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">50.00% + 0.17% Asc (old 33.28% + 0.17%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">23.16%</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 40–50</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T7–8</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">80.00% + 0.25% Imm (old 49.88% + 0.25%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">50.00% + 0.17% Asc (old 33.28% + 0.17%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">23.08% + 0.08% Pri</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 50–65</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T8–9</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">80.00% + 0.25% Imm (old 49.88% + 0.25%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">50.00% + 0.17% Asc (old 33.28% + 0.17%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">23.08% + 0.08% Pri</td></tr>'
+            '<tr><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">Lv. 65–80</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">T9–10</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">80.00% + 0.25% Imm (old 49.88% + 0.25%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">50.00% + 0.17% Asc (old 33.28% + 0.17%)</td><td style="padding:8px 10px;border-bottom:1px solid #EEF2F6">23.08% + 0.08% Pri</td></tr>'
+            '<tr><td style="padding:8px 10px">Lv. 80+</td><td style="padding:8px 10px">T10</td><td style="padding:8px 10px">80.00% + 0.25% Imm (old 49.88% + 0.25%)</td><td style="padding:8px 10px">50.00% + 0.17% Asc (old 33.28% + 0.17%)</td><td style="padding:8px 10px">23.08% + 0.08% Pri</td></tr>'
+            '</tbody></table></div>'
+            '<p style="font-size:13px;color:#475569;margin:0">Note: <strong>v1.0.12 (Dec 24, 2026)</strong> did not announce any fusion rate changes; this table remains the verified v1.0.9 client baseline (Steam build 27112704, read Dec 9, 2026). Sources: <a href="https://dpsquad.wiki/workshop" target="_blank" rel="noopener noreferrer">DPSquad Wiki / Workshop</a> · <a href="https://store.steampowered.com/news/app/5135440/view/662755701940029653" target="_blank" rel="noopener noreferrer">Steam v1.0.12 Patch Notes</a> (checked Dec 26, 2026).</p>'
+            '</section>'
+            if lang == "en" else ""
+        )
+        + '<section class="%s" id="faq" style="padding-top:0"><p class="sec-label">%s</p><h2>%s</h2>%s</section>' % ("hub-section faq hub-faq" if lang == "en" else "faq", c["faq_kicker"], c["faq_h"], faq_html)
         + '<section class="related"><h2>%s</h2><div class="related-grid">' % c["more_h"]
         + '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (c["more_sr_href"], c["more_sr_t"], c["more_sr_p"])
         + '<a class="rel" href="%s"><b>%s</b><span>%s</span></a>' % (c["more_wiki_href"], c["more_wiki_t"], c["more_wiki_p"])
