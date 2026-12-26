@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 
-CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag2">'
+CSS_LINK = '<link rel="stylesheet" href="/assets/editorial-v3.css?v=v3mag3">'
 
 CONFIGS = {
     "aion-2/index.html": {
@@ -28,6 +28,7 @@ CONFIGS = {
         "insert_mode": "after_first_h1_parent_end",
     },
     "aion-2/daily-tracker/index.html": {
+        "insert_mode": "after_first_h1_parent_end",
         "kicker": "AION 2 // Reset Schedule &amp; Checklist",
         "img": "/assets/aion-2/duty-daily-reset-ui.webp",
         "alt": "AION 2 Duty interface with daily reset timer and world map",
@@ -39,7 +40,6 @@ CONFIGS = {
             ("STORAGE", "Local Browser"),
             ("CHECKED", "Dec 26, 2026"),
         ],
-        "insert_mode": "after_first_h1_block",
     },
     "desktop-pension-squad/index.html": {
         "wrap": True,

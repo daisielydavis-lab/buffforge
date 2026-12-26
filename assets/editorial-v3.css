@@ -1,8 +1,8 @@
-/* BuffForge Editorial V3 — Light Archival Magazine Theme (v3mag2, unified EN 6-page system) */
+/* BuffForge Editorial V3 — Light Archival Magazine Theme (v3mag3, unified EN 6-page system) */
 body{background:#F7F3EC!important;color:#181512!important}
-.hdr,.site-hdr,header{background:#F7F3EC!important;border-bottom:1px solid #C9C0B1!important;color:#181512!important}
-.hdr a,.site-hdr a,header a{color:#181512!important}
-.hdr a:hover,.site-hdr a:hover,header a:hover{color:#9F1239!important}
+.hdr,.site-hdr,.site-header,body>header{background:#F7F3EC!important;border-bottom:1px solid #C9C0B1!important;color:#181512!important}
+.hdr a,.site-hdr a,.site-header a,body>header a{color:#181512!important}
+.hdr a:hover,.site-hdr a:hover,.site-header a:hover,body>header a:hover{color:#9F1239!important}
 footer,.ftr,.site-ftr{background:#EFE9DD!important;border-top:2px solid #181512!important;color:#4E473E!important}
 footer a,.ftr a,.site-ftr a{color:#181512!important}
 
@@ -373,15 +373,14 @@ main .hub-searchbox{
 
 /* ===== 6. FUSE CALCULATOR (/desktop-pension-squad/fuse-salvage-calculator/) ===== */
 .tool-hero{
-  display:grid!important;
-  grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr)!important;
-  gap:28px!important;
-  align-items:end!important;
+  display:block!important;
+  position:static!important;
   background:transparent!important;
   border:0!important;
   border-bottom:1px solid var(--mg-ink)!important;
   padding:12px 0 22px!important;
   margin:0!important;
+  width:100%!important;
 }
 .tool-hero h1{font-size:clamp(2rem,3.8vw,3rem)!important;margin:6px 0 10px!important}
 .tool-hero .lede{
@@ -607,3 +606,48 @@ main section p a:hover{
   }
   main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
+
+/* ===== v3mag3 SPECIFICITY & LAYOUT FIXES ===== */
+.tracker > header, .sr-hero, .tool-hero{
+  position:static!important;
+  top:auto!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  background:transparent!important;
+  border-bottom:0!important;
+}
+.v3-crest img{width:24px!important;height:24px!important;border-radius:0!important;border:1px solid var(--mg-ink)!important;object-fit:cover!important}
+.v3-crest{display:inline-flex!important;align-items:center!important;gap:8px!important}
+.v3-crest .live{border:1px solid var(--mg-accent)!important;color:var(--mg-accent)!important;background:var(--mg-accent-bg)!important;padding:2px 7px!important}
+.art-credit{display:none!important}
+main .v3-mpill[style]{background:var(--mg-ink)!important;color:var(--mg-paper)!important;border:1px solid var(--mg-ink)!important;padding:6px 12px!important;margin-right:0!important}
+main .v3-mpill[style] strong{color:var(--mg-paper)!important}
+
+/* Beat inline <style> inside <body> on fuse-salvage-calculator */
+main .dps-diff, main .dps-diff.changed{
+  background:var(--mg-paper2)!important;
+  border:0!important;
+  border-top:2px solid var(--mg-ink)!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  border-radius:0!important;
+  padding:16px 18px!important;
+}
+main .dps-diff-pill{border-radius:0!important;background:var(--mg-accent-bg)!important;color:var(--mg-accent)!important;border:1px solid var(--mg-accent)!important}
+main .dps-diff-card{background:var(--mg-paper)!important;border:1px solid var(--mg-rule)!important;border-radius:0!important}
+main .dps-diff-delta{border-radius:0!important;background:#E6F4F1!important;color:var(--mg-teal)!important}
+main .dps-planner{
+  background:var(--mg-paper2)!important;
+  border:0!important;
+  border-top:2px solid var(--mg-ink)!important;
+  border-bottom:1px solid var(--mg-ink)!important;
+  border-radius:0!important;
+  padding:18px 20px!important;
+}
+main .dps-pl-kpi{background:var(--mg-paper)!important;border:1px solid var(--mg-rule)!important;border-radius:0!important}
+main .dps-pl-btn{border-radius:0!important;border:1px solid var(--mg-ink)!important;background:transparent!important;color:var(--mg-ink)!important}
+main .dps-pl-btn.active{background:var(--mg-ink)!important;color:var(--mg-paper)!important;border-color:var(--mg-ink)!important}
+main .tool-hero .lede{margin:0 0 16px!important;max-width:72ch!important}
+main .tool-hero .data-banner{margin:10px 0 0!important;width:100%!important;box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;gap:8px 12px!important;align-items:baseline!important}
